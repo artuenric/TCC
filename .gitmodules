@@ -1,0 +1,3 @@
+[submodule "QuantumNet"]
+	path = QuantumNet
+	url = https://github.com/quantumgercom/QuantumNet.git

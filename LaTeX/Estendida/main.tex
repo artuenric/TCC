@@ -1,0 +1,308 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% How to use writeLaTeX: 
+%
+% You edit the source code here on the left, and the preview on the
+% right shows you the result within a few seconds.
+%
+% Bookmark this page and share the URL with your co-authors. They can
+% edit at the same time!
+%
+% You can upload figures, bibliographies, custom classes and
+% styles using the files menu.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage[T1]{fontenc}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsmath}
+\usepackage{graphicx,url}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@biblabel}[1]{}
+\makeatother
+\usepackage[brazil]{babel}   
+\usepackage[utf8]{inputenc}  
+\usepackage{orcidlink}
+
+     
+\sloppy
+
+\title{QuantumNet: Um Simulador de Redes Quânticas baseado em uma Arquitetura em Camadas com Interface Gráfica}
+
+
+\author{Arthur Pimentel\orcidlink{0009-0002-0124-2645}\inst{1}, David Tavares\orcidlink{0009-0005-7551-5169}\inst{1}, Diego Abreu\orcidlink{0000-0001-9221-7853}\inst{1,2}, Antônio Abelém\orcidlink{0000-0003-4085-6674}\inst{1} }
+
+
+\address{
+    Universidade Federal do Pará (UFPA)
+    \nextinstitute
+    Rede Nacional de Ensino e Pesquisa
+    \email{arthur.pimentel@icen.ufpa.br, david.tavares@icen.ufpa.br} \email{diego.abreu@rnp.br, abelem@ufpa.br}
+}
+
+
+\begin{document} 
+
+\maketitle
+
+\begin{abstract}
+Quantum networks are fundamental to the future Quantum Internet, but their practical implementation still faces physical and operational constraints that hinder the evaluation of protocols in real environments. In this context, simulators become essential tools for investigating architectures, communication mechanisms, and applications in a controlled and reproducible manner. This work presents QuantumNet, an open-source quantum network simulator based on discrete-event simulation. The tool adopts an explicit layered architecture inspired by classical network models and aligned with emerging architectural principles and RFCs of the Quantum Internet, enabling a structured and standards-oriented representation of communication processes. This alignment constitutes a key differentiator, fostering interoperability, reproducibility, and adherence to ongoing standardization efforts. In addition, QuantumNet provides a graphical user interface that facilitates the configuration of parameters, construction of network topologies, and visualization of simulation artifacts, improving usability and accessibility for both research and educational purposes.
+\end{abstract}
+     
+\begin{resumo}
+As redes quânticas são fundamentais para a futura Internet Quântica, porém sua implementação prática ainda enfrenta restrições físicas e operacionais que dificultam a avaliação de protocolos em ambientes reais. Nesse contexto, simuladores tornam-se ferramentas essenciais para investigar arquiteturas, mecanismos de comunicação e aplicações de forma controlada e reprodutível. Este trabalho apresenta o QuantumNet, um simulador de redes quânticas de código aberto baseado em simulação de eventos discretos. A ferramenta adota uma arquitetura em camadas explícita, inspirada em modelos clássicos de redes e alinhada aos princípios arquiteturais e às RFCs emergentes da Internet Quântica, permitindo uma representação estruturada e orientada a padrões dos processos de comunicação. Esse alinhamento constitui um diferencial importante, ao promover interoperabilidade, reprodutibilidade e aderência aos esforços de padronização em andamento. Além disso, o QuantumNet oferece uma interface gráfica que facilita a configuração de parâmetros, a construção de topologias de rede e a visualização dos artefatos da simulação, tornando a ferramenta mais acessível tanto para pesquisa quanto para fins educacionais.
+\end{resumo}
+
+
+\section{Introdução}
+O avanço da computação e da comunicação quântica introduz capacidades promissoras, como sensoriamento de alta precisão, distribuição segura de chaves e computação distribuída, ampliando o alcance dos modelos clássicos de processamento e transmissão de informação. Nesse contexto, as redes quânticas emergem como base para a interconexão de dispositivos quânticos remotos e como passo fundamental em direção à futura Internet Quântica \cite{minicurso}.  Sua construção, contudo, envolve uma arquitetura complexa, composta por diferentes elementos físicos e níveis funcionais, incluindo enlaces para transmissão de qubits, repetidores para distribuição de emaranhamento e nós finais capazes de processar e armazenar informação quântica \cite{towardstack}. 
+
+Para organizar esses elementos, uma abordagem recorrente consiste em estruturá-los em pilhas funcionais que articulam recursos quânticos e mecanismos clássicos de controle. Contudo, a consolidação dessas arquiteturas enfrenta restrições fundamentais e específicas da comunicação quântica que dificultam a comunicação em longas distâncias e impõem desafios adicionais ao desenvolvimento de protocolos, mecanismos de roteamento e estratégias de gerenciamento de recursos adequados ao contexto quântico \cite{wquantum}.
+
+\{Falar dos desafios físicos fundamentais da comunicação quântica, destacando o teorema da não clonagem e a impossibilidade de amplificação de sinais, o que inviabiliza a adaptação direta de protocolos clássicos e exige repetidores quânticos\}
+
+Nesse cenário, simuladores de redes quânticas desempenham papel central no avanço da área, pois permitem investigar arquiteturas, protocolos e algoritmos em ambientes controlados, sem depender da disponibilidade limitada de hardware quântico real. Tais ferramentas viabilizam a análise de comportamento, desempenho e integração entre componentes da rede, apoiando tanto a formulação quanto a validação de novas propostas. Entretanto, embora diversos simuladores tenham sido propostos na literatura, muitas dessas ferramentas concentram-se em aspectos específicos, como modelagem detalhada de hardware, protocolos particulares ou aplicações isoladas \cite{compara}. Esse panorama dificulta a experimentação integrada de mecanismos distribuídos em diferentes níveis da pilha de comunicação, especialmente quando o objetivo é investigar de forma combinada o comportamento das camadas da rede e suas interações.
+
+\{Falar sobre a fragmentação das ferramentas atuais na literatura, explicando que muitos simuladores se limitam à física do dispositivo ou a casos isolados, justificando a necessidade de uma abordagem focada na pilha completa de protocolos\}
+
+Neste contexto, este trabalho apresenta o \textbf{QuantumNet}, um simulador de redes quânticas de código aberto, desenvolvido em Python com interface gráfica e orientado à experimentação de protocolos e algoritmos de comunicação. A ferramenta adota uma arquitetura em cinco camadas: física, enlace, rede, transporte e aplicação,  alinhada a RFCs (\textit{Request for Comments}) da Internet Quântica  \cite{rfc9340arquitetural,rfc9583aplication} e documentos arquiteturais da QIRG (\textit{Quantum Internet Research Group}) IETF \cite{irtf-qirg-qi-multiplane-arch-01,van-meter-qirg-quantum-network-architecture-00}, com o objetivo de estruturar explicitamente as responsabilidades funcionais da comunicação quântica seguindo uma modelagem mais aderente às abstrações propostas para redes quânticas \cite{rfc9340arquitetural}. Com essa abordagem, busca-se oferecer um ambiente flexível para o desenvolvimento, adaptação e avaliação de mecanismos como roteamento, purificação de emaranhamento e aplicações distribuídas, favorecendo a investigação da pilha de protocolos como objeto central de estudo.
+
+\section{Trabalhos Relacionados}
+\label{sec:trabalhos-relacionados}
+
+Diversas ferramentas têm sido propostas para apoiar a investigação de protocolos, mecanismos de controle e aplicações em redes quânticas, diferindo quanto ao modelo de execução, nível de abstração e organização arquitetural. Um estudo comparativo recente sistematiza esse panorama a partir de critérios como foco arquitetural, componentes modelados, protocolos suportados e aplicações visadas \cite{compara}. A partir disso, este trabalho considera simuladores representativos e amplamente recorrentes na literatura para situar a proposta do QuantumNet.\\
+
+Nesse contexto, este trabalho adota como base de comparação os seguintes simuladores multipropósito recorrentes na literatura e representativos de abordagens distintas de simulação, a saber: \textbf{NetSquid} \cite{netsquid}, \textbf{SeQUeNCe} \cite{sequence}, \textbf{QuISP} \cite{quisp} e \textbf{QuNetSim} \cite{qunetsim}. Em geral, essas ferramentas priorizam a modelagem física detalhada, a implementação de protocolos em frameworks modulares ou arquiteturas orientadas a componentes. Embora sejam relevantes para diferentes objetivos experimentais, não colocam a pilha de comunicação como eixo central de organização da simulação, o que dificulta, em graus distintos, a análise sistemática da separação de responsabilidades entre camadas e da interação entre mecanismos de comunicação em diferentes níveis da rede. Além disso, aspectos como acesso restrito, dependências estruturais específicas ou menor foco em extensões orientadas à pilha podem limitar sua adequação em cenários que exigem experimentação aberta, reprodutível e facilmente extensível.
+
+\{Falar individualmente do NetSquid, detalhando sua precisão na modelagem física de hardware e pontuando a restrição de acesso que inviabilizou novos registros de pesquisadores\}
+
+\{Falar individualmente do SeQUeNCe, explicando sua estrutura para análise de protocolos e destacando a rigidez de sua arquitetura de cinco camadas estritas\}
+
+\{Falar individualmente do QuISP, abordando sua modelagem para cenários de grande escala e apontando a dependência do arcabouço OMNeT++, que impõe linguagens específicas e dificulta o ciclo rápido de prototipação\}
+
+\{Falar individualmente do QuNetSim, descrevendo sua proposta em tempo real e ressaltando a estagnação do repositório por falta de manutenção contínua\}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparativo entre simuladores de redes quânticas.}
+    \label{tab:comparativo_simuladores}
+    \begin{tabular}{l l l l l}
+        \hline
+        \textbf{Simulador} & \textbf{ME} & \textbf{OA} & \textbf{Foco Principal} & \textbf{CA} \\ \hline
+        NetSquid   & ED & Modular      & Modelagem física      & Não \\
+        SeQUeNCe   & ED & Modular      & Protocolos            & Sim \\
+        QuISP      & ED & Componentes  & Protocolos e escalabilidade & Sim \\
+        QuNetSim   & TR & Modular      & Protocolos de rede    & Sim \\
+        QuantumNet & ED & Camadas      & Pilha de protocolos   & Sim \\ \hline
+        \multicolumn{5}{l}{\scriptsize \textit{ME: Modelo de Execução (ED: Eventos Discretos; TR: Tempo Real).}} \\
+        \multicolumn{5}{l}{\scriptsize \textit{OA: Organização Arquitetural.}} \\
+        \multicolumn{5}{l}{\scriptsize \textit{CA: Código Aberto.}} \\
+    \end{tabular}
+\end{table}
+
+A Tabela \ref{tab:comparativo_simuladores} sintetiza esse posicionamento ao contrastar modelo de execução, organização arquitetural, foco principal e disponibilidade de código. Nesse contexto, o simulador proposto distingue-se por ser um simulador de código aberto orientado a eventos discretos, concebido com ênfase explícita na organização em camadas. Sua arquitetura estrutura a simulação nos níveis físico, de enlace, de rede, de transporte e de aplicação, favorecendo isolamento funcional, extensibilidade e avaliação de protocolos com responsabilidades bem definidas. Essa escolha o torna particularmente adequado para estudos centrados na pilha de protocolos, na interação entre camadas e na dinâmica de comunicação em redes quânticas.
+
+\{Falar da ampliação dos critérios comparativos entre os simuladores, destacando a ausência de interface gráfica nativa nas ferramentas correlatas, as diferenças de curva de aprendizado entre ecossistemas baseados em Python puro e arcabouços dependentes de C++ ou OMNeT++, e as distintas escolhas de nível de abstração física adotadas por cada proposta\}
+
+\section{QuantumNet}
+O avanço das redes quânticas demanda arquiteturas de simulação capazes de organizar, de forma explícita, responsabilidades associadas à criação de recursos quânticos, à distribuição de emaranhamento e ao suporte à comunicação entre nós distribuídos. Nesse contexto, o QuantumNet adota uma organização funcional em camadas, pois o isolamento entre operações físicas, mecanismos de enlace e serviços de mais alto nível é uma estratégia já discutida na literatura para redes quânticas \cite{netsquid}. Essa decisão de projeto também é coerente com documentos arquiteturais recentes da QIRG, que destacam a necessidade de abstrações adequadas para organizar, utilizar e gerenciar redes quânticas \cite{rfc9340arquitetural}. Além disso, como aplicações e nós finais demandam serviços distintos sobre essa infraestrutura, a separação em camadas favorece uma modelagem mais clara da pilha e de seus pontos de uso por protocolos de nível superior, em consonância com a sistematização de cenários de aplicação e requisitos apresentada na RFC 9583 \cite{rfc9583aplication}.
+
+\{Falar da fundamentação clássica de divisão em camadas em redes quânticas proposta por Aparicio et al., justificando o isolamento entre complexidade física e lógica de encaminhamento\}
+
+ O QuantumNet foi concebido com foco em extensibilidade, reprodutibilidade e clareza estrutural, permitindo a incorporação de novos protocolos, parâmetros e cenários experimentais sem comprometer a organização interna do ambiente. Além disso, o simulador é disponibilizado como software de código aberto em repositório público\footnote{Repositório público do projeto: \url{<https://github.com/quantumgercom/QuantumNet>}.}, favorecendo inspeção, reutilização, replicação de experimentos e evolução colaborativa por outros pesquisadores. Além de oferecer uma interface gráfica amigável para facilitar o seu uso. Detalhes adicionais sobre o uso do simulador estão disponíveis no Anexo \ref{anx:a}.
+
+Essa organização adota o isolamento explícito de responsabilidades, em que cada camada inferior fornece serviços analíticos e operacionais para a camada imediatamente superior. Com isso, a comunicação quântica ponta a ponta pode ser abstraída progressivamente, permitindo que pesquisadores concentrem seus esforços no desenvolvimento e avaliação de protocolos de mais alto nível, enquanto os aspectos físicos, temporais e estruturais da rede permanecem encapsulados nos componentes apropriados do simulador.
+
+\{Falar da justificativa do nível de abstração física adotado pelo QuantumNet, fundamentando a escolha por modelar recursos quânticos por meio de fidelidades escalares, decoerência temporal e probabilidades analíticas de sucesso em vez de portas quânticas em nível de pulsos de controle ou matrizes de densidade completas, explicando que essa abordagem evita reinventar a roda frente a ferramentas dedicadas como Qiskit e viabiliza a análise de protocolos e roteamento em redes de maior escala\}
+
+\subsection{Arquitetura}
+
+A arquitetura do simulador está organizada em dois eixos complementares: a pilha de protocolos, responsável pela abstração funcional da comunicação quântica, e os módulos estruturais de simulação, responsáveis por parametrizar, sustentar e coordenar a execução do ambiente. A Figura \ref{fig:arq} apresenta essa visão integrada, evidenciando simultaneamente a pilha de camadas e os módulos que a apoiam.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=1\linewidth]{stack2.pdf}
+    \caption{Arquitetura do simulador QuantumNet, integrando pilha de camadas e módulos estruturais}
+    \label{fig:arq}
+\end{figure}
+
+\textbf{Camada Física}: essa camada tem funcionamento similar aos simuladores apresentados na seção \ref{sec:trabalhos-relacionados} e implementa os recursos elementares da simulação, incluindo criação e gerenciamento de qubits em memórias quânticas, estabelecimento inicial de pares EPR (\textit{Einstein-Podolsky-Rosen}), isto é, pares de qubits emaranhados compartilhados entre nós adjacentes, e atualização de atributos associados aos recursos quânticos. Além disso, também são tratados parâmetros como fidelidade, tipos de erro, decoerência temporal e custo operacional das ações básicas, definindo a qualidade dos recursos posteriormente consumidos pelas camadas superiores.
+
+\textbf{Camada de Enlace}: opera sobre os pares EPR gerados na camada física para produzir enlaces locais mais confiáveis. Essa camada foi implementada seguindo o modelo proposto por \cite{linklayer}. É responsável também por mecanismos de purificação, processo em que múltiplos pares imperfeitos são consumidos para obter um novo par com maior fidelidade. 
+
+\textbf{Camada de Rede}: a camada foi implementada seguindo a arquitetura proposta em \cite{Pant2019camadaderede}, e  coordena a formação de conectividade quântica entre nós não adjacentes. Para isso, combina seleção de caminhos com operações de \textit{entanglement swapping}, encadeando pares EPR distribuídos em saltos consecutivos até formar enlaces lógicos de longa distância. Essa camada concentra, portanto, a construção de rotas e a expansão do emaranhamento para além da vizinhança imediata.
+
+\textbf{Camada de Transporte}: utiliza os enlaces lógicos produzidos pela camada de rede para viabilizar a comunicação fim a fim. Nessa camada, o simulador implementa o teletransporte quântico, consumindo emaranhamento previamente distribuído e comunicação clássica auxiliar para transferir estados entre nós remotos, em consonância com a visão de que a rede quântica provê recursos de emaranhamento para a transmissão de informação quântica entre aplicações \cite{rfc9340arquitetural}.
+
+\textbf{Camada de Aplicação}: reúne os protocolos e experimentos em nível de usuário executados sobre a infraestrutura provida pelas camadas inferiores. Nesse nível, aplicações e cenários de uso da Internet Quântica, como comunicação segura, computação quântica cega e computação quântica distribuída, podem requisitar serviços da pilha sem manipular diretamente os mecanismos físicos e operacionais encapsulados nas demais camadas \cite{rfc9583aplication}.
+
+\{Falar com maior profundidade sobre a operação de cada camada da pilha, detalhando o ciclo de vida dos qubits na Camada Física, o protocolo de heralding na Camada de Enlace, o swapping multissalto na Camada de Rede, o teletransporte na Camada de Transporte e as requisições de nós finais na Camada de Aplicação\}
+
+Além da pilha de protocolos, a arquitetura depende de módulos que sustentam a modelagem, a execução e a parametrização da simulação. Na Figura \ref{fig:arq}, esses módulos aparecem como componentes transversais de suporte ao funcionamento do sistema.
+
+\textbf{Módulo de Configuração}: centraliza os parâmetros que definem cada instância de simulação, incluindo tipos de nós, modelos e probabilidades de erro, quantidade de recursos, custos operacionais e demais restrições experimentais. Esse módulo estabelece as condições do cenário e permite adaptar o simulador a diferentes hipóteses de estudo.
+
+\textbf{Módulo de Execução}: implementa a dinâmica temporal do ambiente por meio de simulação orientada a eventos discretos. Suas funções incluem agendamento, ordenação e disparo de eventos, garantindo consistência cronológica na evolução do estado da rede.
+
+\textbf{Módulo de Topologia}: fornece a estrutura de grafo sobre a qual operam as camadas física, de enlace e de rede. Nesse módulo, vértices representam nós e arestas representam canais de comunicação, permitindo configurar a conectividade, manter atributos da rede e apoiar sua visualização durante os experimentos.
+
+\textbf{Módulo de Controle}: concentra as decisões associadas ao encaminhamento e à coordenação da comunicação, incluindo cálculo de rotas e definição de regras de operação. Sua atuação dá suporte principalmente às camadas de rede e de transporte, organizando o plano decisório empregado durante a simulação.
+
+\textbf{Módulo Quântico}: mantém a representação computacional dos recursos quânticos elementares, como qubits e pares EPR, servindo de base à camada física. Esse módulo sustenta atributos como estados e fidelidades, dos quais dependem diretamente as operações executadas ao longo de toda a pilha.
+
+\{Falar detalhadamente sobre os módulos estruturais de suporte, especificando a representação matemática do Módulo de Topologia em grafos, o papel preventivo do Módulo de Controle na distribuição de tabelas de rotas, a modelagem do Módulo Quântico na representação de estados e fidelidades com taxas de decoerência temporal, a causalidade cronológica imposta pelo Módulo de Execução e o repositório centralizado do Módulo de Configuração\}
+
+\{Falar do sistema de instrumentação e telemetria para coleta de métricas, detalhando o funcionamento do MetricsCollector com escrita em fluxo contínuo para CSV, garantindo consumo constante de memória e ausência de vazamento de referências durante simulações extensas\}
+
+Em conjunto, a pilha de protocolos e os módulos estruturais permitem que o simulador represente, de forma organizada e extensível, tanto os aspectos operacionais da comunicação quântica quanto os mecanismos de parametrização e controle necessários à condução de experimentos. Essa separação favorece a evolução independente de componentes do simulador, amplia sua reutilização em diferentes cenários e reforça seu papel como ferramenta de apoio à pesquisa em redes quânticas.
+
+\subsection{Alinhamento com os Planos Arquiteturais das RFCs}
+\label{subsec:alinhamento_rfcs}
+
+\{Falar do mapeamento explícito entre a arquitetura do QuantumNet e os três planos propostos na RFC 9340 e nos documentos do QIRG IETF: o Plano Quântico ou de Dados mapeado na pilha de protocolos, o Plano de Controle mapeado nos módulos de controle e roteamento, e o Plano de Gerenciamento mapeado nos módulos de configuração e telemetria\}
+
+\subsection{Fluxo de Experimentação e Interface Gráfica}
+\label{subsec:fluxo_gui}
+
+\{Falar do fluxo de trabalho do pesquisador no QuantumNet articulado com a interface gráfica, sintetizando a transição entre a parametrização de nós e canais, o desenho e persistência visual de topologias em formato JSON, a execução orientada a eventos e a exportação de métricas, complementando o detalhamento operacional mantido no anexo\}
+
+\section{Prova de Conceito e Validação Fundamental}
+\label{sec:prova_conceito}
+
+\{Falar da prova de conceito original baseada no cenário de solicitação e consumo de pares EPR em topologia em grade\}
+
+\{Falar detalhadamente sobre o algoritmo NEPR, explicitando o fluxo de requisição, roteamento por caminho mínimo, tentativas de heralding no enlace, colapso de nós intermediários por swapping e medição final em lote na aplicação\}
+
+\{Falar sobre os resultados de dinâmica da população de qubits vivos ao longo do tempo, analisando o pico inicial de alocação, a degradação natural por decoerência temporal, o equilíbrio dinâmico alcançado pela taxa de regeneração periódica e o impacto das requisições bem sucedidas e abortadas\}
+
+\{Falar sobre os resultados de fidelidade dos pares EPR em função da ordem de criação, evidenciando como o tempo de espera em memória causa maior decoerência nos primeiros pares gerados em comparação ao último par medido imediatamente\}
+
+\section{Casos de Uso}
+
+Os casos de uso apresentados nesta seção evidenciam a relevância do QuantumNet como ferramenta de apoio à pesquisa em redes quânticas. O simulador proposto já foi empregado em cenários de pesquisa distintos, incluindo estudos previamente publicados. A partir desses antecedentes, esta submissão retoma tais aplicações em formato sintético e as articula com demonstrações baseadas na implementação atualmente disponibilizada no repositório, permitindo observar as capacidades do simulador já exploradas na literatura e sua utilidade para novos experimentos. Detalhes adicionais sobre cada caso de teste estão disponíveis no Anexo \ref{anx:b}.
+
+\subsection{Simulação de ataques a repetidores quânticos}
+\label{subsec:caso_blackhole}
+
+Este estudo de caso consiste na modelagem de comportamentos maliciosos em repetidores quânticos, com foco nos ataques do tipo \textit{Black Hole Repeater}. Nesse cenário, o objetivo é analisar como a manipulação do processo de \textit{entanglement swapping} por nós comprometidos pode degradar o desempenho da rede sem necessariamente alterar métricas tradicionalmente observadas no monitoramento. No trabalho \cite{blackhole}, esse problema foi investigado por meio da modelagem de repetidores maliciosos capazes de introduzir erros deliberados nas operações de \textit{swapping} ou falsificar métricas operacionais, comprometendo a taxa de sucesso das requisições e a eficiência global da rede \cite{blackhole}.
+
+No repositório do QuantumNet, esse caso de uso é representado por uma implementação sintetizada do cenário de ataque, incorporada à dinâmica da camada de rede. A demonstração atualmente disponibilizada considera uma topologia linear composta por dois nós finais e dois repetidores intermediários, na qual um dos repetidores pode ser marcado como malicioso. A partir dessa configuração, o simulador permite injetar uma penalização controlada na probabilidade de sucesso do \textit{entanglement swapping}, tornando observável a degradação progressiva da taxa de sucesso fim a fim à medida que a intensidade do ataque aumenta.
+
+A partir disso, observa-se que o QuantumNet pode ser empregado para avaliar cenários adversariais que afetam diretamente os mecanismos de comunicação quântica, não se restrigindo às condições normais da rede. No artigo original, os experimentos avaliaram o impacto desses ataques em diferentes topologias e cenários, considerando métricas como taxa de sucesso das requisições, consumo de pares EPR e fidelidade média das rotas. Os resultados mostraram que os ataques podem reduzir significativamente a taxa de sucesso, enquanto produzem pouca variação em métricas como fidelidade e quantidade de EPR, o que dificulta sua detecção por técnicas tradicionais de monitoramento \cite{blackhole}. 
+
+\subsection{Agendamento de purificação na camada de enlace}
+\label{subsec:caso_purificacao}
+
+Esse cenário consiste na experimentação de estratégias de purificação de entrelaçamento na camada de enlace e é particularmente relevante em redes quânticas heterogêneas. Nessas redes a camada de enlace precisa decidir como combinar pares EPR degradados para produzir enlaces com fidelidade suficiente para as camadas superiores. 
+
+Em \cite{purificacao}, esse problema foi investigado por meio de uma estratégia híbrida de agendamento de purificação, voltada a três desafios principais: a estimação do número adequado de rodadas de purificação sem conhecimento prévio do tipo de ruído do canal, a baixa probabilidade agregada de sucesso das operações e o desperdício de recursos associado a pares EPR ociosos.
+
+No repositório do simulador, esse caso de uso é representado por uma implementação representativa sintetizada desse cenário, incorporada à sua camada de enlace. A demonstração disponibilizada no repositório permite configurar o tipo de ruído do canal, a quantidade inicial de pares EPR, os parâmetros de decoerência e a estratégia de purificação empregada. Em particular, o experimento evidencia o comportamento do motor probabilístico de purificação sob canais \textit{bit-flip} e Werner, contrastando um cenário favorável, em que a purificação evolui com sucesso, com um cenário adverso em que uma abordagem estática falha por insuficiência de recursos. Nesse mesmo cenário adverso, a demonstração também mostra o uso de um mecanismo de reserva de pares EPR, que permite recuperar o processo após falhas e concluir a purificação com sucesso.
+
+% Em conjunto, os casos de uso mostram que o QuantumNet oferece mais do que a reprodução de cenários isolados, servindo como uma base estruturada para experimentação em diferentes níveis da pilha de protocolos. Os resultados indicam que a organização em camadas favorece a separação de responsabilidades entre mecanismos de enlace, roteamento, controle e avaliação de desempenho, sem perder a integração entre esses níveis. Essa característica reforça a extensibilidade da ferramenta, permitindo incorporar, adaptar e analisar protocolos distintos de forma consistente, preservando a coerência arquitetural do simulador.
+
+\section{Conclusão e Trabalhos Futuros}  
+
+Este trabalho apresentou o QuantumNet, um simulador de redes quânticas de código
+aberto, orientado a eventos discretos e estruturado sob uma arquitetura modular em camadas. Os estudos já conduzidos com o simulador, apresentados como casos de uso, indicam a viabilidade da abordagem proposta. O uso do QuantumNet em publicações que exploram cenários e mecanismos distintos reforça seu valor como ferramenta de pesquisa e evidencia sua capacidade de representar, de forma consistente, fenômenos específicos de redes quânticas. Em conjunto, esses resultados mostram que sua organização em camadas favorece a separação de responsabilidades e amplia a extensibilidade da ferramenta.
+
+Como trabalhos futuros, pretende-se ampliar o suporte a novos cenários de aplicação, especialmente em contextos como computação quântica distribuída e computação quântica cega, além de integrar a ferramenta a outros softwares do ecossistema quântico. Além disso, planeja-se evoluir interface gráfica para uma estrutura de arrastar e soltar \textit{drag-and-drop}, facilitando o uso educacional do simulador.
+
+\{Falar da integração do simulador com kits de desenvolvimento de computação quântica externos para elevar a fidelidade da simulação de portas e circuitos locais\}
+
+\{Falar sobre a realização de análises formais de escalabilidade computacional conforme a topologia de nós e enlaces é expandida\}
+
+\{Falar sobre a incorporação de modelos analíticos avançados de ruído físico e decoerência ambiental nos canais de comunicação\}
+
+% Dessa forma, o QuantumNet consolida-se como uma base promissora para investigação em redes quânticas, contribuindo para acelerar o desenvolvimento, a análise e a validação de protocolos voltados à futura Internet Quântica.
+
+\section{Agradecimentos}
+Este trabalho foi parcialmente financiado pelo Conselho Nacional de Desenvolvimento Científico e Tecnológico (CNPq) por meio dos auxílios nº 403539/2020-0 e nº 400111/2023-3; e pela Fundação de Amparo à Pesquisa do Estado de São Paulo (FAPESP), sob os auxílios 2023/00811-0, 2023/00673-7, 2021/00199-8 (CPE SMARTNESS), 2020/04031-1 e 2018/23097-3. Também contou com o apoio da Propesp/UFPA, e da Venturus e da Fundação Guamá, por meio da proposta técnica 002/2025 – CITIAMAZON.
+
+\bibliographystyle{sbc}
+\bibliography{sbc-template}
+
+\appendix
+
+\section{Organização do Repositório e Reprodutibilidade}
+\label{anx:a}
+
+A organização do repositório do \textit{QuantumNet} separa documentação, exemplos de uso, código-fonte e arquivos de configuração do ambiente:
+
+\begin{itemize}
+    \item O diretório \texttt{/docs} reúne a documentação com arquivos descritivos sobre componentes centrais do simulador, como relógio de execução, controle, camadas, topologia e \textit{logging}, funcionando como apoio para compreensão do projeto.
+    
+    \item O diretório \texttt{/examples} concentra exemplos práticos e \textit{notebooks} voltados à demonstração de cenários e funcionalidades específicas, além dos casos de uso.
+    
+    \item O código principal do simulador encontra-se no diretório \texttt{/quantumnet}, que concentra a implementação do núcleo da ferramenta.
+    
+    \item Na raiz do repositório, estão os arquivos voltados à configuração e à reprodutibilidade do ambiente, além do arquivo \texttt{README.md}, que centraliza as instruções de instalação e execução. 
+\end{itemize}
+
+O \texttt{README} reúne os requisitos de instalação, os procedimentos de configuração do ambiente, os comandos de execução e um teste rápido de validação do simulador. Por esse motivo, optou-se por não reproduzir neste apêndice um guia operacional detalhado, concentrando-se aqui apenas na descrição geral da estratégia de reprodutibilidade adotada. O \textit{QuantumNet} pode ser executado localmente com \textit{Python 3.10}, a partir das dependências listadas em \texttt{requirements.txt}, ou em ambiente isolado com \textit{Docker}. Além disso, o repositório distingue dois cenários: (i) um ambiente mínimo, que permite a execução do simulador com suas dependências essenciais, e (ii) um ambiente ampliado, destinado à reprodução de \textit{notebooks} e experimentos interativos com dependências adicionais.
+
+Os experimentos reportados neste trabalho foram executados em um computador com sistema operacional \textit{Ubuntu} (versão 24.04), em arquitetura \textit{x64}, utilizando \textit{Python 3.10}. Essas informações complementam a descrição do ambiente de software e contextualizam as condições de execução adotadas na avaliação do simulador.
+
+
+\section{Demonstração dos Casos de Uso}
+\label{anx:b}
+
+Nesta seção, apresentamos em detalhes os cenários práticos de uso do simulador. Para evidenciar o funcionamento interno da ferramenta. A reprodução dos experimentos pode ser realizada diretamente pelos notebooks Jupyter disponibilizados no repositório do projeto, preferencialmente no ambiente configurado via Docker descrito no \textit{README}, embora essa estratégia não seja obrigatória. A partir de um ambiente previamente configurado, a execução deste caso de uso é realizada diretamente no notebook \texttt{demo\_attack.ipynb} e \texttt{demo\_purification.ipynb} disponíveis no diretório \texttt{/examples}  \footnote{\url{https://github.com/quantumgercom/QuantumNet/tree/main/examples}}. Para reproduzir o experimento, basta abrir os arquivos e executar sequencialmente todas as células.
+
+\subsection{Simulação de ataques a repetidores quânticos}
+
+No caso de uso \ref{subsec:caso_blackhole} Simulação de ataques a repetidores quânticos, o resultado esperado é a geração de duas visualizações comparativas que evidenciam o impacto de um ataque do tipo \textit{black hole repeater} sobre o repetidor R2. 
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.6\linewidth]{black_hole_comparacao.png}
+    \caption{Rede íntegra vs. R2 malicioso.}
+    \label{fig:g1}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.5\linewidth]{image.png}
+    \caption{Impacto da intensidade do ataque.}
+    \label{fig:g2}
+\end{figure}
+
+Na Figura \ref{fig:g1}, compara-se a taxa de sucesso da rede em duas condições: uma rede íntegra, em que todos os repetidores operam normalmente, e uma rede comprometida, em que R2 atua de forma maliciosa ao reduzir a probabilidade de sucesso do \textit{entanglement swapping}.
+
+O segundo gráfico, representado na Figura \ref{fig:g2}, apresenta uma análise de sensibilidade em relação à intensidade do ataque, mostrando a degradação progressiva da taxa de sucesso à medida que aumenta a penalização imposta ao processo de \textit{swapping}. Essa visualização permite observar que o comprometimento do repetidor afeta diretamente a conectividade quântica estabelecida entre os nós extremos, reforçando como falhas maliciosas em elementos intermediários podem comprometer a operação global da rede mesmo sem alterar explicitamente sua topologia.
+
+\subsection{Agendamento de purificação na camada de enlace}
+No caso de uso \ref{subsec:caso_purificacao} Agendamento de purificação na camada de enlace, o resultado esperado é a produção de uma saída textual detalhada que descreve, passo a passo, a execução do processo de purificação em um canal sujeito a ruído do tipo \textit{Werner}. Na configuração apresentada no notebook, o experimento utiliza um pool de reserva com seis pares EPR adicionais, permitindo que o agendador híbrido reaja a falhas probabilísticas ocorridas durante as rodadas de purificação.  Na última célula no notebook, observa-se na saída final o provisionamento inicial do canal, o início da estratégia simétrica, as tentativas de recuperação acionadas após falhas em rodadas intermediárias e a conclusão bem-sucedida da purificação. Como comportamento esperado, o texto final evidencia que, mesmo sob as mesmas condições ruidosas em que uma abordagem estática falharia, o uso do pool de reserva permite evitar o aborto do processo e completar a purificação com sucesso. No cenário demonstrado, a execução termina com fidelidade final de aproximadamente 0{,}926396, confirmando que o mecanismo de agendamento híbrido consegue restaurar a execução diante de falhas probabilísticas e preservar a viabilidade do enlace quântico.
+
+\section{Interface Gráfica}
+\label{anx:c}
+
+A interface gráfica do QuantumNet foi concebida para concentrar a configuração dos principais elementos da preparação de experimentos e simulações. No arquivo \texttt{README} estão listados os passos para executar a interface gráfica. A figura \ref{fig:parameters}, dividida em 3 partes, demonstra um exemplo de uso dessa interface gráfica:
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=1\linewidth]{parameters.pdf}
+    \caption{Interface gráfica do QuantumNet para seleção e configuração de parâmetros da simulação.}
+    \label{fig:parameters}
+\end{figure}
+
+Na parte \textbf{1} é possível visualizar a barra lateral que reúne três seções principais da interface: \textit{Parameters}, \textit{Topology} e \textit{Version}. Na parte \textbf{2}, seção de parâmetros, a interface mostra os atributos configuráveis e padronizados da rede. Esses são valores que influenciam diretamente o comportamento da simulação. Cada elemento apresenta um ícone de ajuda contextual, acessível ao passar o cursor do mouse, que descreve o significado do parâmetro e o impacto esperado de sua modificação sobre a rede. A parte \textbf{3} mostra o final da página de parâmetros, que trata da definição da topologia a ser utilizada na simulação. O usuário pode construir uma topologia durante o próprio \textit{script}, basta não marcar o botão \texttt{Set Topology}. Mas, se preferir, pode utilizar uma topologia padrão previamente definida ou a partir de um JSON, desde que explicite o nome do arquivo no campo indicado. Em seguida, ao clicar no botão de salvar, essas informações são persistidas em um arquivo de configuração em formato YAML, presentes no diretório \texttt{config}.
+
+Ao selecionar no menu lateral para a seção \textit{Topology}, a Figura \ref{fig:topology}, dividida em 3 partes, mostra a seção dedicada à edição da topologia propriamente dita.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=1\linewidth,height=5cm]{topology.pdf}
+    \caption{Interface gráfica do QuantumNet para construção e edição da topologia da rede, incluindo (1) área visual interativa para manipulação dos nós e conexões, (2) painel de configuração dos elementos selecionados e (3) visualização do arquivo JSON gerado.}
+    \label{fig:topology}
+\end{figure}
+
+A parte \textbf{1} mostra a tela onde o usuário interage com uma lousa para construção e modificação visual da rede. Aqui é possível adicionar novos nós, remover elementos existentes e realizar os ajustes conforme a necessidade do cenário. Dentro desse fluxo, o usuário pode optar por trabalhar com um arquivo JSON próprio ou reutilizar um arquivo padrão já previsto pela configuração geral. A parte \textbf{2}, ao selecionar um nó, a interface abre um formulário para aquele elemento, no qual são disponibilizadas as opções de configuração correspondentes, além de controles auxiliares para persistência e recuperação do cenário em edição. Assim como ocorre na seção de parâmetros, cada atributo configurável é acompanhado de um ícone de interrogação, que informa ao usuário o efeito da alteração realizada. Por último, na parte \textbf{3}, é possível acompanhar a prévia do arquivo JSON.
+
+A relação entre a topologia e os parâmetros é mantida por meio da referência definida na seção de parâmetros: ao indicar no arquivo global o nome exato da topologia desejada, torna-se possível associar corretamente a configuração global da rede ao arquivo JSON correspondente. As informações globais e a descrição da topologia permanecem armazenadas em arquivos distintos, porém relacionados entre si. Para entender como utilizar essa estratégia de arquivos, o Notebook \texttt{demo\_default\_topology.ipynb}, presente no diretório \texttt{examples} do repositório, mostra um exemplo de uso dos arquivos de configuração da rede e da topologia para a criação de um script de simulação.
+
+\end{document}

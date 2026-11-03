@@ -1,0 +1,26 @@
+# LaTeX / TeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.nav
+*.snm
+*.vrb
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+
+# Registro (Isolamento total: documentação de registro e dados confidenciais)
+Registro/

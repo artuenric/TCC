@@ -1,0 +1,33 @@
+{
+  "project": {
+    "id": "3e8f88b3-308a-485f-a333-bf86bd79aa8f",
+    "name": "TCC"
+  },
+  "next_task_id": 13,
+  "columns": [
+    {
+      "id": "todo",
+      "name": "Todo",
+      "order": 0
+    },
+    {
+      "id": "in-progress",
+      "name": "In Progress",
+      "order": 1
+    },
+    {
+      "id": "done",
+      "name": "Done",
+      "order": 2
+    },
+    {
+      "id": "registro-done",
+      "name": "Registro DONE",
+      "order": 3
+    }
+  ],
+  "board": {
+    "sort": "custom"
+  },
+  "task_model": "default"
+}
