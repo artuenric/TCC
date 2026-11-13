@@ -12,10 +12,10 @@ Este documento define regras, restrições e orientações operacionais para age
 
 ---
 
-## 2. Integridade dos Arquivos Originais em `LaTeX/`
+## 2. Integridade dos Arquivos Originais em `LaTeX/` e Escopo de Edição
 
-- **Nenhuma pasta existente dentro de `LaTeX/` (`Ref_SalaoDeFerramentas/`, `Ref_SBCCQ26/`, etc.) deve ser modificada ou editada.** Elas funcionam estritamente como referências imutáveis.
-- O trabalho da versão estendida será realizado em uma nova pasta chamada **`Estendida`** (por exemplo, `LaTeX/Estendida`), que servirá como base para o projeto do TCC (inicialmente clonada a partir de `Ref_SalaoDeFerramentas`).
+- **O SBCCQ (`Ref_SBCCQ26/`) e o SALÃO DE FERRAMENTAS (`Ref_SalaoDeFerramentas/`) são exclusivos para consulta.** Nenhuma pasta ou arquivo de referência dentro de `LaTeX/` deve ser modificado ou editado. Eles funcionam estritamente como referências imutáveis.
+- **Local único de trabalho e escrita:** Sempre que o usuário pedir para mexer no texto, continuar escrevendo, refatorar, inserir elementos, notas ou qualquer alteração no texto do TCC, o agente deve atuar **exclusivamente na pasta `LaTeX/Estendida`** (especificamente no arquivo `LaTeX/Estendida/main.tex`).
 
 ---
 

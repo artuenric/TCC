@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagrama de Fluxo de Execução entre Camadas - QuantumNet</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .diagram-container {
+      width: 900px;
+      background: #ffffff;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .layer-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.6px;
+    }
+
+    .layer-en {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      font-weight: normal;
+      opacity: 0.9;
+    }
+
+    .layer-desc {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 11px;
+    }
+
+    .card-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9.5px;
+      font-weight: bold;
+      fill: #0f172a;
+    }
+
+    .card-desc {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 9.5px;
+      font-style: italic;
+      fill: #475569;
+    }
+
+    @page {
+      margin: 0;
+      size: 900px 580px;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        margin: 0;
+        min-height: auto;
+      }
+      .diagram-container {
+        width: 900px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 900 575" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Marcador para seta de fluxo descendente -->
+        <marker id="arrow-down" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0f172a" />
+        </marker>
+
+        <!-- Marcador para seta de fluxo ascendente -->
+        <marker id="arrow-up" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0f172a" />
+        </marker>
+      </defs>
+
+      <!-- ================= TOPO: CARDS DE ENTRADA E SAÍDA ================= -->
+      <!-- Card Entrada Topo Esquerdo -->
+      <g id="card-top-in">
+        <rect x="65" y="10" width="230" height="34" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+        <text x="180" y="23" text-anchor="middle" class="card-title">run_app("QKD_E91", ...)</text>
+        <text x="180" y="36" text-anchor="middle" class="card-desc">Disparo da aplicação pelo usuário</text>
+      </g>
+      <!-- Seta do Card Topo para Camada 5 -->
+      <line x1="180" y1="44" x2="180" y2="56" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrow-down)" />
+
+      <!-- Card Saída Topo Direito -->
+      <g id="card-top-out">
+        <rect x="605" y="10" width="230" height="34" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+        <text x="720" y="23" text-anchor="middle" class="card-title">e91_complete</text>
+        <text x="720" y="36" text-anchor="middle" class="card-desc">Chave simétrica compartilhada</text>
+      </g>
+      <!-- Seta da Camada 5 para Card Topo -->
+      <line x1="720" y1="58" x2="720" y2="46" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-up)" />
+
+      <!-- ================= CAMADA 5: APLICAÇÃO (PLANO ROXO / VIOLETA) ================= -->
+      <g id="layer-application">
+        <polygon points="95,58 805,58 850,98 50,98" fill="#f3e8ff" stroke="#8b5cf6" stroke-width="1.5" stroke-linejoin="round" />
+        <polygon points="50,98 850,98 850,103 50,103" fill="#d8b4fe" stroke="#8b5cf6" stroke-width="1.5" stroke-linejoin="round" />
+        <text x="450" y="77" text-anchor="middle">
+          <tspan class="layer-title" fill="#581c87">CAMADA DE APLICAÇÃO</tspan>
+          <tspan dx="10" class="layer-en" fill="#6b21a8">(Application Layer)</tspan>
+        </text>
+        <text x="450" y="92" text-anchor="middle" class="layer-desc" fill="#3b0764">
+          Orquestração de protocolos de rede quântica e serviços de usuário: QKD E91 e NEPR
+        </text>
+      </g>
+
+      <!-- Intervalo 5 -> 4: Cards Intermediários e Setas -->
+      <line x1="180" y1="103" x2="180" y2="114" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrow-down)" />
+      <g id="card-call-transport">
+        <rect x="65" y="116" width="230" height="34" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+        <text x="180" y="129" text-anchor="middle" class="card-title">run_transport_layer()</text>
+        <text x="180" y="142" text-anchor="middle" class="card-desc">Demanda de transmissão fim a fim</text>
+      </g>
+      <line x1="180" y1="150" x2="180" y2="161" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrow-down)" />
+
+      <line x1="720" y1="163" x2="720" y2="152" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-up)" />
+      <g id="card-res-transport">
+        <rect x="605" y="116" width="230" height="34" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+        <text x="720" y="129" text-anchor="middle" class="card-title">transport_complete</text>
+        <text x="720" y="142" text-anchor="middle" class="card-desc">Teletransporte quântico consumado</text>
+      </g>
+      <line x1="720" y1="116" x2="720" y2="105" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-up)" />
+
+      <!-- ================= CAMADA 4: TRANSPORTE (PLANO AZUL CELESTE) ================= -->
+      <g id="layer-transport">
+        <polygon points="95,163 805,163 850,203 50,203" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" stroke-linejoin="round" />
+        <polygon points="50,203 850,203 850,208 50,208" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" stroke-linejoin="round" />
+        <text x="450" y="182" text-anchor="middle">
+          <tspan class="layer-title" fill="#0369a1">CAMADA DE TRANSPORTE</tspan>
+          <tspan dx="10" class="layer-en" fill="#0284c7">(Transport Layer)</tspan>
+        </text>
+        <text x="450" y="197" text-anchor="middle" class="layer-desc" fill="#0c4a6e">
+          Teletransporte de estados quânticos, cálculo de fidelidade acumulada e reposição de qubits
+        </text>
+      </g>
+
+      <!-- Intervalo 4 -> 3: Cards Intermediários e Setas -->
+      <line x1="180" y1="208" x2="180" y2="219" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrow-down)" />
+      <g id="card-call-network">
+        <rect x="65" y="221" width="230" height="34" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+        <text x="180" y="234" text-anchor="middle" class="card-title">request_entanglement()</text>
+        <text x="180" y="247" text-anchor="middle" class="card-desc">Roteamento e decomposição em saltos</text>
+      </g>
+      <line x1="180" y1="255" x2="180" y2="266" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrow-down)" />
+
+      <line x1="720" y1="268" x2="720" y2="257" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-up)" />
+      <g id="card-res-network">
+        <rect x="605" y="221" width="230" height="34" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+        <text x="720" y="234" text-anchor="middle" class="card-title">swapping_complete</text>
+        <text x="720" y="247" text-anchor="middle" class="card-desc">Par EPR fim a fim estabelecido</text>
+      </g>
+      <line x1="720" y1="221" x2="720" y2="210" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-up)" />
+
+      <!-- ================= CAMADA 3: REDE (PLANO CIANO / TEAL) ================= -->
+      <g id="layer-network">
+        <polygon points="95,268 805,268 850,308 50,308" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" stroke-linejoin="round" />
+        <polygon points="50,308 850,308 850,313 50,313" fill="#99f6e4" stroke="#0d9488" stroke-width="1.5" stroke-linejoin="round" />
+        <text x="450" y="287" text-anchor="middle">
+          <tspan class="layer-title" fill="#0f766e">CAMADA DE REDE</tspan>
+          <tspan dx="10" class="layer-en" fill="#0d9488">(Network Layer)</tspan>
+        </text>
+        <text x="450" y="302" text-anchor="middle" class="layer-desc" fill="#134e4a">
+          Roteamento em grafo, busca de caminho mínimo de Dijkstra e Entanglement Swapping
+        </text>
+      </g>
+
+      <!-- Intervalo 3 -> 2: Cards Intermediários e Setas -->
+      <line x1="180" y1="313" x2="180" y2="324" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrow-down)" />
+      <g id="card-call-link">
+        <rect x="65" y="326" width="230" height="34" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+        <text x="180" y="339" text-anchor="middle" class="card-title">request()</text>
+        <text x="180" y="352" text-anchor="middle" class="card-desc">Solicitação de enlace entre vizinhos</text>
+      </g>
+      <line x1="180" y1="360" x2="180" y2="371" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrow-down)" />
+
+      <line x1="720" y1="373" x2="720" y2="362" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-up)" />
+      <g id="card-res-link">
+        <rect x="605" y="326" width="230" height="34" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+        <text x="720" y="339" text-anchor="middle" class="card-title">link_request_success</text>
+        <text x="720" y="352" text-anchor="middle" class="card-desc">Pares locais purificados e validados</text>
+      </g>
+      <line x1="720" y1="326" x2="720" y2="315" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-up)" />
+
+      <!-- ================= CAMADA 2: ENLACE (PLANO VERDE / ESMERALDA) ================= -->
+      <g id="layer-link">
+        <polygon points="95,373 805,373 850,413 50,413" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" stroke-linejoin="round" />
+        <polygon points="50,413 850,413 850,418 50,418" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5" stroke-linejoin="round" />
+        <text x="450" y="392" text-anchor="middle">
+          <tspan class="layer-title" fill="#15803d">CAMADA DE ENLACE</tspan>
+          <tspan dx="10" class="layer-en" fill="#16a34a">(Link Layer)</tspan>
+        </text>
+        <text x="450" y="407" text-anchor="middle" class="layer-desc" fill="#14532d">
+          Heralding entre nós adjacentes, purificação simétrica e bombeamento com pool de reserva
+        </text>
+      </g>
+
+      <!-- Intervalo 2 -> 1: Cards Intermediários e Setas -->
+      <line x1="180" y1="418" x2="180" y2="429" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrow-down)" />
+      <g id="card-call-physical">
+        <rect x="65" y="431" width="230" height="34" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+        <text x="180" y="444" text-anchor="middle" class="card-title">echp() / create_epr_pair()</text>
+        <text x="180" y="457" text-anchor="middle" class="card-desc">Emissão física e protocolo de anúncio</text>
+      </g>
+      <line x1="180" y1="465" x2="180" y2="476" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrow-down)" />
+
+      <line x1="720" y1="478" x2="720" y2="467" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-up)" />
+      <g id="card-res-physical">
+        <rect x="605" y="431" width="230" height="34" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+        <text x="720" y="444" text-anchor="middle" class="card-title">echp_success</text>
+        <text x="720" y="457" text-anchor="middle" class="card-desc">Pares EPR brutos gerados no canal</text>
+      </g>
+      <line x1="720" y1="431" x2="720" y2="420" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-up)" />
+
+      <!-- ================= CAMADA 1: FÍSICA (PLANO ROSA / MAGENTA) ================= -->
+      <g id="layer-physical">
+        <polygon points="95,478 805,478 850,518 50,518" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" stroke-linejoin="round" />
+        <polygon points="50,518 850,518 850,523 50,523" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5" stroke-linejoin="round" />
+        <text x="450" y="497" text-anchor="middle">
+          <tspan class="layer-title" fill="#be185d">CAMADA FÍSICA</tspan>
+          <tspan dx="10" class="layer-en" fill="#db2777">(Physical Layer)</tspan>
+        </text>
+        <text x="450" y="512" text-anchor="middle" class="layer-desc" fill="#831843">
+          Hardware simulado, memórias quânticas, alocação de qubits e modelo de decoerência temporal
+        </text>
+      </g>
+
+      <!-- ================= BASE INFERIOR (CONVERSÃO DE RECURSOS - SETA TOTALMENTE LISA) ================= -->
+      <line x1="180" y1="523" x2="180" y2="546" stroke="#0f172a" stroke-width="1.5" />
+      <line x1="180" y1="546" x2="333" y2="546" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrow-down)" />
+
+      <!-- Card Inferior de Recursos Físicos -->
+      <g id="card-base-epr">
+        <rect x="335" y="529" width="230" height="34" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+        <text x="450" y="542" text-anchor="middle" class="card-title">epr_created</text>
+        <text x="450" y="555" text-anchor="middle" class="card-desc">Pares EPR alocados em memória</text>
+      </g>
+
+      <!-- Continuação totalmente lisa (sem tracejado) -->
+      <line x1="565" y1="546" x2="720" y2="546" stroke="#0f172a" stroke-width="1.5" />
+      <line x1="720" y1="546" x2="720" y2="525" stroke="#0f172a" stroke-width="1.5" marker-end="url(#arrow-up)" />
+
+    </svg>
+  </div>
+
+</body>
+</html>
