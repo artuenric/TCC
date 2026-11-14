@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topologia em Grade 3x4 do Experimento de Validação - QuantumNet</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .diagram-container {
+      width: 900px;
+      background: #ffffff;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .font-sans {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .font-serif {
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    .node-id {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .node-role {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9px;
+      font-weight: bold;
+    }
+
+    .node-info {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 8.5px;
+      fill: #475569;
+    }
+
+    .badge-route {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5px;
+      font-weight: bold;
+    }
+
+    .legend-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9.5px;
+      font-weight: bold;
+      fill: #0f172a;
+    }
+
+    .legend-desc {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 9px;
+      fill: #334155;
+    }
+
+    .tech-note {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 10.5px;
+      fill: #334155;
+    }
+
+    @page {
+      margin: 0;
+      size: 900px 500px;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        margin: 0;
+        min-height: auto;
+      }
+      .diagram-container {
+        width: 900px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Marcador seta rota ativa -->
+        <marker id="arrow-route" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+        </marker>
+
+        <!-- Seta fim a fim verde -->
+        <marker id="arrow-end" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
+        </marker>
+      </defs>
+
+      <!-- ======================================================================= -->
+      <!-- CANAIS QUÂNTICOS DA GRADE (ENLACES FÍSICOS ENTRE OS 12 NÓS)              -->
+      <!-- ======================================================================= -->
+      <!-- Coordenadas dos nós da grade 3x4:
+           Colunas X: Col 0 = 110, Col 1 = 330, Col 2 = 550, Col 3 = 770
+           Linhas Y:  Lin 0 = 70,  Lin 1 = 200, Lin 2 = 330
+      -->
+      <g id="grid-channels" stroke="#cbd5e1" stroke-width="2">
+        <!-- Canais Horizontais Linha 0 -->
+        <line x1="110" y1="70" x2="330" y2="70" />
+        <line x1="330" y1="70" x2="550" y2="70" />
+        <line x1="550" y1="70" x2="770" y2="70" />
+
+        <!-- Canais Horizontais Linha 1 -->
+        <line x1="110" y1="200" x2="330" y2="200" />
+        <line x1="330" y1="200" x2="550" y2="200" />
+        <line x1="550" y1="200" x2="770" y2="200" />
+
+        <!-- Canais Horizontais Linha 2 -->
+        <line x1="110" y1="330" x2="330" y2="330" />
+        <line x1="330" y1="330" x2="550" y2="330" />
+        <line x1="550" y1="330" x2="770" y2="330" />
+
+        <!-- Canais Verticais Coluna 0 -->
+        <line x1="110" y1="70" x2="110" y2="200" />
+        <line x1="110" y1="200" x2="110" y2="330" />
+
+        <!-- Canais Verticais Coluna 1 -->
+        <line x1="330" y1="70" x2="330" y2="200" />
+        <line x1="330" y1="200" x2="330" y2="330" />
+
+        <!-- Canais Verticais Coluna 2 -->
+        <line x1="550" y1="70" x2="550" y2="200" />
+        <line x1="550" y1="200" x2="550" y2="330" />
+
+        <!-- Canais Verticais Coluna 3 -->
+        <line x1="770" y1="70" x2="770" y2="200" />
+        <line x1="770" y1="200" x2="770" y2="330" />
+      </g>
+
+      <!-- ======================================================================= -->
+      <!-- ROTA MÍNIMA ATIVA DO EXPERIMENTO NEPR: ALICE (2) -> 6 -> 5 -> BOB (9)   -->
+      <!-- ======================================================================= -->
+      <g id="active-route" stroke="#0284c7" stroke-width="4" stroke-linecap="round">
+        <!-- Salto 1: Nó 2 -> Nó 6 -->
+        <line x1="550" y1="70" x2="550" y2="200" />
+        <!-- Salto 2: Nó 6 -> Nó 5 -->
+        <line x1="550" y1="200" x2="330" y2="200" />
+        <!-- Salto 3: Nó 5 -> Nó 9 -->
+        <line x1="330" y1="200" x2="330" y2="330" />
+      </g>
+
+      <!-- Badges de pares EPR locais nos enlaces da rota ativa -->
+      <g id="route-epr-badges">
+        <!-- Salto 1: (2, 6) -->
+        <rect x="560" y="125" width="85" height="18" rx="2" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+        <text x="602" y="137" text-anchor="middle" class="badge-route" fill="#0369a1">EPR Salto 1</text>
+
+        <!-- Salto 2: (6, 5) -->
+        <rect x="400" y="172" width="85" height="18" rx="2" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+        <text x="442" y="184" text-anchor="middle" class="badge-route" fill="#0369a1">EPR Salto 2</text>
+
+        <!-- Salto 3: (5, 9) -->
+        <rect x="235" y="255" width="85" height="18" rx="2" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+        <text x="277" y="267" text-anchor="middle" class="badge-route" fill="#0369a1">EPR Salto 3</text>
+      </g>
+
+      <!-- Enlace Fim a Fim Resultante (Alice Nó 2 <---> Bob Nó 9) -->
+      <path d="M 550 70 C 660 170, 480 370, 330 330" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="6,4" />
+      <rect x="545" y="235" width="165" height="22" rx="3" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2" />
+      <circle cx="557" cy="246" r="4" fill="#059669" />
+      <text x="632" y="250" text-anchor="middle" class="badge-route" fill="#065f46">Par EPR Fim a Fim (NEPR)</text>
+
+      <!-- ======================================================================= -->
+      <!-- OS 12 NÓS DA GRADE 3X4                                                  -->
+      <!-- ======================================================================= -->
+
+      <!-- LINHA 0: Nós 0, 1, 2, 3 -->
+      <!-- Nó 0 (Neutro) -->
+      <g id="node-0" transform="translate(110, 70)">
+        <rect x="-45" y="-30" width="90" height="60" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" />
+        <text x="0" y="-8" text-anchor="middle" class="node-id" fill="#0f172a">Nó 0</text>
+        <text x="0" y="8" text-anchor="middle" class="node-info">10 qubits</text>
+        <text x="0" y="20" text-anchor="middle" class="node-info">+5 a cada 10c</text>
+      </g>
+
+      <!-- Nó 1 (Neutro) -->
+      <g id="node-1" transform="translate(330, 70)">
+        <rect x="-45" y="-30" width="90" height="60" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" />
+        <text x="0" y="-8" text-anchor="middle" class="node-id" fill="#0f172a">Nó 1</text>
+        <text x="0" y="8" text-anchor="middle" class="node-info">10 qubits</text>
+        <text x="0" y="20" text-anchor="middle" class="node-info">+5 a cada 10c</text>
+      </g>
+
+      <!-- Nó 2: ALICE (DESTAQUE VIOLETA / PÚRPURA - ORIGEM NEPR) -->
+      <g id="node-2-alice" transform="translate(550, 70)">
+        <rect x="-55" y="-32" width="110" height="64" rx="5" fill="#faf5ff" stroke="#7c3aed" stroke-width="2" />
+        <rect x="-55" y="-32" width="110" height="20" rx="5" fill="#7c3aed" />
+        <text x="0" y="-18" text-anchor="middle" class="node-role" fill="#ffffff">ALICE (ORIGEM)</text>
+        <text x="0" y="3" text-anchor="middle" class="node-id" fill="#581c87">Nó 2</text>
+        <text x="0" y="16" text-anchor="middle" class="node-info">Origem NEPR (10 reqs)</text>
+        <text x="0" y="26" text-anchor="middle" class="node-info">Demanda 3 pares EPR</text>
+      </g>
+
+      <!-- Nó 3 (Neutro) -->
+      <g id="node-3" transform="translate(770, 70)">
+        <rect x="-45" y="-30" width="90" height="60" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" />
+        <text x="0" y="-8" text-anchor="middle" class="node-id" fill="#0f172a">Nó 3</text>
+        <text x="0" y="8" text-anchor="middle" class="node-info">10 qubits</text>
+        <text x="0" y="20" text-anchor="middle" class="node-info">+5 a cada 10c</text>
+      </g>
+
+      <!-- LINHA 1: Nós 4, 5, 6, 7 -->
+      <!-- Nó 4 (Neutro) -->
+      <g id="node-4" transform="translate(110, 200)">
+        <rect x="-45" y="-30" width="90" height="60" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" />
+        <text x="0" y="-8" text-anchor="middle" class="node-id" fill="#0f172a">Nó 4</text>
+        <text x="0" y="8" text-anchor="middle" class="node-info">10 qubits</text>
+        <text x="0" y="20" text-anchor="middle" class="node-info">+5 a cada 10c</text>
+      </g>
+
+      <!-- Nó 5: REPETIDOR INTERMEDIÁRIO NA ROTA (DESTAQUE AZUL) -->
+      <g id="node-5-rep" transform="translate(330, 200)">
+        <rect x="-52" y="-32" width="104" height="64" rx="5" fill="#eff6ff" stroke="#0284c7" stroke-width="2" />
+        <rect x="-52" y="-32" width="104" height="18" rx="5" fill="#0284c7" />
+        <text x="0" y="-19" text-anchor="middle" class="node-role" fill="#ffffff">REPETIDOR R2</text>
+        <text x="0" y="2" text-anchor="middle" class="node-id" fill="#0369a1">Nó 5</text>
+        <text x="0" y="15" text-anchor="middle" class="node-info">Entanglement Swapping</text>
+        <text x="0" y="26" text-anchor="middle" class="node-info">Intermediário da rota</text>
+      </g>
+
+      <!-- Nó 6: REPETIDOR INTERMEDIÁRIO NA ROTA (DESTAQUE AZUL) -->
+      <g id="node-6-rep" transform="translate(550, 200)">
+        <rect x="-52" y="-32" width="104" height="64" rx="5" fill="#eff6ff" stroke="#0284c7" stroke-width="2" />
+        <rect x="-52" y="-32" width="104" height="18" rx="5" fill="#0284c7" />
+        <text x="0" y="-19" text-anchor="middle" class="node-role" fill="#ffffff">REPETIDOR R1</text>
+        <text x="0" y="2" text-anchor="middle" class="node-id" fill="#0369a1">Nó 6</text>
+        <text x="0" y="15" text-anchor="middle" class="node-info">Entanglement Swapping</text>
+        <text x="0" y="26" text-anchor="middle" class="node-info">Intermediário da rota</text>
+      </g>
+
+      <!-- Nó 7 (Neutro) -->
+      <g id="node-7" transform="translate(770, 200)">
+        <rect x="-45" y="-30" width="90" height="60" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" />
+        <text x="0" y="-8" text-anchor="middle" class="node-id" fill="#0f172a">Nó 7</text>
+        <text x="0" y="8" text-anchor="middle" class="node-info">10 qubits</text>
+        <text x="0" y="20" text-anchor="middle" class="node-info">+5 a cada 10c</text>
+      </g>
+
+      <!-- LINHA 2: Nós 8, 9, 10, 11 -->
+      <!-- Nó 8 (Neutro) -->
+      <g id="node-8" transform="translate(110, 330)">
+        <rect x="-45" y="-30" width="90" height="60" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" />
+        <text x="0" y="-8" text-anchor="middle" class="node-id" fill="#0f172a">Nó 8</text>
+        <text x="0" y="8" text-anchor="middle" class="node-info">10 qubits</text>
+        <text x="0" y="20" text-anchor="middle" class="node-info">+5 a cada 10c</text>
+      </g>
+
+      <!-- Nó 9: BOB (DESTAQUE ESMERALDA / VERDE - DESTINO NEPR) -->
+      <g id="node-9-bob" transform="translate(330, 330)">
+        <rect x="-55" y="-32" width="110" height="64" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+        <rect x="-55" y="-32" width="110" height="20" rx="5" fill="#059669" />
+        <text x="0" y="-18" text-anchor="middle" class="node-role" fill="#ffffff">BOB (DESTINO)</text>
+        <text x="0" y="3" text-anchor="middle" class="node-id" fill="#065f46">Nó 9</text>
+        <text x="0" y="16" text-anchor="middle" class="node-info">Destino NEPR</text>
+        <text x="0" y="26" text-anchor="middle" class="node-info">Recepção de 3 pares EPR</text>
+      </g>
+
+      <!-- Nó 10 (Neutro) -->
+      <g id="node-10" transform="translate(550, 330)">
+        <rect x="-45" y="-30" width="90" height="60" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" />
+        <text x="0" y="-8" text-anchor="middle" class="node-id" fill="#0f172a">Nó 10</text>
+        <text x="0" y="8" text-anchor="middle" class="node-info">10 qubits</text>
+        <text x="0" y="20" text-anchor="middle" class="node-info">+5 a cada 10c</text>
+      </g>
+
+      <!-- Nó 11 (Neutro) -->
+      <g id="node-11" transform="translate(770, 330)">
+        <rect x="-45" y="-30" width="90" height="60" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" />
+        <text x="0" y="-8" text-anchor="middle" class="node-id" fill="#0f172a">Nó 11</text>
+        <text x="0" y="8" text-anchor="middle" class="node-info">10 qubits</text>
+        <text x="0" y="20" text-anchor="middle" class="node-info">+5 a cada 10c</text>
+      </g>
+
+      <!-- ======================================================================= -->
+      <!-- LEGENDA TÉCNICA E PARÂMETROS OPERACIONAIS                               -->
+      <!-- ======================================================================= -->
+      <g id="legenda-inferior">
+        <rect x="50" y="405" width="800" height="48" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+
+        <!-- Item 1: Alice e Bob -->
+        <circle cx="75" cy="422" r="6" fill="#7c3aed" />
+        <text x="90" y="425" class="legend-title">Nós Terminais:</text>
+        <text x="175" y="425" class="legend-desc">Alice (Nó 2, origem) e Bob (Nó 9, destino)</text>
+
+        <!-- Item 2: Repetidores -->
+        <circle cx="75" cy="442" r="6" fill="#0284c7" />
+        <text x="90" y="445" class="legend-title">Repetidores:</text>
+        <text x="160" y="445" class="legend-desc">Nós 6 e 5 (rota mínima de menor custo computada pelo Controller)</text>
+
+        <!-- Item 3: Regeneração -->
+        <circle cx="505" cy="422" r="6" fill="#94a3b8" />
+        <text x="520" y="425" class="legend-title">Estoque Quântico:</text>
+        <text x="615" y="425" class="legend-desc">10 qubits iniciais por nó, regeneração +5 a cada 10 ciclos</text>
+
+        <!-- Item 4: Enlace Fim a Fim -->
+        <line x1="500" y1="442" x2="512" y2="442" stroke="#059669" stroke-width="2.5" stroke-dasharray="3,2" />
+        <text x="520" y="445" class="legend-title">Enlace Fim a Fim:</text>
+        <text x="620" y="445" class="legend-desc">3 pares EPR estabelecidos por requisição NEPR</text>
+      </g>
+
+      <!-- Nota de rodapé técnica -->
+      <text x="450" y="480" text-anchor="middle" class="tech-note">
+        Topologia em grade 3x4 do experimento de validação com roteamento em menor caminho e regeneração periódica
+      </text>
+
+    </svg>
+  </div>
+
+</body>
+</html>

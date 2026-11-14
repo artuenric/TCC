@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fluxo de Trabalho Experimental em Quatro Etapas - QuantumNet</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .diagram-container {
+      width: 900px;
+      background: #ffffff;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .font-sans {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .font-serif {
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    .step-number {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      fill: #ffffff;
+    }
+
+    .step-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .step-item {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.8px;
+      fill: #1e293b;
+    }
+
+    .step-desc {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 9px;
+      fill: #475569;
+    }
+
+    .artifact-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9px;
+      font-weight: bold;
+    }
+
+    .tech-note {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 10.5px;
+      fill: #334155;
+    }
+
+    @page {
+      margin: 0;
+      size: 900px 360px;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        margin: 0;
+        min-height: auto;
+      }
+      .diagram-container {
+        width: 900px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Marcador seta de transição entre etapas -->
+        <marker id="arrow-pipeline" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+        </marker>
+      </defs>
+
+      <!-- ======================================================================= -->
+      <!-- ETAPA 1: PARAMETRIZAÇÃO GLOBAL (AZUL ESCURO)                            -->
+      <!-- ======================================================================= -->
+      <g id="step-1">
+        <rect x="25" y="25" width="195" height="265" rx="5" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5" />
+        
+        <!-- Cabeçalho do Card -->
+        <rect x="25" y="25" width="195" height="38" rx="5" fill="#0284c7" />
+        <circle cx="48" cy="44" r="11" fill="#0369a1" stroke="#ffffff" stroke-width="1.2" />
+        <text x="48" y="48" text-anchor="middle" class="step-number">1</text>
+        <text x="122" y="48" text-anchor="middle" class="step-title" fill="#ffffff">Parametrização</text>
+
+        <!-- Corpo da Etapa 1 -->
+        <g id="body-step-1">
+          <rect x="37" y="75" width="171" height="26" rx="3" fill="#ffffff" stroke="#bae6fd" stroke-width="1" />
+          <text x="122" y="91" text-anchor="middle" class="step-item">Painel de Parâmetros</text>
+
+          <text x="42" y="118" class="step-desc">• Capacidade de memória dos nós</text>
+          <text x="42" y="134" class="step-desc">• Probabilidades de heralding</text>
+          <text x="42" y="150" class="step-desc">• Custos de relógio por operação</text>
+          <text x="42" y="166" class="step-desc">• Coeficientes de decoerência</text>
+
+          <!-- Artefato Gerado -->
+          <rect x="37" y="195" width="171" height="78" rx="3" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2" />
+          <text x="122" y="214" text-anchor="middle" class="artifact-title" fill="#1d4ed8">Artefato de Saída</text>
+          <rect x="52" y="222" width="141" height="20" rx="2" fill="#ffffff" stroke="#93c5fd" stroke-width="1" />
+          <text x="122" y="235" text-anchor="middle" class="step-item" font-weight="bold">config.yaml</text>
+          <text x="122" y="258" text-anchor="middle" class="step-desc">Mapeamento para dataclasses</text>
+        </g>
+      </g>
+
+      <!-- Conector 1 -> 2 -->
+      <line x1="220" y1="157" x2="245" y2="157" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrow-pipeline)" />
+
+      <!-- ======================================================================= -->
+      <!-- ETAPA 2: MODELAGEM TOPOLÓGICA (VIOLETA)                                  -->
+      <!-- ======================================================================= -->
+      <g id="step-2">
+        <rect x="245" y="25" width="195" height="265" rx="5" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5" />
+        
+        <!-- Cabeçalho do Card -->
+        <rect x="245" y="25" width="195" height="38" rx="5" fill="#7c3aed" />
+        <circle cx="268" cy="44" r="11" fill="#6d28d9" stroke="#ffffff" stroke-width="1.2" />
+        <text x="268" y="48" text-anchor="middle" class="step-number">2</text>
+        <text x="342" y="48" text-anchor="middle" class="step-title" fill="#ffffff">Modelagem Topológica</text>
+
+        <!-- Corpo da Etapa 2 -->
+        <g id="body-step-2">
+          <rect x="257" y="75" width="171" height="26" rx="3" fill="#ffffff" stroke="#ddd6fe" stroke-width="1" />
+          <text x="342" y="91" text-anchor="middle" class="step-item">Editor Visual da Rede</text>
+
+          <text x="262" y="118" class="step-desc">• Criação e disposição de nós</text>
+          <text x="262" y="134" class="step-desc">• Conexão de enlaces ópticos</text>
+          <text x="262" y="150" class="step-desc">• Definição de comprimentos e perdas</text>
+          <text x="262" y="166" class="step-desc">• Matriz de adjacência do grafo</text>
+
+          <!-- Artefato Gerado -->
+          <rect x="257" y="195" width="171" height="78" rx="3" fill="#faf5ff" stroke="#8b5cf6" stroke-width="1.2" />
+          <text x="342" y="214" text-anchor="middle" class="artifact-title" fill="#6b21a8">Artefato de Saída</text>
+          <rect x="272" y="222" width="141" height="20" rx="2" fill="#ffffff" stroke="#c4b5fd" stroke-width="1" />
+          <text x="342" y="235" text-anchor="middle" class="step-item" font-weight="bold">topology.json</text>
+          <text x="342" y="258" text-anchor="middle" class="step-desc">Estrutura serializada em JSON</text>
+        </g>
+      </g>
+
+      <!-- Conector 2 -> 3 -->
+      <line x1="440" y1="157" x2="465" y2="157" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrow-pipeline)" />
+
+      <!-- ======================================================================= -->
+      <!-- ETAPA 3: EXECUÇÃO POR EVENTOS DISCRETOS (CIANO / TEAL)                   -->
+      <!-- ======================================================================= -->
+      <g id="step-3">
+        <rect x="465" y="25" width="195" height="265" rx="5" fill="#f8fafc" stroke="#0d9488" stroke-width="1.5" />
+        
+        <!-- Cabeçalho do Card -->
+        <rect x="465" y="25" width="195" height="38" rx="5" fill="#0d9488" />
+        <circle cx="488" cy="44" r="11" fill="#0f766e" stroke="#ffffff" stroke-width="1.2" />
+        <text x="488" y="48" text-anchor="middle" class="step-number">3</text>
+        <text x="562" y="48" text-anchor="middle" class="step-title" fill="#ffffff">Execução Discreta</text>
+
+        <!-- Corpo da Etapa 3 -->
+        <g id="body-step-3">
+          <rect x="477" y="75" width="171" height="26" rx="3" fill="#ffffff" stroke="#99f6e4" stroke-width="1" />
+          <text x="562" y="91" text-anchor="middle" class="step-item">Motor de Simulação</text>
+
+          <text x="482" y="118" class="step-desc">• Fila cronológica de prioridade</text>
+          <text x="482" y="134" class="step-desc">• Processamento da pilha de 5 camadas</text>
+          <text x="482" y="150" class="step-desc">• Algoritmos QKD, NEPR e Teleporte</text>
+          <text x="482" y="166" class="step-desc">• Avanço determinístico do relógio</text>
+
+          <!-- Artefato Gerado -->
+          <rect x="477" y="195" width="171" height="78" rx="3" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.2" />
+          <text x="562" y="214" text-anchor="middle" class="artifact-title" fill="#0f766e">Artefato de Saída</text>
+          <rect x="492" y="222" width="141" height="20" rx="2" fill="#ffffff" stroke="#5eead4" stroke-width="1" />
+          <text x="562" y="235" text-anchor="middle" class="step-item" font-weight="bold">Clock Event Queue</text>
+          <text x="562" y="258" text-anchor="middle" class="step-desc">Eventos assíncronos despachados</text>
+        </g>
+      </g>
+
+      <!-- Conector 3 -> 4 -->
+      <line x1="660" y1="157" x2="685" y2="157" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrow-pipeline)" />
+
+      <!-- ======================================================================= -->
+      <!-- ETAPA 4: EXTRAÇÃO E ANÁLISE DE TELEMETRIA (ESMERALDA)                   -->
+      <!-- ======================================================================= -->
+      <g id="step-4">
+        <rect x="685" y="25" width="195" height="265" rx="5" fill="#f8fafc" stroke="#16a34a" stroke-width="1.5" />
+        
+        <!-- Cabeçalho do Card -->
+        <rect x="685" y="25" width="195" height="38" rx="5" fill="#16a34a" />
+        <circle cx="708" cy="44" r="11" fill="#15803d" stroke="#ffffff" stroke-width="1.2" />
+        <text x="708" y="48" text-anchor="middle" class="step-number">4</text>
+        <text x="782" y="48" text-anchor="middle" class="step-title" fill="#ffffff">Extração de Telemetria</text>
+
+        <!-- Corpo da Etapa 4 -->
+        <g id="body-step-4">
+          <rect x="697" y="75" width="171" height="26" rx="3" fill="#ffffff" stroke="#bbf7d0" stroke-width="1" />
+          <text x="782" y="91" text-anchor="middle" class="step-item">MetricsCollector</text>
+
+          <text x="702" y="118" class="step-desc">• Escuta assíncrona de eventos</text>
+          <text x="702" y="134" class="step-desc">• Filtragem escalar em O(1)</text>
+          <text x="702" y="150" class="step-desc">• Gravação contínua em CSV</text>
+          <text x="702" y="166" class="step-desc">• Exploração em Jupyter Notebooks</text>
+
+          <!-- Artefato Gerado -->
+          <rect x="697" y="195" width="171" height="78" rx="3" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.2" />
+          <text x="782" y="214" text-anchor="middle" class="artifact-title" fill="#15803d">Artefato de Saída</text>
+          <rect x="712" y="222" width="141" height="20" rx="2" fill="#ffffff" stroke="#86efac" stroke-width="1" />
+          <text x="782" y="235" text-anchor="middle" class="step-item" font-weight="bold">results.csv / Gráficos</text>
+          <text x="782" y="258" text-anchor="middle" class="step-desc">Análise estatística e reprodutível</text>
+        </g>
+      </g>
+
+      <!-- ======================================================================= -->
+      <!-- BASE INFERIOR: SÍNTESE DO FLUXO EXPERIMENTAL                            -->
+      <!-- ======================================================================= -->
+      <g id="sintese-fluxo">
+        <rect x="25" y="310" width="855" height="30" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+        <text x="450" y="329" text-anchor="middle" class="tech-note">
+          Ciclo de experimentação: parametrização declarativa, modelagem estruturada em grafo, execução determinística e análise estatística
+        </text>
+      </g>
+
+    </svg>
+  </div>
+
+</body>
+</html>

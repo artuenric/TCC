@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estrutura Organizacional de Pastas e Fluxo de Reprodutibilidade - QuantumNet</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .diagram-container {
+      width: 900px;
+      background: #ffffff;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .font-sans {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .font-serif {
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    .section-header {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .folder-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      font-weight: bold;
+      fill: #0f172a;
+    }
+
+    .folder-item {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5px;
+      fill: #1e293b;
+    }
+
+    .folder-desc {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 8.5px;
+      fill: #64748b;
+    }
+
+    .flow-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      font-weight: bold;
+    }
+
+    .flow-item {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.8px;
+    }
+
+    .flow-desc {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 9px;
+      fill: #475569;
+    }
+
+    .badge-label {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5px;
+      font-weight: bold;
+    }
+
+    .tech-note {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 10.5px;
+      fill: #334155;
+    }
+
+    @page {
+      margin: 0;
+      size: 900px 480px;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        margin: 0;
+        min-height: auto;
+      }
+      .diagram-container {
+        width: 900px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="diagram-container">
+    <svg viewBox="0 0 900 480" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Marcador seta direcional -->
+        <marker id="arrow-flow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+        </marker>
+
+        <!-- Marcador seta verde -->
+        <marker id="arrow-success" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+        </marker>
+      </defs>
+
+      <!-- ======================================================================= -->
+      <!-- COLUNA ESQUERDA: ESTRUTURA ORGANIZACIONAL DE PASTAS                     -->
+      <!-- ======================================================================= -->
+      <g id="bloco-arvore">
+        <rect x="35" y="15" width="410" height="26" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="240" y="32" text-anchor="middle" class="section-header" fill="#1e293b">
+          ESTRUTURA DE DIRETÓRIOS DO QUANTUMNET
+        </text>
+
+        <!-- Card da Árvore de Diretórios -->
+        <rect x="35" y="52" width="410" height="375" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3" />
+
+        <!-- Raiz / -->
+        <g id="tree-root" transform="translate(50, 72)">
+          <!-- Ícone de Pasta Raiz -->
+          <rect x="0" y="0" width="16" height="12" rx="1.5" fill="#f59e0b" />
+          <text x="22" y="10" class="folder-title">QuantumNet/ (Raiz do Repositório)</text>
+
+          <!-- Arquivos na Raiz -->
+          <g transform="translate(18, 22)">
+            <text x="0" y="10" class="folder-item">├── README.md</text>
+            <text x="95" y="10" class="folder-desc">Guia central de instalação e execução</text>
+
+            <text x="0" y="24" class="folder-item">├── requirements.txt</text>
+            <text x="120" y="24" class="folder-desc">Dependências mínimas do núcleo</text>
+
+            <text x="0" y="38" class="folder-item">├── requirements-notebook.txt</text>
+            <text x="160" y="38" class="folder-desc">Dependências completas (Jupyter)</text>
+
+            <text x="0" y="52" class="folder-item">├── Dockerfile</text>
+            <text x="85" y="52" class="folder-desc">Imagem base Ubuntu 24.04 x64</text>
+
+            <text x="0" y="66" class="folder-item">└── docker-compose.yml</text>
+            <text x="145" y="66" class="folder-desc">Orquestração de ambiente isolado</text>
+          </g>
+
+          <!-- Subpasta /quantumnet -->
+          <g transform="translate(18, 105)">
+            <rect x="0" y="0" width="14" height="10" rx="1" fill="#3b82f6" />
+            <text x="18" y="9" class="folder-title" fill="#1d4ed8">quantumnet/ (Núcleo do Simulador)</text>
+
+            <g transform="translate(14, 18)">
+              <text x="0" y="10" class="folder-item">├── layers/</text>
+              <text x="65" y="10" class="folder-desc">Pilha de 5 camadas (Aplicação à Física)</text>
+
+              <text x="0" y="24" class="folder-item">├── runtime/</text>
+              <text x="75" y="24" class="folder-desc">Motor Clock de eventos discretos</text>
+
+              <text x="0" y="38" class="folder-item">├── topology/</text>
+              <text x="80" y="38" class="folder-desc">Classe Network e modelagem de grafo</text>
+
+              <text x="0" y="52" class="folder-item">├── control/</text>
+              <text x="70" y="52" class="folder-desc">Controller central e roteamento Dijkstra</text>
+
+              <text x="0" y="66" class="folder-item">├── quantum/</text>
+              <text x="75" y="66" class="folder-desc">Recursos Qubit, Epr e decoerência</text>
+
+              <text x="0" y="80" class="folder-item">├── utils/</text>
+              <text x="60" y="80" class="folder-desc">Telemetria contínua com MetricsCollector</text>
+
+              <text x="0" y="94" class="folder-item">└── gui/</text>
+              <text x="55" y="94" class="folder-desc">Interface gráfica para lousa e parâmetros</text>
+            </g>
+          </g>
+
+          <!-- Subpasta /examples -->
+          <g transform="translate(18, 235)">
+            <rect x="0" y="0" width="14" height="10" rx="1" fill="#10b981" />
+            <text x="18" y="9" class="folder-title" fill="#047857">examples/ (Exemplos e Reprodução)</text>
+
+            <g transform="translate(14, 18)">
+              <text x="0" y="10" class="folder-item">├── teste_rapido.py</text>
+              <text x="110" y="10" class="folder-desc">Script de sanidade de execução</text>
+
+              <text x="0" y="24" class="folder-item">├── demo_nepr.ipynb</text>
+              <text x="125" y="24" class="folder-desc">Experimento da Prova de Conceito</text>
+
+              <text x="0" y="38" class="folder-item">├── demo_attack.ipynb</text>
+              <text x="135" y="38" class="folder-desc">Caso de Uso Black Hole Repeater</text>
+
+              <text x="0" y="52" class="folder-item">├── demo_purification.ipynb</text>
+              <text x="155" y="52" class="folder-desc">Caso de Uso Purificação com Pool</text>
+
+              <text x="0" y="66" class="folder-item">└── demo_default_topology.ipynb</text>
+              <text x="185" y="66" class="folder-desc">Topologia JSON</text>
+            </g>
+          </g>
+
+          <!-- Subpasta /docs -->
+          <g transform="translate(18, 332)">
+            <rect x="0" y="0" width="14" height="10" rx="1" fill="#64748b" />
+            <text x="18" y="9" class="folder-title" fill="#334155">docs/ (Documentação e Especificações)</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- ======================================================================= -->
+      <!-- COLUNA DIREITA: FLUXO DE REPRODUTIBILIDADE EM TRÊS NÍVEIS               -->
+      <!-- ======================================================================= -->
+      <g id="bloco-reprodutibilidade">
+        <rect x="470" y="15" width="395" height="26" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <text x="667" y="32" text-anchor="middle" class="section-header" fill="#1e293b">
+          FLUXO DE REPRODUTIBILIDADE DO SIMULADOR
+        </text>
+
+        <!-- NÍVEL 1: PREPARAÇÃO DO AMBIENTE (2 ROTAS) -->
+        <g id="flow-level-1">
+          <rect x="470" y="52" width="395" height="120" rx="4" fill="#f8fafc" stroke="#0284c7" stroke-width="1.4" />
+          <rect x="470" y="52" width="395" height="22" rx="4" fill="#e0f2fe" />
+          <text x="667" y="67" text-anchor="middle" class="badge-label" fill="#0369a1">
+            Nível 1: Inicialização do Ambiente
+          </text>
+
+          <!-- Rota Local -->
+          <g id="route-local" transform="translate(485, 84)">
+            <rect x="0" y="0" width="175" height="75" rx="3" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2" />
+            <text x="87" y="16" text-anchor="middle" class="flow-title" fill="#0284c7">Ambiente Local (Python)</text>
+            <text x="10" y="33" class="flow-item" font-family="monospace">Python 3.10</text>
+            <text x="10" y="47" class="flow-item" font-family="monospace">pip install -r</text>
+            <text x="10" y="59" class="flow-desc">requirements.txt (mínimo)</text>
+            <text x="10" y="70" class="flow-desc">requirements-notebook.txt</text>
+          </g>
+
+          <!-- Rota Docker -->
+          <g id="route-docker" transform="translate(675, 84)">
+            <rect x="0" y="0" width="175" height="75" rx="3" fill="#ffffff" stroke="#bae6fd" stroke-width="1.2" />
+            <text x="87" y="16" text-anchor="middle" class="flow-title" fill="#0284c7">Ambiente Isolado (Docker)</text>
+            <text x="10" y="33" class="flow-item" font-family="monospace">docker-compose up</text>
+            <text x="10" y="47" class="flow-desc">Ubuntu 24.04 x64</text>
+            <text x="10" y="59" class="flow-desc">Isolamento completo</text>
+            <text x="10" y="70" class="flow-desc">Zero conflitos de versão</text>
+          </g>
+        </g>
+
+        <!-- Seta Nível 1 -> Nível 2 -->
+        <line x1="667" y1="172" x2="667" y2="195" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-flow)" />
+
+        <!-- NÍVEL 2: VERIFICAÇÃO RÁPIDA DE SANIDADE -->
+        <g id="flow-level-2">
+          <rect x="470" y="195" width="395" height="85" rx="4" fill="#f8fafc" stroke="#0d9488" stroke-width="1.4" />
+          <rect x="470" y="195" width="395" height="22" rx="4" fill="#ccfbf1" />
+          <text x="667" y="210" text-anchor="middle" class="badge-label" fill="#0f766e">
+            Nível 2: Validação Rápida de Sanidade
+          </text>
+
+          <g transform="translate(485, 226)">
+            <rect x="0" y="0" width="365" height="45" rx="3" fill="#ffffff" stroke="#99f6e4" stroke-width="1.2" />
+            <text x="15" y="18" class="flow-item" font-family="monospace" font-weight="bold" fill="#0f766e">
+              python examples/teste_rapido.py
+            </text>
+            <text x="15" y="34" class="flow-desc">
+              Verificação determinística: alocação de qubits, disparo de eventos do Clock e geração de telemetria
+            </text>
+          </g>
+        </g>
+
+        <!-- Seta Nível 2 -> Nível 3 -->
+        <line x1="667" y1="280" x2="667" y2="303" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-success)" />
+
+        <!-- NÍVEL 3: REPLICAÇÃO EXPERIMENTAL E CADERNOS INTERATIVOS -->
+        <g id="flow-level-3">
+          <rect x="470" y="303" width="395" height="124" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+          <rect x="470" y="303" width="395" height="22" rx="4" fill="#dcfce7" />
+          <text x="667" y="318" text-anchor="middle" class="badge-label" fill="#15803d">
+            Nível 3: Execução e Análise Científica
+          </text>
+
+          <g transform="translate(485, 334)">
+            <rect x="0" y="0" width="365" height="84" rx="3" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+            <text x="12" y="18" class="flow-title" fill="#16a34a">Cadernos Interativos em /examples/</text>
+            <text x="12" y="34" class="flow-desc">• Execução sequencial célula a célula com seeds fixadas</text>
+            <text x="12" y="48" class="flow-desc">• Extração contínua de métricas via MetricsCollector (results.csv)</text>
+            <text x="12" y="62" class="flow-desc">• Curvas de sensibilidade de ataque e fidelidade de purificação</text>
+            <text x="12" y="76" class="flow-desc">• Reprodutibilidade integral dos resultados da dissertação</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- ======================================================================= -->
+      <!-- BASE INFERIOR: SÍNTESE DE REPRODUTIBILIDADE                             -->
+      <!-- ======================================================================= -->
+      <g id="sintese-reprodutibilidade">
+        <rect x="35" y="440" width="830" height="28" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+        <text x="450" y="458" text-anchor="middle" class="tech-note">
+          Arquitetura modular do código e esteira de reprodutibilidade: garantia de execução consistente em ambientes locais ou isolados
+        </text>
+      </g>
+
+    </svg>
+  </div>
+
+</body>
+</html>
