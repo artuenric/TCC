@@ -144,7 +144,7 @@ A arquitetura do simulador está organizada em dois eixos complementares: a pilh
 \begin{figure}[!t]
     \centering
     \includegraphics[width=0.92\linewidth]{imgs/arquitetura_quantumnet.pdf}
-    \caption{Arquitetura do simulador QuantumNet, integrando a pilha de camadas e os módulos estruturais. O eixo vertical organiza a pilha hierárquica de cinco camadas sobre uma topologia de rede compartilhada, enquanto o topo e a base agrupam os módulos estruturais de sustentação e controle.}
+    \caption{Arquitetura do simulador QuantumNet, integrando a pilha hierárquica de cinco camadas e os módulos estruturais de simulação. O Módulo de Configuração delimita o escopo global da parametrização, enquanto o Módulo de Execução coordena o motor de eventos discretos com ramificações diretas para todas as camadas da pilha. Os módulos especializados de Controle, Topologia e Quântico operam sobre níveis funcionais específicos, cujas interferências são identificadas pelos marcadores coloridos no plano de cada camada.}
     \label{fig:arq}
 \end{figure}
 

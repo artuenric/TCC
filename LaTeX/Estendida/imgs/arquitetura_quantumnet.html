@@ -5,7 +5,7 @@
   <title>Arquitetura QuantumNet - Pilha e Módulos Estruturais</title>
   <style>
     @page {
-      size: 1080px 1140px;
+      size: 1100px 1470px;
       margin: 0;
     }
     * {
@@ -14,8 +14,8 @@
       padding: 0;
     }
     body {
-      width: 1080px;
-      height: 1140px;
+      width: 1100px;
+      height: 1470px;
       background-color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       display: flex;
@@ -25,16 +25,16 @@
       -webkit-font-smoothing: antialiased;
     }
     svg {
-      width: 1080px;
-      height: 1140px;
+      width: 1100px;
+      height: 1470px;
     }
     .text-title {
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 700;
       fill: #111111;
     }
     .text-subtitle {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 500;
       fill: #444444;
     }
@@ -43,13 +43,13 @@
       font-weight: 700;
       fill: #111111;
     }
-    .text-layer-desc {
-      font-size: 17.5px;
-      font-weight: 500;
-      fill: #222222;
+    .text-badge {
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #333333;
     }
     .text-body {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 400;
       fill: #111111;
     }
@@ -80,18 +80,6 @@
       stroke-width: 5px;
       stroke-linejoin: round;
     }
-    .module-box {
-      fill: #ffffff;
-      stroke: #111111;
-      stroke-width: 1.8px;
-      rx: 6px;
-    }
-    .module-header-bg {
-      fill: #f4f5f7;
-      stroke: #111111;
-      stroke-width: 1.8px;
-      rx: 6px;
-    }
     .layer-plane {
       fill: #fcfdfe;
       stroke: #111111;
@@ -105,11 +93,23 @@
   </style>
 </head>
 <body>
-<svg viewBox="0 0 1080 1140" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 1100 1470" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <!-- Arrow markers -->
     <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#111111" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#ea580c" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#e11d48" />
     </marker>
     <marker id="arrow-route" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#111111" />
@@ -140,330 +140,402 @@
     </g>
   </defs>
 
-  <!-- ========================================== -->
-  <!-- TOP MODULES (3 CARDS)                      -->
-  <!-- ========================================== -->
+  <!-- ========================================================= -->
+  <!-- 1. MÓDULO DE CONFIGURAÇÃO (QUADRADO CERCANDO TUDO)        -->
+  <!-- ========================================================= -->
+  <rect x="16" y="16" width="1068" height="1438" rx="14" fill="#fcfdff" stroke="#2563eb" stroke-width="2.6" />
+  
+  <!-- Outer Title Badge for Módulo de Configuração -->
+  <g transform="translate(36, 30)">
+    <rect x="0" y="0" width="1028" height="102" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+    <path d="M 0,8 A 8,8 0 0,1 8,0 L 1020,0 A 8,8 0 0,1 1028,8 L 1028,32 L 0,32 Z" fill="#eff6ff" />
+    <line x1="0" y1="32" x2="1028" y2="32" stroke="#2563eb" stroke-width="1.6" />
+    <circle cx="18" cy="16" r="6.5" fill="#2563eb" />
+    <text class="text-title" x="32" y="22" fill="#1e40af">Módulo de Configuração (Escopo Global de Parametrização da Simulação)</text>
+    
+    <!-- 3 columns of parameters -->
+    <text class="text-body" x="20" y="58">• Parâmetros globais de simulação</text>
+    <text class="text-body" x="20" y="84">• Tipos e capacidades de nós quânticos</text>
 
-  <!-- CARD 1: MÓDULO DE CONFIGURAÇÃO -->
-  <g transform="translate(40, 20)">
-    <rect class="module-box" x="0" y="0" width="315" height="135" />
-    <path d="M 0,6 A 6,6 0 0,1 6,0 L 309,0 A 6,6 0 0,1 315,6 L 315,34 L 0,34 Z" class="module-header-bg" />
-    <line x1="0" y1="34" x2="315" y2="34" stroke="#111" stroke-width="1.6" />
-    <text class="text-title" x="14" y="24">Módulo de Configuração</text>
-    <text class="text-body" x="16" y="58">• Parâmetros globais de simulação</text>
-    <text class="text-body" x="16" y="82">• Tipos e capacidades de nós quânticos</text>
-    <text class="text-body" x="16" y="106">• Limiares de fidelidade e tempos de vida</text>
-    <text class="text-body" x="16" y="126">• Modelos de ruído e perdas em canais</text>
+    <text class="text-body" x="360" y="58">• Limiares de fidelidade e tempos de vida</text>
+    <text class="text-body" x="360" y="84">• Modelos de ruído e perdas em canais</text>
+
+    <text class="text-body" x="710" y="58">• Coeficientes de despolarização Werner</text>
+    <text class="text-body" x="710" y="84">• Definição da pilha e nós terminais</text>
   </g>
 
-  <!-- Arrow down from Módulo de Configuração to Stack -->
-  <path d="M 197,155 L 197,192" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#arrow)" />
-  <text class="text-annotation" x="197" y="178" text-anchor="middle">Inicialização</text>
+  <!-- ========================================================= -->
+  <!-- CARDS INTERMEDIÁRIOS: EXECUÇÃO (ESQ) & CONTROLE (DIR)     -->
+  <!-- ========================================================= -->
 
-  <!-- CARD 2: MÓDULO DE EXECUÇÃO -->
-  <g transform="translate(380, 20)">
-    <rect class="module-box" x="0" y="0" width="315" height="135" />
-    <path d="M 0,6 A 6,6 0 0,1 6,0 L 309,0 A 6,6 0 0,1 315,6 L 315,34 L 0,34 Z" class="module-header-bg" />
-    <line x1="0" y1="34" x2="315" y2="34" stroke="#111" stroke-width="1.6" />
-    <text class="text-title" x="14" y="24">Módulo de Execução</text>
-    <text class="text-body" x="16" y="58">• Motor a eventos discretos (DES)</text>
-    <text class="text-body" x="16" y="82">• Fila ordenada de prioridade temporal</text>
-    <text class="text-body" x="16" y="106">• Avanço síncrono do relógio global</text>
-    <text class="text-body" x="16" y="126">• Coleta contínua de telemetria</text>
+  <!-- CARD 2: MÓDULO DE EXECUÇÃO HEADER TAB -->
+  <g transform="translate(36, 144)">
+    <rect x="0" y="0" width="640" height="106" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="2" />
+    <path d="M 0,8 A 8,8 0 0,1 8,0 L 632,0 A 8,8 0 0,1 640,8 L 640,32 L 0,32 Z" fill="#fff7ed" />
+    <line x1="0" y1="32" x2="640" y2="32" stroke="#ea580c" stroke-width="1.6" />
+    <circle cx="18" cy="16" r="6.5" fill="#ea580c" />
+    <text class="text-title" x="32" y="22" fill="#9a3412">Módulo de Execução (Motor a Eventos Discretos - DES)</text>
+    <text class="text-body" x="20" y="58">• Fila de prioridade temporal de eventos quânticos</text>
+    <text class="text-body" x="20" y="84">• Avanço síncrono do relógio e disparo de transições</text>
+    <text class="text-body" x="380" y="58">• Sincronização entre as camadas</text>
+    <text class="text-body" x="380" y="84">• Coleta assíncrona de telemetria</text>
   </g>
-
-  <!-- Arrow down from Módulo de Execução to Stack -->
-  <path d="M 537,155 L 537,192" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#arrow)" />
-  <text class="text-annotation" x="537" y="178" text-anchor="middle">Eventos (DES)</text>
 
   <!-- CARD 3: MÓDULO DE CONTROLE -->
-  <g transform="translate(720, 20)">
-    <rect class="module-box" x="0" y="0" width="315" height="135" />
-    <path d="M 0,6 A 6,6 0 0,1 6,0 L 309,0 A 6,6 0 0,1 315,6 L 315,34 L 0,34 Z" class="module-header-bg" />
-    <line x1="0" y1="34" x2="315" y2="34" stroke="#111" stroke-width="1.6" />
-    <text class="text-title" x="14" y="24">Módulo de Controle</text>
+  <g transform="translate(696, 144)">
+    <rect x="0" y="0" width="368" height="106" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2" />
+    <path d="M 0,8 A 8,8 0 0,1 8,0 L 360,0 A 8,8 0 0,1 368,8 L 368,32 L 0,32 Z" fill="#f5f3ff" />
+    <line x1="0" y1="32" x2="368" y2="32" stroke="#7c3aed" stroke-width="1.6" />
+    <circle cx="18" cy="16" r="6.5" fill="#7c3aed" />
+    <text class="text-title" x="32" y="22" fill="#5b21b6">Módulo de Controle</text>
     <text class="text-body" x="16" y="58">• Algoritmos de roteamento quântico</text>
-    <text class="text-body" x="16" y="82">• Cálculo de caminhos de menor custo</text>
-    <text class="text-body" x="16" y="106">• Regras e prioridades de swapping</text>
-    <text class="text-body" x="16" y="126">• Decisões de alocação e entrega</text>
+    <text class="text-body" x="16" y="80">• Cálculo de caminhos de menor custo</text>
+    <text class="text-body" x="16" y="98">• Regras e prioridades de swapping</text>
   </g>
 
-  <!-- Lines from Módulo de Controle to Layer 4 and Layer 3 -->
-  <path d="M 1020,155 L 1020,590" fill="none" stroke="#222" stroke-width="1.8" />
-  <!-- Branch to Layer 4 (Transporte) -->
-  <path d="M 1020,440 L 985,440" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#arrow)" />
-  <!-- Branch to Layer 3 (Rede) -->
-  <path d="M 1020,590 L 985,590" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#arrow)" />
+  <!-- ========================================================= -->
+  <!-- 2. MÓDULO DE EXECUÇÃO (QUADRADO CERCANDO TODA A PILHA)    -->
+  <!-- ========================================================= -->
+  <rect x="36" y="262" width="1028" height="1036" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="7,5" />
+  
+  <!-- Execution vertical distribution rail along left edge -->
+  <line x1="52" y1="262" x2="52" y2="1298" stroke="#ea580c" stroke-width="2.5" />
 
+  <!-- 5 Direct Orange Arrows from Execution Box to Each Layer Plane (Upper entry point) -->
+  <!-- To Layer 5 -->
+  <path d="M 52,295 L 82,295" fill="none" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arrow-orange)" />
+  <!-- To Layer 4 -->
+  <path d="M 52,500 L 82,500" fill="none" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arrow-orange)" />
+  <!-- To Layer 3 -->
+  <path d="M 52,705 L 82,705" fill="none" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arrow-orange)" />
+  <!-- To Layer 2 -->
+  <path d="M 52,910 L 82,910" fill="none" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arrow-orange)" />
+  <!-- To Layer 1 -->
+  <path d="M 52,1115 L 82,1115" fill="none" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arrow-orange)" />
+
+  <!-- Lines from Módulo de Controle to Layer 4 (Transporte) and Layer 3 (Rede) -->
+  <path d="M 1042,250 L 1042,735" fill="none" stroke="#7c3aed" stroke-width="2.2" />
+  <path d="M 1042,530 L 988,530" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrow-purple)" />
+  <path d="M 1042,735 L 988,735" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrow-purple)" />
+
+  <!-- ========================================================= -->
+  <!-- 5-LAYER HIERARCHICAL STACK (EXPANDED HEIGHT & BREATHING)  -->
+  <!-- ========================================================= -->
 
   <!-- ========================================== -->
-  <!-- 5-LAYER HIERARCHICAL STACK (CENTRAL WIDE)  -->
+  <!-- CAMADA 5: APLICAÇÃO (y = 270)              -->
   <!-- ========================================== -->
-
-  <!-- ========================================== -->
-  <!-- CAMADA 5: APLICAÇÃO                        -->
-  <!-- ========================================== -->
-  <g id="layer-5" transform="translate(0, 195)">
-    <!-- Header: clearly above plane top edge -->
+  <g id="layer-5" transform="translate(0, 270)">
+    <!-- Header: Title and Indicator Dots -->
     <text class="text-layer-title" x="110" y="16">5. Camada de Aplicação</text>
+    
+    <!-- Module Indicator Dots on Layer Plane -->
+    <g transform="translate(420, 4)">
+      <circle cx="10" cy="10" r="6.5" fill="#2563eb" />
+      <text class="text-badge" x="22" y="14">Configuração</text>
+      <circle cx="145" cy="10" r="6.5" fill="#ea580c" />
+      <text class="text-badge" x="157" y="14">Execução (DES)</text>
+    </g>
 
-    <!-- 2.5D Isometric Plane (top: 26, bottom: 138) -->
-    <polygon points="90,138 985,138 985,144 90,144" class="layer-edge" />
-    <polygon points="120,26 960,26 985,138 90,138" class="layer-plane" />
+    <!-- 2.5D Isometric Plane (top: 26, bottom: 175 - Height = 149px) -->
+    <polygon points="90,175 985,175 985,182 90,182" class="layer-edge" />
+    <polygon points="125,26 955,26 985,175 90,175" class="layer-plane" />
 
     <!-- Underlying topology (subtle) -->
-    <line x1="230" y1="94" x2="540" y2="70" stroke="#d5dbe2" stroke-width="1.5" stroke-dasharray="4,4" />
-    <line x1="230" y1="94" x2="540" y2="118" stroke="#d5dbe2" stroke-width="1.5" stroke-dasharray="4,4" />
-    <line x1="540" y1="70" x2="850" y2="94" stroke="#d5dbe2" stroke-width="1.5" stroke-dasharray="4,4" />
-    <line x1="540" y1="118" x2="850" y2="94" stroke="#d5dbe2" stroke-width="1.5" stroke-dasharray="4,4" />
+    <line x1="230" y1="115" x2="540" y2="80" stroke="#d5dbe2" stroke-width="1.5" stroke-dasharray="4,4" />
+    <line x1="230" y1="115" x2="540" y2="145" stroke="#d5dbe2" stroke-width="1.5" stroke-dasharray="4,4" />
+    <line x1="540" y1="80" x2="850" y2="115" stroke="#d5dbe2" stroke-width="1.5" stroke-dasharray="4,4" />
+    <line x1="540" y1="145" x2="850" y2="115" stroke="#d5dbe2" stroke-width="1.5" stroke-dasharray="4,4" />
 
-    <!-- Action Text above curve -->
-    <text class="text-action" x="540" y="42" text-anchor="middle">Sessão da Aplicação: Geração e Entrega de Chave QKD (E91)</text>
+    <!-- Action Text above curve in bold -->
+    <text class="text-action" x="540" y="48" text-anchor="middle">Sessão da Aplicação: Geração e Entrega de Chave QKD (E91)</text>
 
-    <!-- Application Service Session Arc (Alice to Bob) apex at y=55 -->
-    <path d="M 230,92 Q 540,18 850,92" fill="none" stroke="#111" stroke-width="2.6" stroke-dasharray="8,5" />
+    <!-- Application Service Session Arc (Alice to Bob) -->
+    <path d="M 230,112 Q 540,24 850,112" fill="none" stroke="#111" stroke-width="2.6" stroke-dasharray="8,5" />
 
     <!-- Alice & User A -->
-    <use href="#user-icon" x="115" y="94" />
-    <text class="text-annotation" x="115" y="74" text-anchor="middle">Usuário A</text>
-    <path d="M 130,94 L 185,94" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arrow)" />
-    <text class="text-annotation" x="157" y="114" text-anchor="middle">Requisição</text>
+    <use href="#user-icon" x="120" y="115" />
+    <text class="text-annotation" x="120" y="92" text-anchor="middle">Usuário A</text>
+    <path d="M 135,115 L 185,115" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arrow)" />
+    <text class="text-annotation" x="160" y="136" text-anchor="middle">Requisição</text>
 
-    <use href="#quantum-node" x="230" y="94" />
-    <text class="text-node" x="230" y="124" text-anchor="middle">Alice</text>
+    <use href="#quantum-node" x="230" y="115" />
+    <text class="text-node" x="230" y="148" text-anchor="middle">Alice</text>
 
     <!-- Bob & User B -->
-    <use href="#quantum-node" x="850" y="94" />
-    <text class="text-node" x="850" y="124" text-anchor="middle">Bob</text>
+    <use href="#quantum-node" x="850" y="115" />
+    <text class="text-node" x="850" y="148" text-anchor="middle">Bob</text>
 
-    <path d="M 895,94 L 950,94" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arrow)" />
-    <text class="text-annotation" x="922" y="114" text-anchor="middle">Entrega</text>
-    <use href="#user-icon" x="965" y="94" />
-    <text class="text-annotation" x="965" y="74" text-anchor="middle">Usuário B</text>
+    <path d="M 895,115 L 945,115" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arrow)" />
+    <text class="text-annotation" x="920" y="136" text-anchor="middle">Entrega</text>
+    <use href="#user-icon" x="960" y="115" />
+    <text class="text-annotation" x="960" y="92" text-anchor="middle">Usuário B</text>
 
     <!-- Intermediate Nodes R1 and R2 -->
-    <use href="#quantum-node" x="540" y="70" />
-    <text class="text-node" x="540" y="58" text-anchor="middle">R1</text>
+    <use href="#quantum-node" x="540" y="80" />
+    <text class="text-node" x="540" y="66" text-anchor="middle">R1</text>
 
-    <use href="#quantum-node" x="540" y="118" />
-    <text class="text-node" x="540" y="134" text-anchor="middle">R2</text>
+    <use href="#quantum-node" x="540" y="145" />
+    <text class="text-node" x="540" y="164" text-anchor="middle">R2</text>
   </g>
 
 
   <!-- ========================================== -->
-  <!-- CAMADA 4: TRANSPORTE                       -->
+  <!-- CAMADA 4: TRANSPORTE (y = 475)             -->
   <!-- ========================================== -->
-  <g id="layer-4" transform="translate(0, 350)">
+  <g id="layer-4" transform="translate(0, 475)">
     <!-- Header -->
     <text class="text-layer-title" x="110" y="16">4. Camada de Transporte</text>
 
+    <!-- Module Indicator Dots on Layer Plane -->
+    <g transform="translate(420, 4)">
+      <circle cx="10" cy="10" r="6.5" fill="#2563eb" />
+      <text class="text-badge" x="22" y="14">Configuração</text>
+      <circle cx="145" cy="10" r="6.5" fill="#ea580c" />
+      <text class="text-badge" x="157" y="14">Execução</text>
+      <circle cx="250" cy="10" r="6.5" fill="#7c3aed" />
+      <text class="text-badge" x="262" y="14">Controle</text>
+    </g>
+
     <!-- 2.5D Isometric Plane -->
-    <polygon points="90,138 985,138 985,144 90,144" class="layer-edge" />
-    <polygon points="120,26 960,26 985,138 90,138" class="layer-plane" />
+    <polygon points="90,175 985,175 985,182 90,182" class="layer-edge" />
+    <polygon points="125,26 955,26 985,175 90,175" class="layer-plane" />
 
     <!-- Underlying topology (subtle) -->
-    <line x1="230" y1="94" x2="540" y2="70" stroke="#d5dbe2" stroke-width="1.5" stroke-dasharray="4,4" />
-    <line x1="230" y1="94" x2="540" y2="118" stroke="#d5dbe2" stroke-width="1.5" stroke-dasharray="4,4" />
-    <line x1="540" y1="70" x2="850" y2="94" stroke="#d5dbe2" stroke-width="1.5" stroke-dasharray="4,4" />
-    <line x1="540" y1="118" x2="850" y2="94" stroke="#d5dbe2" stroke-width="1.5" stroke-dasharray="4,4" />
+    <line x1="230" y1="115" x2="540" y2="80" stroke="#d5dbe2" stroke-width="1.5" stroke-dasharray="4,4" />
+    <line x1="230" y1="115" x2="540" y2="145" stroke="#d5dbe2" stroke-width="1.5" stroke-dasharray="4,4" />
+    <line x1="540" y1="80" x2="850" y2="115" stroke="#d5dbe2" stroke-width="1.5" stroke-dasharray="4,4" />
+    <line x1="540" y1="145" x2="850" y2="115" stroke="#d5dbe2" stroke-width="1.5" stroke-dasharray="4,4" />
 
-    <!-- Action Text above curve -->
-    <text class="text-action" x="540" y="42" text-anchor="middle">Enlace EPR Fim a Fim Estabelecido (Base para Teletransporte)</text>
+    <!-- Action Text above curve in bold -->
+    <text class="text-action" x="540" y="48" text-anchor="middle">Enlace EPR Fim a Fim Estabelecido (Base para Teletransporte)</text>
 
-    <!-- Direct End-to-End EPR Entanglement Link apex at y=55 -->
-    <path d="M 230,92 Q 540,18 850,92" fill="none" stroke="#111" stroke-width="3.2" stroke-dasharray="9,5" />
+    <!-- Direct End-to-End EPR Entanglement Link -->
+    <path d="M 230,112 Q 540,24 850,112" fill="none" stroke="#111" stroke-width="3.2" stroke-dasharray="9,5" />
 
     <!-- Nodes -->
-    <use href="#quantum-node" x="230" y="94" />
-    <text class="text-node" x="194" y="99" text-anchor="end">Alice</text>
+    <use href="#quantum-node" x="230" y="115" />
+    <text class="text-node" x="194" y="120" text-anchor="end">Alice</text>
 
-    <use href="#quantum-node" x="850" y="94" />
-    <text class="text-node" x="886" y="99" text-anchor="start">Bob</text>
+    <use href="#quantum-node" x="850" y="115" />
+    <text class="text-node" x="886" y="120" text-anchor="start">Bob</text>
 
-    <use href="#quantum-node" x="540" y="70" />
-    <text class="text-node" x="540" y="58" text-anchor="middle">R1</text>
+    <use href="#quantum-node" x="540" y="80" />
+    <text class="text-node" x="540" y="66" text-anchor="middle">R1</text>
 
-    <use href="#quantum-node" x="540" y="118" />
-    <text class="text-node" x="540" y="134" text-anchor="middle">R2</text>
+    <use href="#quantum-node" x="540" y="145" />
+    <text class="text-node" x="540" y="164" text-anchor="middle">R2</text>
   </g>
 
 
   <!-- ========================================== -->
-  <!-- CAMADA 3: REDE                             -->
+  <!-- CAMADA 3: REDE (y = 680)                   -->
   <!-- ========================================== -->
-  <g id="layer-3" transform="translate(0, 505)">
+  <g id="layer-3" transform="translate(0, 680)">
     <!-- Header -->
     <text class="text-layer-title" x="110" y="16">3. Camada de Rede</text>
 
+    <!-- Module Indicator Dots on Layer Plane -->
+    <g transform="translate(350, 4)">
+      <circle cx="10" cy="10" r="6.5" fill="#2563eb" />
+      <text class="text-badge" x="22" y="14">Configuração</text>
+      <circle cx="145" cy="10" r="6.5" fill="#ea580c" />
+      <text class="text-badge" x="157" y="14">Execução</text>
+      <circle cx="250" cy="10" r="6.5" fill="#7c3aed" />
+      <text class="text-badge" x="262" y="14">Controle</text>
+      <circle cx="350" cy="10" r="6.5" fill="#059669" />
+      <text class="text-badge" x="362" y="14">Topologia</text>
+    </g>
+
     <!-- 2.5D Isometric Plane -->
-    <polygon points="90,138 985,138 985,144 90,144" class="layer-edge" />
-    <polygon points="120,26 960,26 985,138 90,138" class="layer-plane" />
+    <polygon points="90,175 985,175 985,182 90,182" class="layer-edge" />
+    <polygon points="125,26 955,26 985,175 90,175" class="layer-plane" />
 
     <!-- Alternative unselected route (Alice-R2-Bob) -->
-    <line x1="230" y1="94" x2="540" y2="118" stroke="#cbd2d9" stroke-width="1.8" stroke-dasharray="5,4" />
-    <line x1="540" y1="118" x2="850" y2="94" stroke="#cbd2d9" stroke-width="1.8" stroke-dasharray="5,4" />
-    <text class="text-annotation" x="370" y="118" text-anchor="middle">Rota Alternativa (Alice → R2 → Bob)</text>
+    <line x1="230" y1="115" x2="540" y2="145" stroke="#cbd2d9" stroke-width="1.8" stroke-dasharray="5,4" />
+    <line x1="540" y1="145" x2="850" y2="115" stroke="#cbd2d9" stroke-width="1.8" stroke-dasharray="5,4" />
+    <text class="text-annotation" x="370" y="145" text-anchor="middle">Rota Alternativa (Alice → R2 → Bob)</text>
 
     <!-- Optimal Route (Alice -> R1 -> Bob) via Dijkstra -->
-    <line x1="248" y1="91" x2="520" y2="72" stroke="#111" stroke-width="3" marker-end="url(#arrow-route)" />
-    <line x1="560" y1="72" x2="832" y2="91" stroke="#111" stroke-width="3" marker-end="url(#arrow-route)" />
+    <line x1="248" y1="112" x2="520" y2="82" stroke="#111" stroke-width="3" marker-end="url(#arrow-route)" />
+    <line x1="560" y1="82" x2="832" y2="112" stroke="#111" stroke-width="3" marker-end="url(#arrow-route)" />
 
     <!-- Step labels along the chosen route -->
-    <text class="text-action" x="370" y="70" text-anchor="middle">Salto 1 (Alice → R1)</text>
-    <text class="text-action" x="710" y="70" text-anchor="middle">Salto 2 (R1 → Bob)</text>
+    <text class="text-action" x="370" y="80" text-anchor="middle">Salto 1 (Alice → R1)</text>
+    <text class="text-action" x="710" y="80" text-anchor="middle">Salto 2 (R1 → Bob)</text>
 
     <!-- Nodes -->
-    <use href="#quantum-node" x="230" y="94" />
-    <text class="text-node" x="194" y="99" text-anchor="end">Alice</text>
+    <use href="#quantum-node" x="230" y="115" />
+    <text class="text-node" x="194" y="120" text-anchor="end">Alice</text>
 
-    <use href="#quantum-node" x="850" y="94" />
-    <text class="text-node" x="886" y="99" text-anchor="start">Bob</text>
+    <use href="#quantum-node" x="850" y="115" />
+    <text class="text-node" x="886" y="120" text-anchor="start">Bob</text>
 
-    <!-- R1 with Swapping label directly above -->
-    <use href="#quantum-node" x="540" y="70" />
-    <text class="text-annotation" x="540" y="48" text-anchor="middle">Swapping de Emaranhamento em R1</text>
+    <!-- R1 with Swapping label in bold action text -->
+    <use href="#quantum-node" x="540" y="80" />
+    <text class="text-action" x="540" y="54" text-anchor="middle">Swapping de Emaranhamento em R1</text>
 
-    <use href="#quantum-node" x="540" y="118" />
-    <text class="text-node" x="540" y="134" text-anchor="middle">R2</text>
+    <use href="#quantum-node" x="540" y="145" />
+    <text class="text-node" x="540" y="164" text-anchor="middle">R2</text>
   </g>
 
 
   <!-- ========================================== -->
-  <!-- CAMADA 2: ENLACE                           -->
+  <!-- CAMADA 2: ENLACE (y = 885)                 -->
   <!-- ========================================== -->
-  <g id="layer-2" transform="translate(0, 660)">
+  <g id="layer-2" transform="translate(0, 885)">
     <!-- Header -->
     <text class="text-layer-title" x="110" y="16">2. Camada de Enlace</text>
 
+    <!-- Module Indicator Dots on Layer Plane -->
+    <g transform="translate(350, 4)">
+      <circle cx="10" cy="10" r="6.5" fill="#2563eb" />
+      <text class="text-badge" x="22" y="14">Configuração</text>
+      <circle cx="145" cy="10" r="6.5" fill="#ea580c" />
+      <text class="text-badge" x="157" y="14">Execução</text>
+      <circle cx="250" cy="10" r="6.5" fill="#059669" />
+      <text class="text-badge" x="262" y="14">Topologia</text>
+      <circle cx="350" cy="10" r="6.5" fill="#e11d48" />
+      <text class="text-badge" x="362" y="14">Quântico</text>
+    </g>
+
     <!-- 2.5D Isometric Plane -->
-    <polygon points="90,138 985,138 985,144 90,144" class="layer-edge" />
-    <polygon points="120,26 960,26 985,138 90,138" class="layer-plane" />
+    <polygon points="90,175 985,175 985,182 90,182" class="layer-edge" />
+    <polygon points="125,26 955,26 985,175 90,175" class="layer-plane" />
 
     <!-- Pairwise local EPR pairs -->
     <!-- Alice - R1 -->
-    <path d="M 230,90 Q 375,52 540,66" fill="none" stroke="#111" stroke-width="2.6" stroke-dasharray="7,4" />
-    <text class="text-action" x="375" y="56" text-anchor="middle">Par EPR Local</text>
+    <path d="M 230,110 Q 375,68 540,78" fill="none" stroke="#111" stroke-width="2.6" stroke-dasharray="7,4" />
+    <text class="text-action" x="375" y="72" text-anchor="middle">Par EPR Local</text>
 
     <!-- R1 - Bob -->
-    <path d="M 540,66 Q 705,52 850,90" fill="none" stroke="#111" stroke-width="2.6" stroke-dasharray="7,4" />
-    <text class="text-action" x="705" y="56" text-anchor="middle">Par EPR Local</text>
+    <path d="M 540,78 Q 705,68 850,110" fill="none" stroke="#111" stroke-width="2.6" stroke-dasharray="7,4" />
+    <text class="text-action" x="705" y="72" text-anchor="middle">Par EPR Local</text>
 
     <!-- Alice - R2 & R2 - Bob (secondary pairs) -->
-    <path d="M 230,102 Q 375,124 540,120" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4" />
-    <path d="M 540,120 Q 705,124 850,102" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4" />
+    <path d="M 230,124 Q 375,152 540,148" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4" />
+    <path d="M 540,148 Q 705,152 850,124" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4" />
 
-    <!-- Center operation annotation -->
-    <text class="text-annotation" x="540" y="94" text-anchor="middle">Heralding (ECHP) e Purificação de Fidelidade</text>
+    <!-- Center operation annotation in BOLD action text -->
+    <text class="text-action" x="540" y="114" text-anchor="middle">Heralding (ECHP) e Purificação de Fidelidade</text>
 
     <!-- Nodes -->
-    <use href="#quantum-node" x="230" y="94" />
-    <text class="text-node" x="194" y="99" text-anchor="end">Alice</text>
+    <use href="#quantum-node" x="230" y="115" />
+    <text class="text-node" x="194" y="120" text-anchor="end">Alice</text>
 
-    <use href="#quantum-node" x="850" y="94" />
-    <text class="text-node" x="886" y="99" text-anchor="start">Bob</text>
+    <use href="#quantum-node" x="850" y="115" />
+    <text class="text-node" x="886" y="120" text-anchor="start">Bob</text>
 
-    <use href="#quantum-node" x="540" y="70" />
-    <text class="text-node" x="540" y="54" text-anchor="middle">R1</text>
+    <use href="#quantum-node" x="540" y="80" />
+    <text class="text-node" x="540" y="64" text-anchor="middle">R1</text>
 
-    <use href="#quantum-node" x="540" y="118" />
-    <text class="text-node" x="540" y="134" text-anchor="middle">R2</text>
+    <use href="#quantum-node" x="540" y="145" />
+    <text class="text-node" x="540" y="164" text-anchor="middle">R2</text>
   </g>
 
 
   <!-- ========================================== -->
-  <!-- CAMADA 1: FÍSICA                           -->
+  <!-- CAMADA 1: FÍSICA (y = 1090)                -->
   <!-- ========================================== -->
-  <g id="layer-1" transform="translate(0, 815)">
+  <g id="layer-1" transform="translate(0, 1090)">
     <!-- Header -->
     <text class="text-layer-title" x="110" y="16">1. Camada Física</text>
 
+    <!-- Module Indicator Dots on Layer Plane -->
+    <g transform="translate(350, 4)">
+      <circle cx="10" cy="10" r="6.5" fill="#2563eb" />
+      <text class="text-badge" x="22" y="14">Configuração</text>
+      <circle cx="145" cy="10" r="6.5" fill="#ea580c" />
+      <text class="text-badge" x="157" y="14">Execução</text>
+      <circle cx="250" cy="10" r="6.5" fill="#059669" />
+      <text class="text-badge" x="262" y="14">Topologia</text>
+      <circle cx="350" cy="10" r="6.5" fill="#e11d48" />
+      <text class="text-badge" x="362" y="14">Quântico</text>
+    </g>
+
     <!-- 2.5D Isometric Plane -->
-    <polygon points="90,138 985,138 985,144 90,144" class="layer-edge" />
-    <polygon points="120,26 960,26 985,138 90,138" class="layer-plane" />
+    <polygon points="90,175 985,175 985,182 90,182" class="layer-edge" />
+    <polygon points="125,26 955,26 985,175 90,175" class="layer-plane" />
 
     <!-- Physical Optical Fiber Channels (Solid dark lines) -->
-    <line x1="230" y1="94" x2="540" y2="70" stroke="#111" stroke-width="2.8" />
-    <line x1="230" y1="94" x2="540" y2="118" stroke="#111" stroke-width="2.8" />
-    <line x1="540" y1="70" x2="850" y2="94" stroke="#111" stroke-width="2.8" />
-    <line x1="540" y1="118" x2="850" y2="94" stroke="#111" stroke-width="2.8" />
+    <line x1="230" y1="115" x2="540" y2="80" stroke="#111" stroke-width="2.8" />
+    <line x1="230" y1="115" x2="540" y2="145" stroke="#111" stroke-width="2.8" />
+    <line x1="540" y1="80" x2="850" y2="115" stroke="#111" stroke-width="2.8" />
+    <line x1="540" y1="145" x2="850" y2="115" stroke="#111" stroke-width="2.8" />
 
-    <text class="text-action" x="375" y="72" text-anchor="middle">Canal Físico (Fibra Óptica)</text>
-    <text class="text-action" x="705" y="72" text-anchor="middle">Canal Físico (Fibra Óptica)</text>
+    <text class="text-action" x="375" y="88" text-anchor="middle">Canal Físico (Fibra Óptica)</text>
+    <text class="text-action" x="705" y="88" text-anchor="middle">Canal Físico (Fibra Óptica)</text>
 
     <!-- Local Memory Qubits indicators -->
     <!-- Alice -->
-    <circle cx="230" cy="72" r="4.5" fill="#111" />
-    <text class="text-annotation" x="230" y="62" text-anchor="middle">|q⟩</text>
-    <use href="#quantum-node" x="230" y="94" />
-    <text class="text-node" x="194" y="99" text-anchor="end">Alice</text>
+    <circle cx="230" cy="90" r="4.5" fill="#111" />
+    <text class="text-annotation" x="230" y="80" text-anchor="middle">|q⟩</text>
+    <use href="#quantum-node" x="230" y="115" />
+    <text class="text-node" x="194" y="120" text-anchor="end">Alice</text>
 
     <!-- Bob -->
-    <circle cx="850" cy="72" r="4.5" fill="#111" />
-    <text class="text-annotation" x="850" y="62" text-anchor="middle">|q⟩</text>
-    <use href="#quantum-node" x="850" y="94" />
-    <text class="text-node" x="886" y="99" text-anchor="start">Bob</text>
+    <circle cx="850" cy="90" r="4.5" fill="#111" />
+    <text class="text-annotation" x="850" y="80" text-anchor="middle">|q⟩</text>
+    <use href="#quantum-node" x="850" y="115" />
+    <text class="text-node" x="886" y="120" text-anchor="start">Bob</text>
 
     <!-- R1 -->
-    <circle cx="532" cy="52" r="4.5" fill="#111" />
-    <circle cx="548" cy="52" r="4.5" fill="#111" />
-    <text class="text-annotation" x="540" y="42" text-anchor="middle">R1: |q⟩</text>
-    <use href="#quantum-node" x="540" y="70" />
+    <circle cx="532" cy="62" r="4.5" fill="#111" />
+    <circle cx="548" cy="62" r="4.5" fill="#111" />
+    <text class="text-annotation" x="540" y="52" text-anchor="middle">R1: |q⟩</text>
+    <use href="#quantum-node" x="540" y="80" />
 
     <!-- R2 -->
-    <circle cx="532" cy="134" r="4.5" fill="#111" />
-    <circle cx="548" cy="134" r="4.5" fill="#111" />
-    <text class="text-annotation" x="540" y="146" text-anchor="middle">R2: |q⟩</text>
-    <use href="#quantum-node" x="540" y="118" />
+    <circle cx="532" cy="160" r="4.5" fill="#111" />
+    <circle cx="548" cy="160" r="4.5" fill="#111" />
+    <text class="text-annotation" x="540" y="172" text-anchor="middle">R2: |q⟩</text>
+    <use href="#quantum-node" x="540" y="145" />
 
-    <!-- Center text -->
-    <text class="text-annotation" x="540" y="94" text-anchor="middle">Memórias Quânticas Locais Alocadas em Cada Nó</text>
+    <!-- Center text in BOLD action text -->
+    <text class="text-action" x="540" y="114" text-anchor="middle">Memórias Quânticas Locais Alocadas em Cada Nó</text>
   </g>
 
 
-  <!-- ========================================== -->
-  <!-- BOTTOM MODULES (2 CARDS)                   -->
-  <!-- ========================================== -->
+  <!-- ========================================================= -->
+  <!-- 3. MÓDULOS INFERIORES: TOPOLOGIA (ESQ) & QUÂNTICO (DIR)   -->
+  <!-- ========================================================= -->
 
   <!-- CARD 4: MÓDULO DE TOPOLOGIA -->
-  <g transform="translate(60, 985)">
-    <rect class="module-box" x="0" y="0" width="460" height="135" />
-    <path d="M 0,6 A 6,6 0 0,1 6,0 L 454,0 A 6,6 0 0,1 460,6 L 460,34 L 0,34 Z" class="module-header-bg" />
-    <line x1="0" y1="34" x2="460" y2="34" stroke="#111" stroke-width="1.6" />
-    <text class="text-title" x="14" y="24">Módulo de Topologia</text>
+  <g transform="translate(36, 1310)">
+    <rect x="0" y="0" width="495" height="125" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2" />
+    <path d="M 0,8 A 8,8 0 0,1 8,0 L 487,0 A 8,8 0 0,1 495,8 L 495,32 L 0,32 Z" fill="#ecfdf5" />
+    <line x1="0" y1="32" x2="495" y2="32" stroke="#059669" stroke-width="1.6" />
+    <circle cx="18" cy="16" r="6.5" fill="#059669" />
+    <text class="text-title" x="32" y="22" fill="#065f46">Módulo de Topologia</text>
     <text class="text-body" x="16" y="58">• Estrutura de grafo com nós e canais ópticos</text>
-    <text class="text-body" x="16" y="82">• Matriz de adjacência, distâncias e conectividade física</text>
-    <text class="text-body" x="16" y="106">• Importação de malhas arbitrárias em formato JSON</text>
-    <text class="text-body" x="16" y="126">• Base para cálculo de rotas e visualização da grade</text>
+    <text class="text-body" x="16" y="80">• Matriz de adjacência, distâncias e conectividade física</text>
+    <text class="text-body" x="16" y="102">• Importação de malhas arbitrárias em formato JSON</text>
+    <text class="text-body" x="16" y="120">• Base estrutural para rotas e visualização</text>
   </g>
 
-  <!-- Lines from Módulo de Topologia to Layers 1, 2, 3 -->
-  <path d="M 70,985 L 70,590" fill="none" stroke="#222" stroke-width="1.8" />
-  <!-- Branch to Layer 1 (Física) -->
-  <path d="M 70,900 L 105,900" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#arrow)" />
-  <!-- Branch to Layer 2 (Enlace) -->
-  <path d="M 70,750 L 105,750" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#arrow)" />
-  <!-- Branch to Layer 3 (Rede) -->
-  <path d="M 70,590 L 105,590" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#arrow)" />
+  <!-- Lines from Módulo de Topologia to Layers 1, 2, 3 (Lower entry points) -->
+  <path d="M 75,1310 L 75,810" fill="none" stroke="#059669" stroke-width="2.2" />
+  <path d="M 75,1220 L 92,1220" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)" />
+  <path d="M 75,1015 L 92,1015" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)" />
+  <path d="M 75,810 L 92,810" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-green)" />
 
   <!-- CARD 5: MÓDULO QUÂNTICO -->
-  <g transform="translate(560, 985)">
-    <rect class="module-box" x="0" y="0" width="460" height="135" />
-    <path d="M 0,6 A 6,6 0 0,1 6,0 L 454,0 A 6,6 0 0,1 460,6 L 460,34 L 0,34 Z" class="module-header-bg" />
-    <line x1="0" y1="34" x2="460" y2="34" stroke="#111" stroke-width="1.6" />
-    <text class="text-title" x="14" y="24">Módulo Quântico</text>
+  <g transform="translate(569, 1310)">
+    <rect x="0" y="0" width="495" height="125" rx="8" fill="#ffffff" stroke="#e11d48" stroke-width="2" />
+    <path d="M 0,8 A 8,8 0 0,1 8,0 L 487,0 A 8,8 0 0,1 495,8 L 495,32 L 0,32 Z" fill="#fff1f2" />
+    <line x1="0" y1="32" x2="495" y2="32" stroke="#e11d48" stroke-width="1.6" />
+    <circle cx="18" cy="16" r="6.5" fill="#e11d48" />
+    <text class="text-title" x="32" y="22" fill="#9f1239">Módulo Quântico</text>
     <text class="text-body" x="16" y="58">• Rastreamento analítico de estados e fidelidade escalar</text>
-    <text class="text-body" x="16" y="82">• Ciclo de vida e decoerência temporal de pares EPR</text>
-    <text class="text-body" x="16" y="106">• Modelagem de canais ruidosos de Werner e despolarização</text>
-    <text class="text-body" x="16" y="126">• Cálculo analítico de ganho por purificação BBPSSW</text>
+    <text class="text-body" x="16" y="80">• Ciclo de vida e decoerência temporal de pares EPR</text>
+    <text class="text-body" x="16" y="102">• Modelagem de canais ruidosos de Werner e despolarização</text>
+    <text class="text-body" x="16" y="120">• Cálculo analítico de ganho por purificação BBPSSW</text>
   </g>
 
-  <!-- Lines from Módulo Quântico to Layers 1 and 2 -->
-  <path d="M 1020,985 L 1020,750" fill="none" stroke="#222" stroke-width="1.8" />
-  <!-- Branch to Layer 1 (Física) -->
-  <path d="M 1020,900 L 985,900" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#arrow)" />
-  <!-- Branch to Layer 2 (Enlace) -->
-  <path d="M 1020,750 L 985,750" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#arrow)" />
-
+  <!-- Lines from Módulo Quântico to Layers 1 and 2 (Lower entry points) -->
+  <path d="M 1025,1310 L 1025,1015" fill="none" stroke="#e11d48" stroke-width="2.2" />
+  <path d="M 1025,1220 L 988,1220" fill="none" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrow-rose)" />
+  <path d="M 1025,1015 L 988,1015" fill="none" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arrow-rose)" />
 
 </svg>
 </body>
