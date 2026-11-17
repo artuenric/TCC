@@ -141,10 +141,10 @@ A escolha do nível de abstração física no QuantumNet foi orientada pela nece
 
 A arquitetura do simulador está organizada em dois eixos complementares: a pilha de protocolos, responsável pela abstração funcional da comunicação quântica, e os módulos estruturais de simulação, responsáveis por parametrizar, sustentar e coordenar a execução do ambiente. A Figura \ref{fig:arq} apresenta essa visão integrada, na qual uma mesma topologia de rede formada pelos nós Alice, R1, R2 e Bob é projetada sobre o plano de cada uma das cinco camadas, evidenciando graficamente a atuação de cada nível da pilha e as interfaces com os módulos estruturais que a sustentam.
 
-\begin{figure}[ht]
+\begin{figure}[!t]
     \centering
-    \includegraphics[width=1\linewidth]{imgs/arquitetura_quantumnet.pdf}
-    \caption{Arquitetura do simulador QuantumNet, integrando pilha de camadas e módulos estruturais}
+    \includegraphics[width=0.92\linewidth]{imgs/arquitetura_quantumnet.pdf}
+    \caption{Arquitetura do simulador QuantumNet, integrando a pilha de camadas e os módulos estruturais. O eixo vertical organiza a pilha hierárquica de cinco camadas sobre uma topologia de rede compartilhada, enquanto o topo e a base agrupam os módulos estruturais de sustentação e controle.}
     \label{fig:arq}
 \end{figure}
 
@@ -160,7 +160,7 @@ A arquitetura do simulador está organizada em dois eixos complementares: a pilh
 
 A operação conjunta da pilha segue um fluxo hierárquico bem definido. Na camada física, os nós gerenciam memórias quânticas onde cada qubit possui um identificador único, uma fidelidade inicial e um tempo de vida monitorado pelo relógio de eventos. Periodicamente, rotinas de regeneração repõem qubits consumidos, enquanto a passagem do tempo reduz a fidelidade retida até o descarte por decoerência. Na camada de enlace, pares de nós adjacentes executam o protocolo de anúncio de geração de entrelaçamento (ECHP), que consome qubits locais e emprega canais ópticos probabilísticos para confirmar o estabelecimento bem-sucedido de pares Einstein-Podolsky-Rosen (EPR). Caso a fidelidade do enlace fique abaixo do limiar estipulado, rotinas de purificação simétrica ou por bombeamento podem ser disparadas para recombinar múltiplos pares ruidosos em um par de maior qualidade. Na camada de rede, o algoritmo de roteamento calcula o caminho mínimo no grafo e coordena operações de troca de entrelaçamento nos repetidores intermediários, medindo pares adjacentes na base de Bell para converter enlaces locais em conectividade quântica de longa distância, com fidelidade resultante dada pelo produto das fidelidades dos saltos. A camada de transporte consome esses pares de longa distância para realizar o teletransporte de estados quânticos desconhecidos, enviando dois bits clássicos de correção e recriando o estado original na memória do nó receptor. No topo da pilha, a camada de aplicação formula requisições com número desejado de pares e tolerâncias mínimas de fidelidade, orquestrando protocolos como distribuição de chaves criptográficas E91 e tarefas de computação quântica distribuída. A Figura \ref{fig:fluxo_camadas} sintetiza esse ciclo de execução bidirecional, evidenciando a descida das requisições e a consolidação progressiva dos recursos quânticos até a entrega final ao usuário.
 
-\begin{figure}[ht]
+\begin{figure}[!t]
     \centering
     \includegraphics[width=1\linewidth]{imgs/fluxo_camadas.pdf}
     \caption{Fluxo de execução entre as camadas da pilha de protocolos do QuantumNet, ilustrando o ciclo de vida de uma requisição desde a camada de aplicação até a camada física e o retorno dos recursos de entrelaçamento}
@@ -398,14 +398,14 @@ Nesta seção, apresentamos em detalhes os cenários práticos de uso do simulad
 
 No caso de uso \ref{subsec:caso_blackhole} Simulação de ataques a repetidores quânticos, o resultado esperado é a geração de duas visualizações comparativas que evidenciam o impacto de um ataque do tipo \textit{black hole repeater} sobre o repetidor R2. 
 
-\begin{figure}[ht]
+\begin{figure}[!t]
     \centering
     \includegraphics[width=0.6\linewidth]{black_hole_comparacao.png}
     \caption{Rede íntegra vs. R2 malicioso.}
     \label{fig:g1}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[!t]
     \centering
     \includegraphics[width=0.5\linewidth]{image.png}
     \caption{Impacto da intensidade do ataque.}
@@ -433,7 +433,7 @@ A Figura \ref{fig:saida_notebook_purificacao} reproduz a saída gerada pela cél
 
 A interface gráfica do QuantumNet foi concebida para concentrar a configuração dos principais elementos da preparação de experimentos e simulações. No arquivo \texttt{README} estão listados os passos para executar a interface gráfica. A figura \ref{fig:parameters}, dividida em 3 partes, demonstra um exemplo de uso dessa interface gráfica:
 
-\begin{figure}[ht]
+\begin{figure}[!t]
     \centering
     \includegraphics[width=1\linewidth]{parameters.pdf}
     \caption{Interface gráfica do QuantumNet para seleção e configuração de parâmetros da simulação.}
@@ -444,7 +444,7 @@ Na parte \textbf{1} é possível visualizar a barra lateral que reúne três se�
 
 Ao selecionar no menu lateral para a seção \textit{Topology}, a Figura \ref{fig:topology}, dividida em 3 partes, mostra a seção dedicada à edição da topologia propriamente dita.
 
-\begin{figure}[ht]
+\begin{figure}[!t]
     \centering
     \includegraphics[width=1\linewidth,height=5cm]{topology.pdf}
     \caption{Interface gráfica do QuantumNet para construção e edição da topologia da rede, incluindo (1) área visual interativa para manipulação dos nós e conexões, (2) painel de configuração dos elementos selecionados e (3) visualização do arquivo JSON gerado.}

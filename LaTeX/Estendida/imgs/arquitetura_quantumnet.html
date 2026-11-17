@@ -5,7 +5,7 @@
   <title>Arquitetura QuantumNet - Pilha e Módulos Estruturais</title>
   <style>
     @page {
-      size: 1080px 1160px;
+      size: 1080px 1140px;
       margin: 0;
     }
     * {
@@ -15,7 +15,7 @@
     }
     body {
       width: 1080px;
-      height: 1160px;
+      height: 1140px;
       background-color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       display: flex;
@@ -26,7 +26,7 @@
     }
     svg {
       width: 1080px;
-      height: 1160px;
+      height: 1140px;
     }
     .text-title {
       font-size: 19px;
@@ -105,7 +105,7 @@
   </style>
 </head>
 <body>
-<svg viewBox="0 0 1080 1160" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 1080 1140" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <!-- Arrow markers -->
     <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
@@ -206,7 +206,6 @@
   <g id="layer-5" transform="translate(0, 195)">
     <!-- Header: clearly above plane top edge -->
     <text class="text-layer-title" x="110" y="16">5. Camada de Aplicação</text>
-    <text class="text-layer-desc" x="380" y="16">Interface com usuários: requisição e entrega de chaves QKD (E91)</text>
 
     <!-- 2.5D Isometric Plane (top: 26, bottom: 138) -->
     <polygon points="90,138 985,138 985,144 90,144" class="layer-edge" />
@@ -257,7 +256,6 @@
   <g id="layer-4" transform="translate(0, 350)">
     <!-- Header -->
     <text class="text-layer-title" x="110" y="16">4. Camada de Transporte</text>
-    <text class="text-layer-desc" x="385" y="16">Estabelece pares EPR fim a fim confiáveis para teletransporte quântico</text>
 
     <!-- 2.5D Isometric Plane -->
     <polygon points="90,138 985,138 985,144 90,144" class="layer-edge" />
@@ -296,7 +294,6 @@
   <g id="layer-3" transform="translate(0, 505)">
     <!-- Header -->
     <text class="text-layer-title" x="110" y="16">3. Camada de Rede</text>
-    <text class="text-layer-desc" x="330" y="16">Roteamento em grafo (Dijkstra) e encaminhamento via saltos</text>
 
     <!-- 2.5D Isometric Plane -->
     <polygon points="90,138 985,138 985,144 90,144" class="layer-edge" />
@@ -337,7 +334,6 @@
   <g id="layer-2" transform="translate(0, 660)">
     <!-- Header -->
     <text class="text-layer-title" x="110" y="16">2. Camada de Enlace</text>
-    <text class="text-layer-desc" x="340" y="16">Geração de pares EPR locais, heralding (ECHP) e purificação</text>
 
     <!-- 2.5D Isometric Plane -->
     <polygon points="90,138 985,138 985,144 90,144" class="layer-edge" />
@@ -380,7 +376,6 @@
   <g id="layer-1" transform="translate(0, 815)">
     <!-- Header -->
     <text class="text-layer-title" x="110" y="16">1. Camada Física</text>
-    <text class="text-layer-desc" x="305" y="16">Propagação óptica em fibra e armazenamento de qubits em memórias locais</text>
 
     <!-- 2.5D Isometric Plane -->
     <polygon points="90,138 985,138 985,144 90,144" class="layer-edge" />
@@ -470,12 +465,6 @@
   <path d="M 1020,750 L 985,750" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#arrow)" />
 
 
-  <!-- ========================================== -->
-  <!-- FOOTER / AXIS LEGEND                       -->
-  <!-- ========================================== -->
-  <text class="text-subtitle" x="540" y="1144" text-anchor="middle">
-    Eixo Vertical: Pilha hierárquica de 5 camadas com topologia repetida | Topo e Base: Módulos estruturais de sustentação e controle
-  </text>
 </svg>
 </body>
 </html>
