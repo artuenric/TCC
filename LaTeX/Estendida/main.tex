@@ -139,11 +139,11 @@ A escolha do nível de abstração física no QuantumNet foi orientada pela nece
 
 \subsection{Arquitetura}
 
-A arquitetura do simulador está organizada em dois eixos complementares: a pilha de protocolos, responsável pela abstração funcional da comunicação quântica, e os módulos estruturais de simulação, responsáveis por parametrizar, sustentar e coordenar a execução do ambiente. A Figura \ref{fig:arq} apresenta essa visão integrada, evidenciando simultaneamente a pilha de camadas e os módulos que a apoiam.
+A arquitetura do simulador está organizada em dois eixos complementares: a pilha de protocolos, responsável pela abstração funcional da comunicação quântica, e os módulos estruturais de simulação, responsáveis por parametrizar, sustentar e coordenar a execução do ambiente. A Figura \ref{fig:arq} apresenta essa visão integrada, na qual uma mesma topologia de rede formada pelos nós Alice, R1, R2 e Bob é projetada sobre o plano de cada uma das cinco camadas, evidenciando graficamente a atuação de cada nível da pilha e as interfaces com os módulos estruturais que a sustentam.
 
 \begin{figure}[ht]
     \centering
-    \includegraphics[width=1\linewidth]{stack2.pdf}
+    \includegraphics[width=1\linewidth]{imgs/arquitetura_quantumnet.pdf}
     \caption{Arquitetura do simulador QuantumNet, integrando pilha de camadas e módulos estruturais}
     \label{fig:arq}
 \end{figure}
@@ -167,7 +167,7 @@ A operação conjunta da pilha segue um fluxo hierárquico bem definido. Na cama
     \label{fig:fluxo_camadas}
 \end{figure}
 
-Além da pilha de protocolos, a arquitetura depende de módulos que sustentam a modelagem, a execução e a parametrização da simulação. Na Figura \ref{fig:arq}, esses módulos aparecem como componentes transversais de suporte ao funcionamento do sistema.
+Além da pilha de protocolos, a arquitetura depende de módulos que sustentam a modelagem, a execução e a parametrização da simulação. Na Figura \ref{fig:arq}, esses módulos aparecem posicionados no topo e na base do diagrama, conectando-se por meio de enlaces direcionados às camadas sobre as quais atuam.
 
 \textbf{Módulo de Configuração}: centraliza os parâmetros que definem cada instância de simulação, incluindo tipos de nós, modelos e probabilidades de erro, quantidade de recursos, custos operacionais e demais restrições experimentais. Esse módulo estabelece as condições do cenário e permite adaptar o simulador a diferentes hipóteses de estudo.
 
