@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Comparação entre Amplificação Clássica e Repetição Quântica</title>
+  <title>Comparação entre Comunicação Clássica e Comunicação Quântica</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,16 +13,16 @@
 
     body {
       background-color: #ffffff;
-      color: #0f172a;
+      color: #000000;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      padding: 16px;
+      padding: 0;
     }
 
     .diagram-container {
-      width: 900px;
+      width: 960px;
       background: #ffffff;
     }
 
@@ -32,49 +32,45 @@
       height: auto;
     }
 
-    .font-sans {
+    .flow-title {
       font-family: Arial, Helvetica, sans-serif;
-    }
-
-    .font-serif {
-      font-family: 'Times New Roman', Times, serif;
-    }
-
-    .section-tag {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 11px;
+      font-size: 16.5px;
       font-weight: bold;
-      letter-spacing: 0.5px;
+      fill: #000000;
+      letter-spacing: 0.3px;
     }
 
-    .node-title {
+    .substep-title {
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 11px;
+      font-size: 13.5px;
       font-weight: bold;
-      fill: #0f172a;
+      fill: #374151;
     }
 
-    .node-desc {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 9.5px;
-      fill: #475569;
-    }
-
-    .label-badge {
+    .device-title {
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 9px;
+      font-size: 14.5px;
       font-weight: bold;
+      fill: #000000;
     }
 
-    .tech-note {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 10.5px;
-      fill: #334155;
+    .label-pure {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      fill: #111827;
+    }
+
+    .step-tag {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11.5px;
+      font-weight: bold;
+      fill: #ffffff;
     }
 
     @page {
       margin: 0;
-      size: 900px 420px;
+      size: 960px 575px;
     }
 
     @media print {
@@ -84,7 +80,7 @@
         min-height: auto;
       }
       .diagram-container {
-        width: 900px;
+        width: 960px;
       }
     }
   </style>
@@ -92,159 +88,226 @@
 <body>
 
   <div class="diagram-container">
-    <svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 960 575" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <!-- Marcador seta direta clássica -->
-        <marker id="arrow-classic" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
-        </marker>
+        <!-- Equipamento de Rede Clássico: Chassi Rack Minimalista P&B -->
+        <g id="network-rack">
+          <rect x="0" y="0" width="130" height="52" rx="4" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+          <!-- Parafusos das orelhas de rack -->
+          <circle cx="6" cy="8" r="1.5" fill="#4b5563" />
+          <circle cx="6" cy="44" r="1.5" fill="#4b5563" />
+          <circle cx="124" cy="8" r="1.5" fill="#4b5563" />
+          <circle cx="124" cy="44" r="1.5" fill="#4b5563" />
+          <!-- Grelhas de ventilação / slots -->
+          <line x1="16" y1="34" x2="42" y2="34" stroke="#9ca3af" stroke-width="1.5" />
+          <line x1="16" y1="39" x2="42" y2="39" stroke="#9ca3af" stroke-width="1.5" />
+          <!-- Portas de fibra óptica / dados -->
+          <rect x="52" y="30" width="13" height="12" rx="1.5" fill="#111827" />
+          <rect x="70" y="30" width="13" height="12" rx="1.5" fill="#111827" />
+          <!-- LEDs de status -->
+          <circle cx="97" cy="36" r="2.5" fill="#111827" />
+          <circle cx="106" cy="36" r="2.5" fill="#111827" />
+          <circle cx="115" cy="36" r="2.5" fill="#d1d5db" />
+        </g>
 
-        <!-- Marcador seta escura -->
-        <marker id="arrow-dark" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0f172a" />
-        </marker>
-
-        <!-- Marcador seta quântica -->
-        <marker id="arrow-quantum" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7c3aed" />
-        </marker>
+        <!-- Equipamento de Rede Quântico com adesivo do átomo sobreposto diretamente no dispositivo -->
+        <g id="quantum-rack">
+          <rect x="0" y="0" width="130" height="52" rx="4" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+          <!-- Parafusos das orelhas de rack -->
+          <circle cx="6" cy="8" r="1.5" fill="#4b5563" />
+          <circle cx="6" cy="44" r="1.5" fill="#4b5563" />
+          <circle cx="124" cy="8" r="1.5" fill="#4b5563" />
+          <circle cx="124" cy="44" r="1.5" fill="#4b5563" />
+          <!-- Grelhas de ventilação à esquerda -->
+          <line x1="14" y1="21" x2="30" y2="21" stroke="#9ca3af" stroke-width="1.4" />
+          <line x1="14" y1="26" x2="30" y2="26" stroke="#9ca3af" stroke-width="1.4" />
+          <line x1="14" y1="31" x2="30" y2="31" stroke="#9ca3af" stroke-width="1.4" />
+          <!-- Adesivo / emblema circular do átomo sobreposto no dispositivo -->
+          <circle cx="65" cy="26" r="19" fill="#ffffff" stroke="#111827" stroke-width="1.4" />
+          <!-- Átomo estilizado no adesivo -->
+          <circle cx="65" cy="26" r="3.6" fill="#111827" />
+          <ellipse cx="65" cy="26" rx="14.5" ry="5.5" fill="none" stroke="#111827" stroke-width="1.1" />
+          <ellipse cx="65" cy="26" rx="14.5" ry="5.5" fill="none" stroke="#111827" stroke-width="1.1" transform="rotate(60 65 26)" />
+          <ellipse cx="65" cy="26" rx="14.5" ry="5.5" fill="none" stroke="#111827" stroke-width="1.1" transform="rotate(-60 65 26)" />
+          <!-- Elétrons nas órbitas -->
+          <circle cx="77" cy="30" r="1.6" fill="#111827" />
+          <circle cx="56" cy="34" r="1.6" fill="#111827" />
+          <circle cx="61" cy="15" r="1.6" fill="#111827" />
+          <!-- Portas e LEDs de status à direita -->
+          <rect x="94" y="20" width="11" height="12" rx="1.5" fill="#111827" />
+          <circle cx="114" cy="23" r="2.2" fill="#111827" />
+          <circle cx="114" cy="31" r="2.2" fill="#9ca3af" />
+        </g>
       </defs>
 
       <!-- ======================================================================= -->
-      <!-- PAINEL SUPERIOR: ENLACE CLÁSSICO COM AMPLIFICAÇÃO ÓPTICA                -->
+      <!-- (A) COMUNICAÇÃO CLÁSSICA                                                -->
       <!-- ======================================================================= -->
-      <g id="bloco-classico">
-        <!-- Rótulo do domínio clássico -->
-        <rect x="40" y="25" width="170" height="22" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
-        <text x="125" y="40" text-anchor="middle" class="section-tag" fill="#334155">COMUNICAÇÃO CLÁSSICA</text>
+      <g id="secao-classica">
+        <!-- Título do fluxo sem quadro -->
+        <text x="40" y="26" class="flow-title">(A) Comunicação clássica</text>
 
-        <!-- Nó Transmissor A -->
-        <g id="node-classic-a">
-          <rect x="40" y="60" width="130" height="56" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.3" />
-          <text x="105" y="84" text-anchor="middle" class="node-title">Transmissor A</text>
-          <text x="105" y="100" text-anchor="middle" class="node-desc">Laser transmissor</text>
+        <!-- Transmissor A -->
+        <circle cx="50" cy="50" r="10" fill="#111827" />
+        <text x="50" y="54" text-anchor="middle" class="step-tag">A.1</text>
+        <text x="68" y="54" class="device-title">Transmissor A</text>
+
+        <g transform="translate(45, 64)">
+          <use href="#network-rack" />
+          <!-- Emissor laser óptico apontando para a direita na saída -->
+          <polygon points="120,28 120,44 130,36" fill="#111827" />
         </g>
 
-        <!-- Fibra Óptica 1 com Atenuação -->
-        <line x1="170" y1="88" x2="385" y2="88" stroke="#94a3b8" stroke-width="2" />
-        <!-- Sinal atenuado -->
-        <path d="M 180 88 Q 195 73 210 88 T 240 88 T 270 88 T 300 88 T 330 88 T 360 88 T 380 88" 
-              fill="none" stroke="#0284c7" stroke-width="1.8" />
-        <rect x="230" y="55" width="95" height="18" rx="2" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
-        <text x="277" y="68" text-anchor="middle" class="label-badge" fill="#0284c7">Atenuação do sinal</text>
+        <!-- Linha guia da fibra óptica 1 -->
+        <line x1="175" y1="90" x2="415" y2="90" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="3,3" />
+        <!-- Onda com atenuação progressiva de amplitude (linha fina) -->
+        <path d="M 175 90 C 185 77, 195 77, 205 90 C 215 103, 225 103, 235 90 C 245 79, 255 79, 265 90 C 275 101, 285 101, 295 90 C 305 81, 315 81, 325 90 C 335 99, 345 99, 355 90 C 365 84, 375 84, 385 90 C 395 96, 405 96, 415 90" 
+              fill="none" stroke="#111827" stroke-width="1.3" />
+        <!-- Rótulo puro sem quadro -->
+        <text x="295" y="70" text-anchor="middle" class="label-pure">Atenuação de sinal</text>
 
-        <!-- Amplificador Óptico Intermediário -->
-        <g id="node-classic-amp">
-          <rect x="385" y="60" width="140" height="56" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
-          <text x="455" y="82" text-anchor="middle" class="node-title" fill="#1d4ed8">Amplificador Óptico</text>
-          <text x="455" y="98" text-anchor="middle" class="node-desc">Regeneração e ganho de sinal</text>
+        <!-- Amplificador Óptico (sem o texto +G) -->
+        <circle cx="420" cy="50" r="10" fill="#111827" />
+        <text x="420" y="54" text-anchor="middle" class="step-tag">A.2</text>
+        <text x="438" y="54" class="device-title">Amplificador Óptico</text>
+
+        <g transform="translate(415, 64)">
+          <rect x="0" y="0" width="130" height="52" rx="4" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+          <circle cx="6" cy="8" r="1.5" fill="#4b5563" />
+          <circle cx="6" cy="44" r="1.5" fill="#4b5563" />
+          <circle cx="124" cy="8" r="1.5" fill="#4b5563" />
+          <circle cx="124" cy="44" r="1.5" fill="#4b5563" />
+          <!-- Símbolo clássico de ganho do amplificador sem o texto +G -->
+          <polygon points="42,12 42,40 88,26" fill="#f3f4f6" stroke="#111827" stroke-width="1.8" />
+          <!-- Portas in/out -->
+          <rect x="14" y="20" width="10" height="12" rx="1" fill="#111827" />
+          <rect x="106" y="20" width="10" height="12" rx="1" fill="#111827" />
         </g>
 
-        <!-- Fibra Óptica 2 com Sinal Restaurado -->
-        <line x1="525" y1="88" x2="730" y2="88" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow-classic)" />
-        <!-- Sinal regenerado de amplitude plena -->
-        <path d="M 535 88 Q 550 68 565 88 T 595 88 T 625 88 T 655 88 T 685 88 T 715 88" 
-              fill="none" stroke="#0284c7" stroke-width="2.2" />
-        <rect x="580" y="55" width="100" height="18" rx="2" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
-        <text x="630" y="68" text-anchor="middle" class="label-badge" fill="#15803d">Sinal amplificado</text>
+        <!-- Linha guia da fibra óptica 2 -->
+        <line x1="545" y1="90" x2="780" y2="90" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="3,3" />
+        <!-- Onda com linha grossa e amplitude alta representando sinal amplificado -->
+        <path d="M 545 90 C 555 70, 565 70, 575 90 C 585 110, 595 110, 605 90 C 615 70, 625 70, 635 90 C 645 110, 655 110, 665 90 C 675 70, 685 70, 695 90 C 705 110, 715 110, 725 90 C 735 70, 745 70, 755 90 C 765 110, 775 110, 780 90" 
+              fill="none" stroke="#000000" stroke-width="3.6" />
+        <!-- Rótulo puro sem quadro -->
+        <text x="662" y="60" text-anchor="middle" class="label-pure">Sinal amplificado</text>
 
-        <!-- Nó Receptor B -->
-        <g id="node-classic-b">
-          <rect x="730" y="60" width="130" height="56" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.3" />
-          <text x="795" y="84" text-anchor="middle" class="node-title">Receptor B</text>
-          <text x="795" y="100" text-anchor="middle" class="node-desc">Fotodetector digital</text>
+        <!-- Receptor B -->
+        <circle cx="785" cy="50" r="10" fill="#111827" />
+        <text x="785" y="54" text-anchor="middle" class="step-tag">A.3</text>
+        <text x="803" y="54" class="device-title">Receptor B</text>
+
+        <g transform="translate(780, 64)">
+          <use href="#network-rack" />
+          <!-- Sensor fotodetector apontando para a direita na entrada -->
+          <polygon points="-5,28 -5,44 5,36" fill="#111827" />
         </g>
-
-        <!-- Nota técnica clássica -->
-        <text x="450" y="136" text-anchor="middle" class="tech-note">
-          Permite medição, regeneração e cópia direta de estados clássicos ao longo de fibras ópticas
-        </text>
       </g>
 
-      <!-- Divisória suave e minimalista entre os domínios -->
-      <line x1="50" y1="155" x2="850" y2="155" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4" />
+      <!-- Divisória suave e minimalista entre comunicação clássica e quântica -->
+      <line x1="40" y1="132" x2="920" y2="132" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="6,6" />
 
       <!-- ======================================================================= -->
-      <!-- PAINEL INFERIOR: REPETIÇÃO QUÂNTICA COM ENTRELAÇAMENTO                   -->
+      <!-- (B) COMUNICAÇÃO QUÂNTICA                                                -->
       <!-- ======================================================================= -->
-      <g id="bloco-quantico">
-        <!-- Rótulo do domínio quântico -->
-        <rect x="40" y="175" width="170" height="22" rx="3" fill="#faf5ff" stroke="#e9d5ff" stroke-width="1" />
-        <text x="125" y="190" text-anchor="middle" class="section-tag" fill="#6b21a8">COMUNICAÇÃO QUÂNTICA</text>
+      <g id="secao-quantica">
+        <!-- Título do fluxo sem quadro -->
+        <text x="40" y="154" class="flow-title">(B) Comunicação quântica</text>
 
-        <!-- Indicador central de restrição física: Teorema da Não Clonagem -->
-        <g id="no-cloning-badge">
-          <rect x="365" y="172" width="170" height="22" rx="3" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2" />
-          <circle cx="380" cy="183" r="6" fill="#ef4444" />
-          <line x1="376" y1="183" x2="384" y2="183" stroke="#ffffff" stroke-width="1.5" />
-          <text x="455" y="187" text-anchor="middle" class="label-badge" fill="#991b1b">Teorema da Não Clonagem</text>
+        <!-- ------------------------------------------------------------------- -->
+        <!-- ETAPA 1: GERAÇÃO E DISTRIBUIÇÃO DE PARES EPR PAR A PAR              -->
+        <!-- ------------------------------------------------------------------- -->
+        <g id="etapa-1">
+          <text x="40" y="175" class="substep-title">Etapa 1: Distribuição de pares EPR par a par nos canais físicos locais</text>
+
+          <!-- Alice -->
+          <circle cx="50" cy="210" r="10" fill="#111827" />
+          <text x="50" y="214" text-anchor="middle" class="step-tag">B.1</text>
+          <text x="68" y="214" class="device-title">Alice (Nó 0)</text>
+
+          <g transform="translate(45, 226)">
+            <use href="#quantum-rack" />
+          </g>
+
+          <!-- Canal Físico Alice - Repetidor -->
+          <line x1="175" y1="252" x2="415" y2="252" stroke="#111827" stroke-width="2.2" />
+          <text x="295" y="272" text-anchor="middle" class="label-pure">Canal físico</text>
+
+          <!-- Par EPR Local 1 (Alice <-> Repetidor): curva pontilhada limpa sem bolinhas soltas -->
+          <path d="M 175 235 C 220 200, 370 200, 415 235" fill="none" stroke="#111827" stroke-width="2.2" stroke-dasharray="6,4" />
+          <text x="295" y="196" text-anchor="middle" class="label-pure">Par EPR</text>
+
+          <!-- Repetidor Quântico R1 -->
+          <circle cx="420" cy="210" r="10" fill="#111827" />
+          <text x="420" y="214" text-anchor="middle" class="step-tag">B.2</text>
+          <text x="438" y="214" class="device-title">Repetidor R1</text>
+
+          <g transform="translate(415, 226)">
+            <use href="#quantum-rack" />
+          </g>
+
+          <!-- Canal Físico Repetidor - Bob -->
+          <line x1="545" y1="252" x2="780" y2="252" stroke="#111827" stroke-width="2.2" />
+          <text x="662" y="272" text-anchor="middle" class="label-pure">Canal físico</text>
+
+          <!-- Par EPR Local 2 (Repetidor <-> Bob): curva pontilhada limpa sem bolinhas soltas -->
+          <path d="M 545 235 C 590 200, 735 200, 780 235" fill="none" stroke="#111827" stroke-width="2.2" stroke-dasharray="6,4" />
+          <text x="662" y="196" text-anchor="middle" class="label-pure">Par EPR</text>
+
+          <!-- Bob -->
+          <text x="803" y="214" class="device-title">Bob (Nó 3)</text>
+          <g transform="translate(780, 226)">
+            <use href="#quantum-rack" />
+          </g>
         </g>
 
-        <!-- Nó Terminal Alice -->
-        <g id="node-quantum-alice">
-          <rect x="40" y="215" width="130" height="60" rx="4" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5" />
-          <text x="105" y="240" text-anchor="middle" class="node-title" fill="#581c87">Alice (Nó 0)</text>
-          <text x="105" y="258" text-anchor="middle" class="node-desc">Nó terminal de origem</text>
-        </g>
+        <!-- Divisória suave entre as etapas 1 e 2 -->
+        <line x1="40" y1="296" x2="920" y2="296" stroke="#e5e7eb" stroke-width="1.2" stroke-dasharray="5,5" />
 
-        <!-- Enlace Local 1: Alice <-> Repetidor R1 -->
-        <path d="M 170 235 C 220 205, 305 205, 355 235" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-dasharray="4,3" />
-        <!-- Ícones de fótons entrelaçados -->
-        <circle cx="230" cy="221" r="5" fill="#a855f7" stroke="#ffffff" stroke-width="1" />
-        <circle cx="295" cy="221" r="5" fill="#a855f7" stroke="#ffffff" stroke-width="1" />
-        <line x1="235" y1="221" x2="290" y2="221" stroke="#a855f7" stroke-width="1.2" stroke-dasharray="2,2" />
-        <rect x="220" y="235" width="85" height="17" rx="2" fill="#ffffff" stroke="#ddd6fe" stroke-width="1" />
-        <text x="262" y="247" text-anchor="middle" class="label-badge" fill="#6b21a8">Par EPR Local 1</text>
+        <!-- ------------------------------------------------------------------- -->
+        <!-- ETAPA 2: TROCA DE ENTRELAÇAMENTO E ENLACE FIM A FIM                -->
+        <!-- ------------------------------------------------------------------- -->
+        <g id="etapa-2">
+          <text x="40" y="318" class="substep-title">Etapa 2: Troca de entrelaçamento (swapping) e enlace EPR direto fim a fim</text>
 
-        <!-- Nó Repetidor Intermediário R1 -->
-        <g id="node-quantum-r1">
-          <rect x="355" y="215" width="190" height="60" rx="4" fill="#eff6ff" stroke="#0284c7" stroke-width="1.5" />
-          <text x="450" y="238" text-anchor="middle" class="node-title" fill="#0369a1">Repetidor Quântico R1</text>
-          <text x="450" y="253" text-anchor="middle" class="node-desc">Purificação e Bell State Measurement</text>
-          <text x="450" y="266" text-anchor="middle" class="node-desc">(Entanglement Swapping)</text>
-        </g>
+          <!-- Alice -->
+          <text x="68" y="344" class="device-title">Alice (Nó 0)</text>
+          <g transform="translate(45, 358)">
+            <use href="#quantum-rack" />
+          </g>
 
-        <!-- Enlace Local 2: Repetidor R1 <-> Bob -->
-        <path d="M 545 235 C 595 205, 680 205, 730 235" fill="none" stroke="#8b5cf6" stroke-width="1.8" stroke-dasharray="4,3" />
-        <!-- Ícones de fótons entrelaçados -->
-        <circle cx="605" cy="221" r="5" fill="#a855f7" stroke="#ffffff" stroke-width="1" />
-        <circle cx="670" cy="221" r="5" fill="#a855f7" stroke="#ffffff" stroke-width="1" />
-        <line x1="610" y1="221" x2="665" y2="221" stroke="#a855f7" stroke-width="1.2" stroke-dasharray="2,2" />
-        <rect x="595" y="235" width="85" height="17" rx="2" fill="#ffffff" stroke="#ddd6fe" stroke-width="1" />
-        <text x="637" y="247" text-anchor="middle" class="label-badge" fill="#6b21a8">Par EPR Local 2</text>
+          <!-- Canal Físico Alice - Repetidor -->
+          <line x1="175" y1="384" x2="415" y2="384" stroke="#111827" stroke-width="2.2" />
+          <text x="295" y="404" text-anchor="middle" class="label-pure">Canal físico</text>
 
-        <!-- Nó Terminal Bob -->
-        <g id="node-quantum-bob">
-          <rect x="730" y="215" width="130" height="60" rx="4" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5" />
-          <text x="795" y="240" text-anchor="middle" class="node-title" fill="#581c87">Bob (Nó 3)</text>
-          <text x="795" y="258" text-anchor="middle" class="node-desc">Nó terminal de destino</text>
-        </g>
+          <!-- Repetidor com Troca de Entrelaçamento -->
+          <circle cx="420" cy="340" r="10" fill="#111827" />
+          <text x="420" y="344" text-anchor="middle" class="step-tag">B.3</text>
+          <text x="438" y="344" class="device-title">Repetidor R1</text>
 
-        <!-- Enlace Fim a Fim Resultante por Entanglement Swapping -->
-        <path d="M 105 275 C 105 340, 795 340, 795 275" fill="none" stroke="#059669" stroke-width="2.2" stroke-dasharray="6,4" />
-        <!-- Badge do Enlace Fim a Fim -->
-        <rect x="330" y="325" width="240" height="24" rx="3" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3" />
-        <circle cx="345" cy="337" r="4.5" fill="#059669" />
-        <text x="455" y="341" text-anchor="middle" class="label-badge" fill="#065f46">
-          Enlace Fim a Fim Estabelecido (Alice e Bob)
-        </text>
+          <g transform="translate(415, 358)">
+            <use href="#quantum-rack" />
+          </g>
+          <!-- Texto descritivo da operação no repetidor -->
+          <text x="480" y="428" text-anchor="middle" class="label-pure">Troca de entrelaçamento (swapping)</text>
 
-        <!-- Etapas Operacionais Numéricas -->
-        <g id="etapas-operacionais">
-          <!-- Etapa 1 -->
-          <circle cx="105" cy="385" r="9" fill="#0f172a" />
-          <text x="105" y="388.5" text-anchor="middle" fill="#ffffff" font-family="Arial" font-size="9" font-weight="bold">1</text>
-          <text x="120" y="389" class="tech-note" font-size="10">Heralding de pares locais</text>
+          <!-- Canal Físico Repetidor - Bob -->
+          <line x1="545" y1="384" x2="780" y2="384" stroke="#111827" stroke-width="2.2" />
+          <text x="662" y="404" text-anchor="middle" class="label-pure">Canal físico</text>
 
-          <!-- Etapa 2 -->
-          <circle cx="370" cy="385" r="9" fill="#0f172a" />
-          <text x="370" y="388.5" text-anchor="middle" fill="#ffffff" font-family="Arial" font-size="9" font-weight="bold">2</text>
-          <text x="385" y="389" class="tech-note" font-size="10">Purificação de estados ruidosos</text>
+          <!-- Bob -->
+          <text x="803" y="344" class="device-title">Bob (Nó 3)</text>
+          <g transform="translate(780, 358)">
+            <use href="#quantum-rack" />
+          </g>
 
-          <!-- Etapa 3 -->
-          <circle cx="650" cy="385" r="9" fill="#0f172a" />
-          <text x="650" y="388.5" text-anchor="middle" fill="#ffffff" font-family="Arial" font-size="9" font-weight="bold">3</text>
-          <text x="665" y="389" class="tech-note" font-size="10">Entanglement Swapping fim a fim</text>
+          <!-- Enlace EPR Fim a Fim curvando por baixo: linha tracejada limpa, sem bolinhas soltas -->
+          <path d="M 110 410 C 110 514, 845 514, 845 410" fill="none" stroke="#000000" stroke-width="2.8" stroke-dasharray="8,5" />
+
+          <!-- Marcador B.4 e Rótulo do Enlace Fim a Fim -->
+          <circle cx="280" cy="538" r="10" fill="#111827" />
+          <text x="280" y="542" text-anchor="middle" class="step-tag">B.4</text>
+          <text x="298" y="542" class="label-pure">Enlace EPR fim a fim estabelecido (Alice e Bob)</text>
         </g>
       </g>
     </svg>

@@ -65,7 +65,16 @@ O avanço da computação e da comunicação quântica introduz capacidades prom
 
 A construção prática e a expansão física dessas redes, contudo, enfrentam restrições operacionais severas impostas pelos princípios fundamentais da mecânica quântica, os quais diferem drasticamente dos paradigmas das telecomunicações convencionais \cite{wquantum}. Em redes clássicas, amplificadores ópticos regeneram periodicamente sinais atenuados ao longo de fibras ópticas, assegurando a transmissão confiável por distâncias continentais. Na comunicação quântica, por outro lado, o teorema da não clonagem proíbe a duplicação exata de um estado quântico arbitrário e desconhecido, impossibilitando qualquer processo de medição e retransmissão intermediária direta, visto que o ato de medir destrói irreversivelmente a superposição quântica \cite{wquantum}. Além disso, os fótons transmitidos por fibras ópticas sofrem atenuação exponencial em função da distância e estão sujeitos a erros causados por decoerência temporal e ruído ambiental. A expansão do alcance da rede requer, portanto, a implantação de repetidores quânticos baseados na criação de entrelaçamento entre nós vizinhos, na purificação de estados ruidosos e em operações de troca de entrelaçamento, processo formalmente denominado na literatura como \textit{entanglement swapping}, demandando protocolos de controle coordenados para estruturar cada uma dessas etapas \cite{linklayer,towardstack}.
 
-{Adicionar imagem aqui sobre a comparação entre a amplificação de sinal em enlaces clássicos e a repetição quântica fundamentada em geração de entrelaçamento, purificação e entanglement swapping}
+A Figura \ref{fig:classico_vs_quantico} descreve detalhadamente essa disparidade operacional entre telecomunicações convencionais e redes quânticas. No fluxo da comunicação clássica, ilustrado em (A), o processo inicia-se em A.1 com o Transmissor A injetando pulsos de luz no enlace. Durante a propagação na fibra óptica, o sinal sofre atenuação exponencial de intensidade, representada visualmente pela redução progressiva na amplitude da onda e pelo traço fino. Ao alcançar o ponto intermediário em A.2, o Amplificador Óptico aplica ganho coerente ao fluxo luminoso sem requerer conversão para o domínio eletrônico ou medição do conteúdo transmitido, elevando a potência da onda para o traço espesso que prossegue até a recepção íntegra em A.3 pelo Receptor B.
+
+Por outro lado, no fluxo da comunicação quântica, apresentado em (B), a proibição imposta pelo teorema da não clonagem impede qualquer amplificação ou cópia direta de qubits, exigindo a operação do enlace em duas etapas estruturadas sobre repetidores quânticos. Na primeira etapa, iniciada em B.1, fontes ópticas distribuem pares emaranhados, representados pelas curvas pontilhadas de pares EPR, através dos canais físicos locais estabelecidos entre Alice e o Repetidor R1, bem como entre o Repetidor R1 e Bob. Em B.2, o nó repetidor retém esses estados em memórias quânticas e coordena rotinas de purificação para mitigar a perda de fidelidade decorrente do ruído térmico e da decoerência do meio físico. Na segunda etapa, identificada em B.3, o nó repetidor executa uma medição de estados de Bell sobre os seus qubits locais, consumindo os pares intermediários no processo de troca de entrelaçamento, denominado na literatura como \textit{entanglement swapping}. Essa operação projeta instantaneamente a correlação quântica sobre os nós terminais, culminando em B.4 no estabelecimento do enlace EPR direto fim a fim entre Alice e Bob, sem que haja transmissão física direta de fótons entre os extremos da rede.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{imgs/classico_vs_quantico.pdf}
+    \caption{Comparação entre a amplificação de sinal em enlaces clássicos e a repetição quântica fundamentada em geração de entrelaçamento, purificação e \textit{entanglement swapping}.}
+    \label{fig:classico_vs_quantico}
+\end{figure}
 
 Diante da extrema complexidade de implementação física, do elevado custo de montagem de bancadas laboratoriais e da disponibilidade incipiente de processadores quânticos interconectados, a experimentação direta em hardware real mostra-se atualmente inviável para a maior parte da comunidade científica. Nesse cenário, os simuladores de redes quânticas desempenham um papel central e indispensável para o avanço da área. Essas ferramentas viabilizam a concepção, a avaliação de desempenho e a validação de novos protocolos, topologias e algoritmos em ambientes computacionais controlados, reprodutíveis e determinísticos, acelerando o ciclo de desenvolvimento científico sem depender da disponibilidade de equipamentos experimentais restritos.
 
@@ -174,7 +183,14 @@ Os módulos estruturais sustentam a infraestrutura operacional que permite à pi
 
 Para acompanhar o comportamento do sistema sem degradar o desempenho computacional, o simulador incorpora um subsistema de telemetria centrado na classe \texttt{MetricsCollector}. O coletor conecta-se diretamente ao relógio de simulação por meio do método de escuta assíncrona, capturando eventos emitidos por qualquer camada ou módulo no momento em que ocorrem. Em vez de reter objetos em memória até a conclusão do experimento, o componente serializa os dados e grava cada evento em fluxo contínuo diretamente em disco em formato CSV. Para evitar vazamento de memória e manter consumo de memória constante de ordem $O(1)$ mesmo em simulações com milhões de eventos, a classe extrai apenas tipos primitivos escalares e descarta quaisquer referências a objetos complexos. O registro gerado armazena o ciclo temporal do relógio, o tipo do evento, os identificadores dos nós de origem e destino, o valor numérico primário e uma carga adicional serializada em formato JSON, fornecendo uma base reprodutível para análise estatística e geração de gráficos posteriores.
 
-{Adicionar imagem aqui sobre o funcionamento do subsistema de telemetria do MetricsCollector, mostrando a captura assíncrona de eventos das camadas e módulos e a gravação contínua em arquivos CSV}
+A Figura \ref{fig:telemetria_metrics} ilustra o funcionamento interno do subsistema de telemetria, sintetizando a escuta assíncrona de eventos no relógio, o filtro escalar para garantia de consumo de memória $O(1)$ e a persistência contínua dos registros em formato CSV.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{imgs/telemetria_metrics.pdf}
+    \caption{Funcionamento do subsistema de telemetria centrado na classe \texttt{MetricsCollector}, destacando a captura assíncrona de eventos, a sanitização escalar de memória e a gravação contínua em disco.}
+    \label{fig:telemetria_metrics}
+\end{figure}
 
 Em conjunto, a pilha de protocolos e os módulos estruturais permitem que o simulador represente, de forma organizada e extensível, tanto os aspectos operacionais da comunicação quântica quanto os mecanismos de parametrização e controle necessários à condução de experimentos. Essa separação favorece a evolução independente de componentes do simulador, amplia sua reutilização em diferentes cenários e reforça seu papel como ferramenta de apoio à pesquisa em redes quânticas.
 
@@ -183,14 +199,28 @@ Em conjunto, a pilha de protocolos e os módulos estruturais permitem que o simu
 
 A arquitetura do QuantumNet foi estruturada para refletir diretamente o modelo conceitual de três planos definido pela RFC 9340 \cite{rfc9340arquitetural} e pelos documentos arquiteturais do grupo de pesquisa da Internet Quântica da IETF \cite{irtf-qirg-qi-multiplane-arch-01,van-meter-qirg-quantum-network-architecture-00}. O primeiro plano, denominado Plano de Dados Quântico, corresponde à pilha de protocolos de cinco camadas da ferramenta. Esse plano é encarregado de processar a informação quântica, gerenciar a vida útil de qubits em memórias físicas, estabelecer pares EPR por heralding, encadear enlaces mediante trocas de entrelaçamento e viabilizar a transferência de estados por teletransporte até as aplicações finais. O segundo plano, correspondente ao Plano de Controle, é concretizado no simulador pelo Módulo de Controle e pelas rotinas de sinalização clássica associadas às camadas de rede e enlace. Suas responsabilidades compreendem a descoberta de vizinhança, o cálculo de caminhos no grafo de conectividade, a reserva de canais quânticos e a transmissão de mensagens de confirmação clássica necessárias à validação das operações de entrelaçamento. O terceiro plano, designado como Plano de Gerenciamento, é composto pelo Módulo de Configuração e pelo sistema de telemetria instrumentado pelo \texttt{MetricsCollector}. Ele provê os meios para inicializar topologias, parametrizar modelos de ruído e taxas de decoerência, monitorar o consumo de recursos e extrair registros estruturados para auditoria e análise de desempenho. Essa correspondência direta entre os planos conceituais e os componentes de software facilita a interpretação das interações entre sistemas quânticos e clássicos, promovendo aderência aos esforços de padronização da futura Internet Quântica.
 
-{Adicionar imagem aqui sobre o alinhamento arquitetural entre os três planos preconizados pela RFC 9340 e pelo QIRG e os módulos e camadas implementados no QuantumNet}
+A Figura \ref{fig:alinhamento_rfcs} mapeia essa correspondência estrutural, associando cada um dos planos normativos aos respectivos módulos e camadas funcionais implementados no simulador.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{imgs/alinhamento_rfcs.pdf}
+    \caption{Alinhamento arquitetural entre os três planos preconizados pela RFC 9340 e pelo QIRG e os módulos e camadas implementados no QuantumNet.}
+    \label{fig:alinhamento_rfcs}
+\end{figure}
 
 \subsection{Fluxo de Experimentação e Interface Gráfica}
 \label{subsec:fluxo_gui}
 
 O ciclo de experimentação com o QuantumNet articula a interface gráfica com o motor de simulação por meio de um fluxo de trabalho estruturado em quatro etapas consecutivas. Na primeira etapa, o pesquisador interage com o painel de parâmetros para definir configurações globais, ajustando capacidades de memória dos nós, probabilidades de heralding, custos operacionais em ciclos de relógio e taxas de decoerência temporal, valores que são gravados em arquivo de formato YAML. Na segunda etapa, a ferramenta disponibiliza um editor visual no qual é possível criar nós, arrastar elementos na lousa e conectar enlaces quânticos interativamente, gerando uma descrição estruturada da topologia persistida em notação de objetos JavaScript (JSON). Na terceira etapa, o usuário inicia a execução orientada a eventos discretos, permitindo que a pilha de protocolos processe requisições de nós finais e avance o relógio da simulação de forma determinística. Na quarta etapa, a plataforma ativa a coleta automatizada de telemetria, gravando as métricas de fidelidade, latência e consumo de recursos em arquivo CSV para exploração em cadernos interativos ou rotinas de análise estatística. O Anexo \ref{anx:c} apresenta as telas operacionais correspondentes e exemplifica a utilização prática desses recursos.
 
-{Adicionar imagem aqui sobre o fluxo de trabalho experimental do QuantumNet em quatro etapas, sintetizando a parametrização, a modelagem de topologia, a execução por eventos discretos e a extração de telemetria}
+A Figura \ref{fig:fluxo_experimental} ilustra a integração dessas quatro etapas, apresentando a esteira sequencial que articula a preparação dos parâmetros, a criação visual da rede, a execução no motor de simulação e a análise das métricas geradas.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{imgs/fluxo_experimental.pdf}
+    \caption{Fluxo de trabalho experimental do QuantumNet em quatro etapas, sintetizando a parametrização, a modelagem de topologia, a execução por eventos discretos e a extração de telemetria.}
+    \label{fig:fluxo_experimental}
+\end{figure}
 
 \section{Prova de Conceito e Validação Fundamental}
 \label{sec:prova_conceito}
@@ -203,7 +233,14 @@ A reserva constrói cada par de forma individual e progressiva. Para cada enlace
 
 Concluído o estabelecimento de pares EPR em todos os saltos consecutivos do caminho, a camada de rede aciona a troca de entrelaçamento nos repetidores intermediários. A operação mede os pares adjacentes e projeta o emaranhamento entre os nós extremos da rota, descartando os recursos locais intermediários. A fidelidade do enlace de longa distância resultante corresponde ao produto das fidelidades de cada salto percorrido. Ao final da montagem dos 3 pares requisitados, a camada de aplicação simula o custo temporal de medição conjunta dos estados, consome os pares do canal e armazena os valores finais de fidelidade obtidos.
 
-{Adicionar imagem aqui sobre a topologia em grade 3x4 do experimento de validação, indicando os doze nós da rede, o par de nós extremos Alice e Bob e a rota de repetidores intermediários}
+A Figura \ref{fig:topologia_grade} esquematiza a topologia em grade $3 \times 4$ empregada nessa validação, indicando o posicionamento dos doze nós, a alocação de Alice no nó 2 e Bob no nó 9, e a rota de repetidores intermediários acionada durante a execução do protocolo NEPR.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{imgs/topologia_grade.pdf}
+    \caption{Topologia em grade $3 \times 4$ do experimento de validação, indicando os doze nós da rede, o par de nós extremos Alice e Bob e a rota de repetidores intermediários.}
+    \label{fig:topologia_grade}
+\end{figure}
 
 \begin{algorithm}[htbp]
 \caption{Algoritmo NEPR: Reserva de Pares de Entrelaçamento na Rede}
@@ -268,7 +305,14 @@ Este estudo de caso consiste na modelagem de comportamentos maliciosos em repeti
 
 No repositório do QuantumNet, esse caso de uso é representado por uma implementação sintetizada do cenário de ataque, incorporada à dinâmica da camada de rede. A demonstração atualmente disponibilizada considera uma topologia linear composta por dois nós finais e dois repetidores intermediários, na qual um dos repetidores pode ser marcado como malicioso. A partir dessa configuração, o simulador permite injetar uma penalização controlada na probabilidade de sucesso do \textit{entanglement swapping}, tornando observável a degradação progressiva da taxa de sucesso fim a fim à medida que a intensidade do ataque aumenta.
 
-{Adicionar imagem aqui sobre o cenário de ataque Black Hole Repeater em topologia linear, ilustrando os nós terminais, os repetidores íntegros e a injeção de falhas no repetidor malicioso durante as operações de entanglement swapping}
+A Figura \ref{fig:ataque_blackhole} ilustra a topologia linear utilizada no estudo, detalhando o contraste entre o repetidor íntegro R1 e a atuação maliciosa de R2 durante as operações de \textit{entanglement swapping}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{imgs/ataque_blackhole.pdf}
+    \caption{Cenário de ataque Black Hole Repeater em topologia linear, ilustrando os nós terminais, os repetidores íntegros e a injeção de falhas no repetidor malicioso durante as operações de \textit{entanglement swapping}.}
+    \label{fig:ataque_blackhole}
+\end{figure}
 
 A partir disso, observa-se que o QuantumNet pode ser empregado para avaliar cenários adversariais que afetam diretamente os mecanismos de comunicação quântica, não se restrigindo às condições normais da rede. No artigo original, os experimentos avaliaram o impacto desses ataques em diferentes topologias e cenários, considerando métricas como taxa de sucesso das requisições, consumo de pares EPR e fidelidade média das rotas. Os resultados mostraram que os ataques podem reduzir significativamente a taxa de sucesso, enquanto produzem pouca variação em métricas como fidelidade e quantidade de EPR, o que dificulta sua detecção por técnicas tradicionais de monitoramento \cite{blackhole}. 
 
@@ -281,7 +325,14 @@ Em \cite{purificacao}, esse problema foi investigado por meio de uma estratégia
 
 No repositório do simulador, esse caso de uso é representado por uma implementação representativa sintetizada desse cenário, incorporada à sua camada de enlace. A demonstração disponibilizada no repositório permite configurar o tipo de ruído do canal, a quantidade inicial de pares EPR, os parâmetros de decoerência e a estratégia de purificação empregada. Em particular, o experimento evidencia o comportamento do motor probabilístico de purificação sob canais \textit{bit-flip} e Werner, contrastando um cenário favorável, em que a purificação evolui com sucesso, com um cenário adverso em que uma abordagem estática falha por insuficiência de recursos. Nesse mesmo cenário adverso, a demonstração também mostra o uso de um mecanismo de reserva de pares EPR, que permite recuperar o processo após falhas e concluir a purificação com sucesso.
 
-{Adicionar imagem aqui sobre o funcionamento do agendamento de purificação de entrelaçamento com pool de reserva na camada de enlace, contrastando a falha da abordagem estática com a recuperação dinâmica diante de canais ruidosos}
+A Figura \ref{fig:agendamento_purificacao} sintetiza essa comparação, evidenciando como a alocação estática é interrompida diante de perdas probabilísticas e de que forma o pool de reserva reverte a falha e assegura a conclusão do processo.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{imgs/agendamento_purificacao.pdf}
+    \caption{Funcionamento do agendamento de purificação de entrelaçamento com pool de reserva na camada de enlace, contrastando a falha da abordagem estática com a recuperação dinâmica diante de canais ruidosos.}
+    \label{fig:agendamento_purificacao}
+\end{figure}
 
 % Em conjunto, os casos de uso mostram que o QuantumNet oferece mais do que a reprodução de cenários isolados, servindo como uma base estruturada para experimentação em diferentes níveis da pilha de protocolos. Os resultados indicam que a organização em camadas favorece a separação de responsabilidades entre mecanismos de enlace, roteamento, controle e avaliação de desempenho, sem perder a integração entre esses níveis. Essa característica reforça a extensibilidade da ferramenta, permitindo incorporar, adaptar e analisar protocolos distintos de forma consistente, preservando a coerência arquitetural do simulador.
 
@@ -324,7 +375,14 @@ A organização do repositório do \textit{QuantumNet} separa documentação, ex
     \item Na raiz do repositório, estão os arquivos voltados à configuração e à reprodutibilidade do ambiente, além do arquivo \texttt{README.md}, que centraliza as instruções de instalação e execução. 
 \end{itemize}
 
-{Adicionar imagem aqui sobre a estrutura organizacional de pastas e o fluxo de reprodutibilidade do repositório QuantumNet}
+A Figura \ref{fig:estrutura_reprodutibilidade} sintetiza a organização dos diretórios do repositório e o fluxo estruturado em três níveis adotado para garantir a reprodutibilidade dos experimentos.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{imgs/estrutura_reprodutibilidade.pdf}
+    \caption{Estrutura organizacional de pastas e fluxo de reprodutibilidade do repositório QuantumNet em três níveis operacionais.}
+    \label{fig:estrutura_reprodutibilidade}
+\end{figure}
 
 O \texttt{README} reúne os requisitos de instalação, os procedimentos de configuração do ambiente, os comandos de execução e um teste rápido de validação do simulador. Por esse motivo, optou-se por não reproduzir neste apêndice um guia operacional detalhado, concentrando-se aqui apenas na descrição geral da estratégia de reprodutibilidade adotada. O \textit{QuantumNet} pode ser executado localmente com \textit{Python 3.10}, a partir das dependências listadas em \texttt{requirements.txt}, ou em ambiente isolado com \textit{Docker}. Além disso, o repositório distingue dois cenários: (i) um ambiente mínimo, que permite a execução do simulador com suas dependências essenciais, e (ii) um ambiente ampliado, destinado à reprodução de \textit{notebooks} e experimentos interativos com dependências adicionais.
 
@@ -361,7 +419,14 @@ O segundo gráfico, representado na Figura \ref{fig:g2}, apresenta uma análise 
 \subsection{Agendamento de purificação na camada de enlace}
 No caso de uso \ref{subsec:caso_purificacao} Agendamento de purificação na camada de enlace, o resultado esperado é a produção de uma saída textual detalhada que descreve, passo a passo, a execução do processo de purificação em um canal sujeito a ruído do tipo \textit{Werner}. Na configuração apresentada no notebook, o experimento utiliza um pool de reserva com seis pares EPR adicionais, permitindo que o agendador híbrido reaja a falhas probabilísticas ocorridas durante as rodadas de purificação.  Na última célula no notebook, observa-se na saída final o provisionamento inicial do canal, o início da estratégia simétrica, as tentativas de recuperação acionadas após falhas em rodadas intermediárias e a conclusão bem-sucedida da purificação. Como comportamento esperado, o texto final evidencia que, mesmo sob as mesmas condições ruidosas em que uma abordagem estática falharia, o uso do pool de reserva permite evitar o aborto do processo e completar a purificação com sucesso. No cenário demonstrado, a execução termina com fidelidade final de aproximadamente 0{,}926396, confirmando que o mecanismo de agendamento híbrido consegue restaurar a execução diante de falhas probabilísticas e preservar a viabilidade do enlace quântico.
 
-{Adicionar imagem aqui sobre a saída de execução do notebook de agendamento de purificação, evidenciando as rodadas de purificação, o acionamento do pool de reserva e a fidelidade final alcançada}
+A Figura \ref{fig:saida_notebook_purificacao} reproduz a saída gerada pela célula final do notebook, evidenciando as mensagens de interceptação de falhas pelo agendador híbrido, a injeção de pares do pool de reserva e a fidelidade obtida ao término do procedimento.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{imgs/saida_notebook_purificacao.pdf}
+    \caption{Saída de execução do notebook de agendamento de purificação, evidenciando as rodadas de purificação, o acionamento do pool de reserva e a fidelidade final alcançada.}
+    \label{fig:saida_notebook_purificacao}
+\end{figure}
 
 \section{Interface Gráfica}
 \label{anx:c}
