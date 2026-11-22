@@ -27,7 +27,7 @@
     }
   ],
   "board": {
-    "sort": "custom"
+    "sort": "updated_at"
   },
   "task_model": "default"
 }
