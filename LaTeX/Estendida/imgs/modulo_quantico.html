@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Módulo Quântico do QuantumNet</title>
+  <style>
+    @page {
+      size: 960px 490px;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      width: 960px;
+      height: 490px;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      -webkit-font-smoothing: antialiased;
+    }
+    svg {
+      display: block;
+      width: 960px;
+      height: 490px;
+    }
+    .panel-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      fill: #000000;
+    }
+    .stage-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      fill: #000000;
+    }
+    .step-tag {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      fill: #ffffff;
+    }
+    .device-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      fill: #000000;
+    }
+    .label-bold {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      fill: #111827;
+    }
+    .label-regular {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13.5px;
+      font-weight: 400;
+      fill: #374151;
+    }
+    .label-small {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12.5px;
+      font-weight: 400;
+      fill: #4b5563;
+    }
+    .ket-text {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 18px;
+      font-weight: 700;
+      fill: #000000;
+    }
+    .math-big {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 22px;
+      font-style: italic;
+      font-weight: 700;
+      fill: #000000;
+    }
+    .math-med {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 16px;
+      font-style: italic;
+      fill: #111827;
+    }
+  </style>
+</head>
+<body>
+<svg viewBox="0 0 960 490" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#111827" />
+    </marker>
+    <marker id="arrow-both" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#111827" />
+    </marker>
+
+    <!-- Chassi compacto de nó quântico com selo do átomo sobreposto -->
+    <g id="quantum-rack-sm">
+      <rect x="0" y="0" width="102" height="44" rx="4" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+      <circle cx="6" cy="7" r="1.3" fill="#4b5563" />
+      <circle cx="6" cy="37" r="1.3" fill="#4b5563" />
+      <circle cx="96" cy="7" r="1.3" fill="#4b5563" />
+      <circle cx="96" cy="37" r="1.3" fill="#4b5563" />
+      <line x1="13" y1="18" x2="24" y2="18" stroke="#9ca3af" stroke-width="1.3" />
+      <line x1="13" y1="22" x2="24" y2="22" stroke="#9ca3af" stroke-width="1.3" />
+      <line x1="13" y1="26" x2="24" y2="26" stroke="#9ca3af" stroke-width="1.3" />
+      <!-- Selo circular do átomo integrado no chassi -->
+      <circle cx="51" cy="22" r="15" fill="#ffffff" stroke="#111827" stroke-width="1.3" />
+      <circle cx="51" cy="22" r="2.7" fill="#111827" />
+      <ellipse cx="51" cy="22" rx="11.2" ry="4.2" fill="none" stroke="#111827" stroke-width="1" />
+      <ellipse cx="51" cy="22" rx="11.2" ry="4.2" fill="none" stroke="#111827" stroke-width="1" transform="rotate(60 51 22)" />
+      <ellipse cx="51" cy="22" rx="11.2" ry="4.2" fill="none" stroke="#111827" stroke-width="1" transform="rotate(-60 51 22)" />
+      <rect x="74" y="17" width="9" height="10" rx="1.2" fill="#111827" />
+      <circle cx="89" cy="19" r="1.8" fill="#111827" />
+      <circle cx="89" cy="26" r="1.8" fill="#9ca3af" />
+    </g>
+  </defs>
+
+  <!-- ========================================================= -->
+  <!-- (A) PRIMITIVAS QUÂNTICAS E TRANSIÇÕES DE ESTADO           -->
+  <!-- ========================================================= -->
+  <g id="panel-a">
+    <text x="26" y="28" class="panel-title">(A) Primitivas quânticas e transições discretas de estado</text>
+
+    <!-- A.1 Entidade Qubit -->
+    <circle cx="38" cy="60" r="11" fill="#111827" />
+    <text x="38" y="64" text-anchor="middle" class="step-tag">A.1</text>
+    <text x="56" y="65" class="stage-title">Entidade Qubit: portas X, Hadamard e medição</text>
+
+    <!-- Estados da base computacional |0> e |1> -->
+    <circle cx="98" cy="116" r="21" fill="#ffffff" stroke="#111827" stroke-width="1.9" />
+    <text x="98" y="122" text-anchor="middle" class="ket-text">|0⟩</text>
+
+    <circle cx="98" cy="198" r="21" fill="#ffffff" stroke="#111827" stroke-width="1.9" />
+    <text x="98" y="204" text-anchor="middle" class="ket-text">|1⟩</text>
+
+    <!-- Porta X bidirecional entre |0> e |1> -->
+    <line x1="98" y1="141" x2="98" y2="173" stroke="#111827" stroke-width="1.9" marker-start="url(#arrow-both)" marker-end="url(#arrow-both)" />
+    <text x="60" y="162" text-anchor="middle" class="label-bold">Porta X</text>
+
+    <!-- Estados de superposição |+> e |-> -->
+    <circle cx="246" cy="116" r="21" fill="#f3f4f6" stroke="#111827" stroke-width="1.9" />
+    <text x="246" y="122" text-anchor="middle" class="ket-text">|+⟩</text>
+
+    <circle cx="246" cy="198" r="21" fill="#f3f4f6" stroke="#111827" stroke-width="1.9" />
+    <text x="246" y="204" text-anchor="middle" class="ket-text">|−⟩</text>
+
+    <!-- Portas Hadamard bidirecionais -->
+    <line x1="123" y1="116" x2="221" y2="116" stroke="#111827" stroke-width="1.9" marker-start="url(#arrow-both)" marker-end="url(#arrow-both)" />
+    <text x="172" y="106" text-anchor="middle" class="label-bold">Porta H</text>
+
+    <line x1="123" y1="198" x2="221" y2="198" stroke="#111827" stroke-width="1.9" marker-start="url(#arrow-both)" marker-end="url(#arrow-both)" />
+    <text x="172" y="218" text-anchor="middle" class="label-bold">Porta H</text>
+
+    <!-- Medição projetiva (colapso 50% / 50%) -->
+    <path d="M 270,122 L 344,148" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow)" />
+    <path d="M 270,192 L 344,166" fill="none" stroke="#111827" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow)" />
+
+    <!-- Ícone clássico de medidor quântico -->
+    <g transform="translate(352, 134)">
+      <rect x="0" y="0" width="52" height="44" rx="4" fill="#ffffff" stroke="#111827" stroke-width="1.9" />
+      <path d="M 9,32 A 17,17 0 0,1 43,32" fill="none" stroke="#111827" stroke-width="1.6" />
+      <line x1="26" y1="32" x2="38" y2="14" stroke="#111827" stroke-width="1.9" marker-end="url(#arrow)" />
+    </g>
+    <text x="378" y="198" text-anchor="middle" class="label-bold">Medição</text>
+    <text x="378" y="216" text-anchor="middle" class="label-small">colapso 50% / 50%</text>
+
+    <path d="M 404,156 L 444,156" fill="none" stroke="#111827" stroke-width="1.9" marker-end="url(#arrow)" />
+    <text x="454" y="151" class="ket-text">|0⟩</text>
+    <text x="482" y="151" class="label-regular">ou</text>
+    <text x="504" y="151" class="ket-text">|1⟩</text>
+    <text x="454" y="172" class="label-small">estado clássico</text>
+
+    <!-- Divisória vertical sutil entre A.1 e A.2 -->
+    <line x1="564" y1="50" x2="564" y2="226" stroke="#e5e7eb" stroke-width="1.4" />
+
+    <!-- A.2 Entidade Epr -->
+    <circle cx="590" cy="60" r="11" fill="#111827" />
+    <text x="590" y="64" text-anchor="middle" class="step-tag">A.2</text>
+    <text x="608" y="65" class="stage-title">Entidade Epr (par emaranhado)</text>
+
+    <text x="642" y="122" text-anchor="middle" class="device-title">Nó u</text>
+    <g transform="translate(591, 132)">
+      <use href="#quantum-rack-sm" />
+    </g>
+
+    <text x="876" y="122" text-anchor="middle" class="device-title">Nó v</text>
+    <g transform="translate(825, 132)">
+      <use href="#quantum-rack-sm" />
+    </g>
+
+    <!-- Canal físico e par EPR -->
+    <line x1="693" y1="154" x2="825" y2="154" stroke="#111827" stroke-width="2" />
+    <path d="M 693,142 Q 759,90 825,142" fill="none" stroke="#111827" stroke-width="2.4" stroke-dasharray="6,4" />
+    <text x="759" y="106" text-anchor="middle" class="label-bold">Par EPR (u, v)</text>
+
+    <!-- Atributos escalares sem caixas -->
+    <text x="759" y="198" text-anchor="middle" class="label-regular">epr_id, fidelidade escalar F₀, t_base e taxa γ</text>
+    <text x="759" y="218" text-anchor="middle" class="label-small">Representação leve sem matrizes de densidade 2ᴺ</text>
+  </g>
+
+  <!-- Divisória horizontal -->
+  <line x1="26" y1="242" x2="934" y2="242" stroke="#d1d5db" stroke-width="1.3" stroke-dasharray="6,5" />
+
+  <!-- ========================================================= -->
+  <!-- (B) AVALIAÇÃO PREGUIÇOSA DE DECOERÊNCIA E TTL             -->
+  <!-- ========================================================= -->
+  <g id="panel-b">
+    <text x="26" y="270" class="panel-title">(B) Avaliação preguiçosa da decoerência temporal e expiração (TTL)</text>
+
+    <!-- B.1 Modelo analítico sob demanda -->
+    <circle cx="38" cy="304" r="11" fill="#111827" />
+    <text x="38" y="308" text-anchor="middle" class="step-tag">B.1</text>
+    <text x="56" y="309" class="stage-title">Cálculo sob demanda (current_fidelity)</text>
+
+    <text x="44" y="352" class="math-big">F(t) = F₀ · γ<tspan baseline-shift="super" font-size="14">Δt</tspan></text>
+    <text x="202" y="352" class="math-med">com Δt = t<tspan baseline-shift="sub" font-size="11">atual</tspan> − t<tspan baseline-shift="sub" font-size="11">base</tspan></text>
+
+    <text x="44" y="392" class="label-regular">• Avaliada apenas na leitura do recurso</text>
+    <text x="44" y="416" class="label-regular">• Sem custo computacional em ciclos ociosos</text>
+    <text x="44" y="440" class="label-regular">• Medição aplica fator extra de degradação</text>
+    <text x="44" y="464" class="label-regular">• Atualização redefine a base (F<tspan baseline-shift="sub" font-size="10">base</tspan>, t<tspan baseline-shift="sub" font-size="10">base</tspan>)</text>
+
+    <!-- B.2 Gráfico de decaimento exponencial e limiar TTL -->
+    <circle cx="468" cy="304" r="11" fill="#111827" />
+    <text x="468" y="308" text-anchor="middle" class="step-tag">B.2</text>
+    <text x="486" y="309" class="stage-title">Decaimento exponencial e limiar TTL</text>
+
+    <!-- Eixos cartesianos -->
+    <!-- Origem: (518, 444), Y topo: 326, X direita: 922 -->
+    <line x1="518" y1="444" x2="518" y2="324" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow)" />
+    <line x1="518" y1="444" x2="924" y2="444" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <text x="506" y="330" text-anchor="end" class="math-med">F(t)</text>
+    <text x="508" y="346" text-anchor="end" class="label-small">1,0</text>
+    <line x1="514" y1="342" x2="522" y2="342" stroke="#111827" stroke-width="1.4" />
+
+    <text x="508" y="434" text-anchor="end" class="label-small">0,1</text>
+    <line x1="514" y1="430" x2="522" y2="430" stroke="#111827" stroke-width="1.4" />
+
+    <text x="720" y="476" text-anchor="middle" class="label-small">Ciclos do relógio (t)</text>
+
+    <!-- Linha horizontal tracejada do limiar TTL (y=430) -->
+    <line x1="518" y1="430" x2="914" y2="430" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6,4" />
+    <text x="530" y="423" class="label-small">Limiar TTL</text>
+
+    <!-- Curva exponencial convexa com degrau de medição em t2 e interseção em t_TTL -->
+    <!-- Trecho 1: t0 (518, 342) -> t1 (630, 380) -> t2 (724, 400) -->
+    <path d="M 518,342 Q 568,367 630,380 Q 674,391 724,400" fill="none" stroke="#000000" stroke-width="2.5" />
+    <!-- Degrau de medição em t2: 400 -> 412 -->
+    <line x1="724" y1="400" x2="724" y2="412" stroke="#000000" stroke-width="2.2" />
+    <!-- Trecho 2 após redefinição da base: (724, 412) -> t_TTL (842, 430) -->
+    <path d="M 724,412 Q 780,423 842,430" fill="none" stroke="#000000" stroke-width="2.5" />
+    <!-- Continuação tracejada após descarte -->
+    <path d="M 842,430 Q 876,435 908,438" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="4,4" />
+
+    <!-- Marcadores de eventos no gráfico -->
+    <!-- t0 -->
+    <circle cx="518" cy="342" r="4" fill="#111827" />
+    <text x="518" y="460" text-anchor="middle" class="label-small">t₀</text>
+
+    <!-- t1: leitura sob demanda -->
+    <line x1="630" y1="380" x2="630" y2="444" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="3,3" />
+    <circle cx="630" cy="380" r="4.5" fill="#111827" />
+    <line x1="630" y1="374" x2="646" y2="356" stroke="#4b5563" stroke-width="1.2" />
+    <text x="656" y="349" text-anchor="middle" class="label-bold">Leitura sob demanda</text>
+    <text x="630" y="460" text-anchor="middle" class="label-small">t₁</text>
+
+    <!-- t2: medição + redefinição da base -->
+    <line x1="724" y1="412" x2="724" y2="444" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="3,3" />
+    <circle cx="724" cy="412" r="4.5" fill="#111827" />
+    <text x="790" y="384" text-anchor="middle" class="label-bold">Medição</text>
+    <text x="790" y="399" text-anchor="middle" class="label-small">(nova base)</text>
+    <line x1="728" y1="404" x2="754" y2="390" stroke="#4b5563" stroke-width="1.2" />
+    <text x="724" y="460" text-anchor="middle" class="label-small">t₂</text>
+
+    <!-- t_TTL: expiração e descarte -->
+    <line x1="842" y1="430" x2="842" y2="444" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="3,3" />
+    <g transform="translate(842, 430)">
+      <line x1="-5" y1="-5" x2="5" y2="5" stroke="#000000" stroke-width="2.4" />
+      <line x1="5" y1="-5" x2="-5" y2="5" stroke="#000000" stroke-width="2.4" />
+    </g>
+    <text x="866" y="418" text-anchor="middle" class="label-bold">Descarte</text>
+    <text x="842" y="460" text-anchor="middle" class="label-bold">t_TTL</text>
+  </g>
+</svg>
+</body>
+</html>

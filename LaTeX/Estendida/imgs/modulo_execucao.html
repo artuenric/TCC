@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Módulo de Execução do QuantumNet</title>
+  <style>
+    @page {
+      size: 960px 490px;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      width: 960px;
+      height: 490px;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      -webkit-font-smoothing: antialiased;
+    }
+    svg {
+      display: block;
+      width: 960px;
+      height: 490px;
+    }
+    .panel-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      fill: #000000;
+    }
+    .stage-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      fill: #000000;
+    }
+    .step-tag {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      fill: #ffffff;
+    }
+    .label-bold {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      fill: #111827;
+    }
+    .label-regular {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13.5px;
+      font-weight: 400;
+      fill: #374151;
+    }
+    .label-small {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12.5px;
+      font-weight: 400;
+      fill: #4b5563;
+    }
+    .math-text {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 15px;
+      font-style: italic;
+      fill: #111827;
+    }
+  </style>
+</head>
+<body>
+<svg viewBox="0 0 960 490" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#111827" />
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#4b5563" />
+    </marker>
+  </defs>
+
+  <!-- ========================================================= -->
+  <!-- (A) AGENDAMENTO E AVANÇO DISCRETO DO RELÓGIO              -->
+  <!-- ========================================================= -->
+  <g id="panel-a">
+    <text x="26" y="28" class="panel-title">(A) Agendamento e avanço discreto do relógio (Clock)</text>
+
+    <!-- A.1 Agendamento -->
+    <circle cx="38" cy="60" r="11" fill="#111827" />
+    <text x="38" y="64" text-anchor="middle" class="step-tag">A.1</text>
+    <text x="56" y="65" class="stage-title">Agendamento</text>
+
+    <text x="30" y="102" class="label-bold">schedule(3, fn1)</text>
+    <path d="M 30,111 L 194,111" fill="none" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <text x="30" y="144" class="label-bold">schedule(3, fn2)</text>
+    <path d="M 30,153 L 194,153" fill="none" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <text x="30" y="186" class="label-bold">schedule(7, fn3)</text>
+    <path d="M 30,195 L 194,195" fill="none" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <text x="30" y="232" class="label-small">Restrição: atraso ≥ 0</text>
+    <text x="30" y="250" class="label-small">t_alvo = t_atual + atraso</text>
+
+    <!-- A.2 Fila de prioridade Min-Heap + FIFO -->
+    <circle cx="220" cy="60" r="11" fill="#111827" />
+    <text x="220" y="64" text-anchor="middle" class="step-tag">A.2</text>
+    <text x="238" y="65" class="stage-title">Fila de prioridade (min-heap)</text>
+
+    <!-- Estrutura de fila com 4 slots ordenados -->
+    <g transform="translate(208, 86)">
+      <rect x="0" y="0" width="218" height="140" rx="5" fill="#ffffff" stroke="#111827" stroke-width="1.9" />
+      <!-- Próximo evento em destaque sutil -->
+      <path d="M 0,5 A 5,5 0 0,1 5,0 L 213,0 A 5,5 0 0,1 218,5 L 218,35 L 0,35 Z" fill="#f3f4f6" />
+      <line x1="0" y1="35" x2="218" y2="35" stroke="#111827" stroke-width="1.4" />
+      <line x1="0" y1="70" x2="218" y2="70" stroke="#9ca3af" stroke-width="1.2" />
+      <line x1="0" y1="105" x2="218" y2="105" stroke="#9ca3af" stroke-width="1.2" />
+
+      <text x="14" y="23" class="label-bold">(t = 3, seq = 1)</text>
+      <text x="172" y="23" class="label-bold">fn1</text>
+
+      <text x="14" y="58" class="label-regular">(t = 3, seq = 2)</text>
+      <text x="172" y="58" class="label-regular">fn2</text>
+
+      <text x="14" y="93" class="label-regular">(t = 7, seq = 3)</text>
+      <text x="172" y="93" class="label-regular">fn3</text>
+
+      <text x="14" y="128" class="label-regular">(t = 10, seq = 4)</text>
+      <text x="172" y="128" class="label-regular">fn4</text>
+    </g>
+    <text x="317" y="250" text-anchor="middle" class="label-small">Desempate FIFO para eventos no mesmo ciclo</text>
+
+    <!-- Seta de disparo para A.3 -->
+    <path d="M 426,118 L 496,118" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="461" y="106" text-anchor="middle" class="label-bold">step()</text>
+    <text x="461" y="138" text-anchor="middle" class="label-small">run()</text>
+
+    <!-- A.3 Avanço discreto por saltos -->
+    <circle cx="516" cy="60" r="11" fill="#111827" />
+    <text x="516" y="64" text-anchor="middle" class="step-tag">A.3</text>
+    <text x="534" y="65" class="stage-title">Salto temporal sem ciclos vazios</text>
+
+    <!-- Ícone minimalista de relógio discreto -->
+    <g transform="translate(524, 118)">
+      <circle cx="0" cy="0" r="19" fill="#ffffff" stroke="#111827" stroke-width="1.9" />
+      <circle cx="0" cy="0" r="2.2" fill="#111827" />
+      <line x1="0" y1="0" x2="0" y2="-11" stroke="#111827" stroke-width="2" stroke-linecap="round" />
+      <line x1="0" y1="0" x2="9" y2="3" stroke="#111827" stroke-width="2" stroke-linecap="round" />
+      <line x1="0" y1="-19" x2="0" y2="-15" stroke="#111827" stroke-width="1.4" />
+      <line x1="19" y1="0" x2="15" y2="0" stroke="#111827" stroke-width="1.4" />
+      <line x1="0" y1="19" x2="0" y2="15" stroke="#111827" stroke-width="1.4" />
+      <line x1="-19" y1="0" x2="-15" y2="0" stroke="#111827" stroke-width="1.4" />
+    </g>
+
+    <!-- Linha do tempo discreta (t=0 a t=10) -->
+    <!-- Eixo base: x=562 (t=0) até x=922 (t=10), passo = 36px/ciclo -->
+    <line x1="562" y1="186" x2="932" y2="186" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <!-- Marcas de ciclos ociosos (1, 2, 4, 5, 6, 8, 9) -->
+    <line x1="598" y1="181" x2="598" y2="191" stroke="#9ca3af" stroke-width="1.4" />
+    <line x1="634" y1="181" x2="634" y2="191" stroke="#9ca3af" stroke-width="1.4" />
+    <line x1="706" y1="181" x2="706" y2="191" stroke="#9ca3af" stroke-width="1.4" />
+    <line x1="742" y1="181" x2="742" y2="191" stroke="#9ca3af" stroke-width="1.4" />
+    <line x1="778" y1="181" x2="778" y2="191" stroke="#9ca3af" stroke-width="1.4" />
+    <line x1="850" y1="181" x2="850" y2="191" stroke="#9ca3af" stroke-width="1.4" />
+    <line x1="886" y1="181" x2="886" y2="191" stroke="#9ca3af" stroke-width="1.4" />
+
+    <!-- Pontos de ciclos ativos (t=0, t=3, t=7, t=10) -->
+    <circle cx="562" cy="186" r="5" fill="#111827" />
+    <text x="562" y="210" text-anchor="middle" class="label-bold">t = 0</text>
+
+    <circle cx="670" cy="186" r="5.5" fill="#111827" />
+    <text x="670" y="210" text-anchor="middle" class="label-bold">t = 3</text>
+    <text x="670" y="132" text-anchor="middle" class="label-bold">fn1, fn2</text>
+
+    <circle cx="814" cy="186" r="5.5" fill="#111827" />
+    <text x="814" y="210" text-anchor="middle" class="label-bold">t = 7</text>
+    <text x="814" y="132" text-anchor="middle" class="label-bold">fn3</text>
+
+    <circle cx="922" cy="186" r="5.5" fill="#111827" />
+    <text x="922" y="210" text-anchor="middle" class="label-bold">t = 10</text>
+    <text x="922" y="132" text-anchor="middle" class="label-bold">fn4</text>
+
+    <!-- Arcos de salto direto ignorando ciclos vazios -->
+    <path d="M 566,178 Q 616,134 664,178" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+    <path d="M 676,178 Q 742,126 808,178" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+    <path d="M 820,178 Q 868,134 916,178" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+
+    <text x="742" y="250" text-anchor="middle" class="label-small">Ciclos intermediários sem eventos são saltados diretamente</text>
+  </g>
+
+  <!-- Divisória horizontal entre painéis -->
+  <line x1="26" y1="274" x2="934" y2="274" stroke="#d1d5db" stroke-width="1.3" stroke-dasharray="6,5" />
+
+  <!-- ========================================================= -->
+  <!-- (B) EMISSÃO SÍNCRONA E DIFUSÃO DE EVENTOS (Δt = 0)        -->
+  <!-- ========================================================= -->
+  <g id="panel-b">
+    <text x="26" y="302" class="panel-title">(B) Emissão síncrona e difusão de eventos (sem avanço do relógio)</text>
+
+    <!-- B.1 Emissão -->
+    <circle cx="38" cy="336" r="11" fill="#111827" />
+    <text x="38" y="340" text-anchor="middle" class="step-tag">B.1</text>
+    <text x="56" y="341" class="stage-title">Emissão no ciclo atual</text>
+
+    <g transform="translate(30, 360)">
+      <rect x="0" y="0" width="206" height="62" rx="5" fill="#ffffff" stroke="#111827" stroke-width="1.9" />
+      <circle cx="8" cy="8" r="1.5" fill="#4b5563" />
+      <circle cx="198" cy="8" r="1.5" fill="#4b5563" />
+      <circle cx="8" cy="54" r="1.5" fill="#4b5563" />
+      <circle cx="198" cy="54" r="1.5" fill="#4b5563" />
+      <text x="103" y="28" text-anchor="middle" class="stage-title">emit(evento, dados)</text>
+      <text x="103" y="48" text-anchor="middle" class="math-text">Δt = 0 (clock.now inalterado)</text>
+    </g>
+    <text x="133" y="446" text-anchor="middle" class="label-small">Registro instantâneo no ciclo corrente</text>
+
+    <!-- Bifurcação de saída para B.2 e B.3 -->
+    <line x1="236" y1="391" x2="274" y2="391" stroke="#111827" stroke-width="2" />
+    <line x1="274" y1="375" x2="274" y2="430" stroke="#111827" stroke-width="2" />
+    <path d="M 274,375 L 314,375" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+    <path d="M 274,430 L 314,430" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+
+    <!-- B.2 Histórico cronológico -->
+    <circle cx="334" cy="336" r="11" fill="#111827" />
+    <text x="334" y="340" text-anchor="middle" class="step-tag">B.2</text>
+    <text x="352" y="341" class="stage-title">Histórico cronológico (history)</text>
+
+    <!-- Tira tabular minimalista de histórico -->
+    <g transform="translate(324, 352)">
+      <rect x="0" y="0" width="604" height="46" rx="4" fill="#ffffff" stroke="#111827" stroke-width="1.6" />
+      <path d="M 0,4 A 4,4 0 0,1 4,0 L 600,0 A 4,4 0 0,1 604,4 L 604,22 L 0,22 Z" fill="#f3f4f6" />
+      <line x1="0" y1="22" x2="604" y2="22" stroke="#111827" stroke-width="1.2" />
+      <line x1="92" y1="0" x2="92" y2="46" stroke="#d1d5db" stroke-width="1.2" />
+      <line x1="258" y1="0" x2="258" y2="46" stroke="#d1d5db" stroke-width="1.2" />
+      <text x="46" y="15.5" text-anchor="middle" class="label-bold">timeslot</text>
+      <text x="175" y="15.5" text-anchor="middle" class="label-bold">event</text>
+      <text x="431" y="15.5" text-anchor="middle" class="label-bold">dados do evento</text>
+      <text x="46" y="38" text-anchor="middle" class="label-regular">3</text>
+      <text x="175" y="38" text-anchor="middle" class="label-regular">epr_created</text>
+      <text x="431" y="38" text-anchor="middle" class="label-regular">epr_id = 42, fidelity = 0.95</text>
+    </g>
+
+    <!-- B.3 Escuta de eventos (on e listen_all) -->
+    <circle cx="334" cy="430" r="11" fill="#111827" />
+    <text x="334" y="434" text-anchor="middle" class="step-tag">B.3</text>
+    <text x="352" y="435" class="stage-title">Notificação de ouvintes</text>
+
+    <!-- Ramificação para on() e listen_all() -->
+    <line x1="528" y1="430" x2="554" y2="430" stroke="#111827" stroke-width="1.8" />
+    <line x1="554" y1="414" x2="554" y2="454" stroke="#111827" stroke-width="1.8" />
+
+    <path d="M 554,414 L 580,414" fill="none" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow)" />
+    <text x="590" y="418" class="label-bold">on(nome_evento)</text>
+    <text x="720" y="418" class="label-small">reação por tipo específico</text>
+
+    <path d="M 554,454 L 580,454" fill="none" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow)" />
+    <text x="590" y="458" class="label-bold">listen_all()</text>
+    <text x="676" y="458" class="label-small">MetricsCollector (CSV) e Logger</text>
+  </g>
+</svg>
+</body>
+</html>

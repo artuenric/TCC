@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Módulo de Controle do QuantumNet</title>
+  <style>
+    @page {
+      size: 960px 485px;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      width: 960px;
+      height: 485px;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      -webkit-font-smoothing: antialiased;
+    }
+    svg {
+      display: block;
+      width: 960px;
+      height: 485px;
+    }
+    .panel-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      fill: #000000;
+    }
+    .stage-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      fill: #000000;
+    }
+    .step-tag {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      fill: #ffffff;
+    }
+    .device-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      fill: #000000;
+    }
+    .label-bold {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      fill: #111827;
+    }
+    .label-regular {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13.5px;
+      font-weight: 400;
+      fill: #374151;
+    }
+    .label-small {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12.5px;
+      font-weight: 400;
+      fill: #4b5563;
+    }
+  </style>
+</head>
+<body>
+<svg viewBox="0 0 960 485" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#111827" />
+    </marker>
+
+    <!-- Mini nó quântico circular com selo do átomo integrado -->
+    <g id="qnode-mini">
+      <circle cx="0" cy="0" r="17" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+      <circle cx="0" cy="0" r="2.6" fill="#111827" />
+      <ellipse cx="0" cy="0" rx="11.5" ry="4.2" fill="none" stroke="#111827" stroke-width="1" />
+      <ellipse cx="0" cy="0" rx="11.5" ry="4.2" fill="none" stroke="#111827" stroke-width="1" transform="rotate(60)" />
+      <ellipse cx="0" cy="0" rx="11.5" ry="4.2" fill="none" stroke="#111827" stroke-width="1" transform="rotate(-60)" />
+    </g>
+  </defs>
+
+  <!-- ========================================================= -->
+  <!-- (A) PLANO DECISÓRIO DE ROTEAMENTO E VALIDAÇÃO             -->
+  <!-- ========================================================= -->
+  <g id="panel-a">
+    <text x="26" y="28" class="panel-title">(A) Plano decisório de roteamento e validação (Controller)</text>
+
+    <!-- A.1 Leitura do grafo e cálculo de menor caminho -->
+    <circle cx="38" cy="60" r="11" fill="#111827" />
+    <text x="38" y="64" text-anchor="middle" class="step-tag">A.1</text>
+    <text x="56" y="65" class="stage-title">Cálculo de menor caminho</text>
+
+    <!-- Grafo compacto com rota ótima destacada -->
+    <!-- Rota alternativa (cinza tracejada) -->
+    <line x1="66" y1="154" x2="156" y2="206" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="5,4" />
+    <line x1="156" y1="206" x2="246" y2="154" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="5,4" />
+    <!-- Rota mínima escolhida 0 -> 1 -> 3 -->
+    <line x1="81" y1="145" x2="139" y2="114" stroke="#000000" stroke-width="2.6" marker-end="url(#arrow)" />
+    <line x1="173" y1="114" x2="231" y2="145" stroke="#000000" stroke-width="2.6" marker-end="url(#arrow)" />
+
+    <use href="#qnode-mini" x="66" y="154" />
+    <text x="66" y="188" text-anchor="middle" class="label-bold">0 (Alice)</text>
+
+    <use href="#qnode-mini" x="156" y="106" />
+    <text x="156" y="83" text-anchor="middle" class="label-bold">1 (R1)</text>
+
+    <use href="#qnode-mini" x="156" y="206" />
+    <text x="156" y="238" text-anchor="middle" class="label-small">2 (R2)</text>
+
+    <use href="#qnode-mini" x="246" y="154" />
+    <text x="246" y="188" text-anchor="middle" class="label-bold">3 (Bob)</text>
+
+    <text x="156" y="260" text-anchor="middle" class="label-small">Menor caminho sobre o grafo</text>
+
+    <!-- Seta A.1 -> A.2 -->
+    <path d="M 274,154 L 314,154" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+
+    <!-- A.2 Geração e registro de tabelas -->
+    <circle cx="332" cy="60" r="11" fill="#111827" />
+    <text x="332" y="64" text-anchor="middle" class="step-tag">A.2</text>
+    <text x="350" y="65" class="stage-title">Tabelas de roteamento</text>
+
+    <!-- Chassi do Controlador + tabela de encaminhamento -->
+    <g transform="translate(322, 86)">
+      <rect x="0" y="0" width="252" height="146" rx="5" fill="#ffffff" stroke="#111827" stroke-width="1.9" />
+      <!-- Barra de chassi do Controller -->
+      <path d="M 0,5 A 5,5 0 0,1 5,0 L 247,0 A 5,5 0 0,1 252,5 L 252,32 L 0,32 Z" fill="#f3f4f6" />
+      <line x1="0" y1="32" x2="252" y2="32" stroke="#111827" stroke-width="1.6" />
+      <circle cx="10" cy="16" r="2" fill="#111827" />
+      <circle cx="242" cy="16" r="2" fill="#111827" />
+      <text x="126" y="21.5" text-anchor="middle" class="device-title">Controller (Host 0)</text>
+
+      <!-- Cabeçalho da tabela -->
+      <line x1="0" y1="58" x2="252" y2="58" stroke="#9ca3af" stroke-width="1.2" />
+      <line x1="102" y1="32" x2="102" y2="146" stroke="#d1d5db" stroke-width="1.2" />
+      <text x="51" y="50" text-anchor="middle" class="label-bold">Destino</text>
+      <text x="177" y="50" text-anchor="middle" class="label-bold">Rota registrada</text>
+
+      <!-- Linhas da tabela -->
+      <line x1="0" y1="88" x2="252" y2="88" stroke="#e5e7eb" stroke-width="1" />
+      <text x="51" y="78" text-anchor="middle" class="label-regular">0 (Alice)</text>
+      <text x="177" y="78" text-anchor="middle" class="label-regular">[0]</text>
+
+      <line x1="0" y1="117" x2="252" y2="117" stroke="#e5e7eb" stroke-width="1" />
+      <text x="51" y="107" text-anchor="middle" class="label-regular">1 (R1)</text>
+      <text x="177" y="107" text-anchor="middle" class="label-regular">[0, 1]</text>
+
+      <text x="51" y="136" text-anchor="middle" class="label-bold">3 (Bob)</text>
+      <text x="177" y="136" text-anchor="middle" class="label-bold">[0, 1, 3]</text>
+    </g>
+    <text x="448" y="256" text-anchor="middle" class="label-small">Registro preventivo em cada Host</text>
+
+    <!-- Seta A.2 -> A.3 -->
+    <path d="M 574,154 L 616,154" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+
+    <!-- A.3 Validação e anúncio -->
+    <circle cx="634" cy="60" r="11" fill="#111827" />
+    <text x="634" y="64" text-anchor="middle" class="step-tag">A.3</text>
+    <text x="652" y="65" class="stage-title">Validação e sinalização</text>
+
+    <!-- Losango de decisão check_route -->
+    <polygon points="694,104 764,154 694,204 624,154" fill="#ffffff" stroke="#111827" stroke-width="1.9" />
+    <text x="694" y="150" text-anchor="middle" class="label-bold">check_route</text>
+    <text x="694" y="168" text-anchor="middle" class="label-small">nós e arestas?</text>
+
+    <!-- Ramo Sim -->
+    <path d="M 764,154 L 800,154 L 800,126 L 818,126" fill="none" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow)" />
+    <text x="782" y="144" text-anchor="middle" class="label-bold">Sim</text>
+    <text x="826" y="122" class="label-bold">Anúncio da rota</text>
+    <text x="826" y="140" class="label-small">Nós intermediários</text>
+    <text x="826" y="156" class="label-small">Alice e Bob</text>
+
+    <!-- Ramo Não -->
+    <path d="M 764,154 L 800,154 L 800,206 L 818,206" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+    <text x="782" y="198" text-anchor="middle" class="label-small">Não</text>
+    <text x="826" y="204" class="label-bold">Rota inválida</text>
+    <text x="826" y="222" class="label-small">Encaminhamento</text>
+    <text x="826" y="238" class="label-small">recusado</text>
+  </g>
+
+  <!-- Divisória horizontal -->
+  <line x1="26" y1="278" x2="934" y2="278" stroke="#d1d5db" stroke-width="1.3" stroke-dasharray="6,5" />
+
+  <!-- ========================================================= -->
+  <!-- (B) INJEÇÃO DE DEPENDÊNCIA (NETWORKCONTEXT)               -->
+  <!-- ========================================================= -->
+  <g id="panel-b">
+    <text x="26" y="306" class="panel-title">(B) Injeção de dependência e estado compartilhado (NetworkContext)</text>
+
+    <!-- B.1 Referências mutáveis -->
+    <circle cx="38" cy="340" r="11" fill="#111827" />
+    <text x="38" y="344" text-anchor="middle" class="step-tag">B.1</text>
+    <text x="56" y="345" class="stage-title">Referências compartilhadas</text>
+
+    <!-- 4 entradas em texto livre -->
+    <text x="40" y="378" class="label-bold">Relógio (Clock)</text>
+    <text x="40" y="402" class="label-bold">Grafo da topologia</text>
+    <text x="40" y="426" class="label-bold">Dicionário de Hosts</text>
+    <text x="40" y="450" class="label-bold">Configuração global</text>
+
+    <!-- Linhas convergentes para o hub NetworkContext -->
+    <line x1="186" y1="373" x2="226" y2="373" stroke="#111827" stroke-width="1.6" />
+    <line x1="186" y1="397" x2="226" y2="397" stroke="#111827" stroke-width="1.6" />
+    <line x1="186" y1="421" x2="226" y2="421" stroke="#111827" stroke-width="1.6" />
+    <line x1="186" y1="445" x2="226" y2="445" stroke="#111827" stroke-width="1.6" />
+    <line x1="226" y1="373" x2="226" y2="445" stroke="#111827" stroke-width="1.8" />
+    <path d="M 226,409 L 266,409" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+
+    <!-- Bloco estrutural NetworkContext -->
+    <g transform="translate(274, 366)">
+      <rect x="0" y="0" width="212" height="86" rx="5" fill="#f3f4f6" stroke="#111827" stroke-width="2" />
+      <circle cx="8" cy="8" r="1.5" fill="#4b5563" />
+      <circle cx="204" cy="8" r="1.5" fill="#4b5563" />
+      <circle cx="8" cy="78" r="1.5" fill="#4b5563" />
+      <circle cx="204" cy="78" r="1.5" fill="#4b5563" />
+      <text x="106" y="34" text-anchor="middle" class="stage-title">NetworkContext</text>
+      <line x1="18" y1="46" x2="194" y2="46" stroke="#9ca3af" stroke-width="1.2" />
+      <text x="106" y="68" text-anchor="middle" class="label-small">Gerador global de IDs de qubit</text>
+    </g>
+
+    <!-- B.2 Acesso desacoplado pelas 5 camadas -->
+    <circle cx="536" cy="340" r="11" fill="#111827" />
+    <text x="536" y="344" text-anchor="middle" class="step-tag">B.2</text>
+    <text x="554" y="345" class="stage-title">Acesso desacoplado pela pilha</text>
+
+    <!-- Fan-out para as 5 camadas -->
+    <line x1="486" y1="409" x2="526" y2="409" stroke="#111827" stroke-width="2" />
+    <line x1="526" y1="366" x2="526" y2="454" stroke="#111827" stroke-width="1.8" />
+    <path d="M 526,366 L 552,366" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#arrow)" />
+    <path d="M 526,388 L 552,388" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#arrow)" />
+    <path d="M 526,410 L 552,410" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#arrow)" />
+    <path d="M 526,432 L 552,432" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#arrow)" />
+    <path d="M 526,454 L 552,454" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#arrow)" />
+
+    <text x="562" y="370.5" class="label-bold">5. Camada de Aplicação</text>
+    <text x="562" y="392.5" class="label-bold">4. Camada de Transporte</text>
+    <text x="562" y="414.5" class="label-bold">3. Camada de Rede</text>
+    <text x="562" y="436.5" class="label-bold">2. Camada de Enlace</text>
+    <text x="562" y="458.5" class="label-bold">1. Camada Física</text>
+
+    <!-- Nota livre explicando o benefício arquitetural -->
+    <line x1="742" y1="366" x2="742" y2="458" stroke="#d1d5db" stroke-width="1.4" />
+    <text x="756" y="392" class="label-regular">Alterações visíveis em</text>
+    <text x="756" y="412" class="label-regular">toda a pilha sem referência</text>
+    <text x="756" y="432" class="label-regular">direta ao objeto Network</text>
+  </g>
+</svg>
+</body>
+</html>
