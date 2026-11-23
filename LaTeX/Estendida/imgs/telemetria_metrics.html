@@ -2,287 +2,194 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Subsistema de Telemetria do MetricsCollector - QuantumNet</title>
+  <title>Subsistema de Telemetria do QuantumNet</title>
   <style>
+    @page {
+      size: 960px 292px;
+      margin: 0;
+    }
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-
     body {
+      width: 960px;
+      height: 292px;
       background-color: #ffffff;
-      color: #0f172a;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 100vh;
-      padding: 16px;
+      -webkit-font-smoothing: antialiased;
     }
-
-    .diagram-container {
-      width: 900px;
-      background: #ffffff;
-    }
-
     svg {
       display: block;
-      width: 100%;
-      height: auto;
+      width: 960px;
+      height: 292px;
     }
-
-    .font-sans {
+    .stage-title {
       font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      fill: #000000;
     }
-
-    .font-serif {
-      font-family: 'Times New Roman', Times, serif;
-    }
-
-    .section-title {
+    .step-tag {
       font-family: Arial, Helvetica, sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      fill: #ffffff;
+    }
+    .device-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      fill: #000000;
+    }
+    .label-bold {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      fill: #111827;
+    }
+    .label-regular {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      fill: #374151;
+    }
+    .label-small {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      fill: #4b5563;
+    }
+    .mono-header {
+      font-family: Consolas, "Courier New", monospace;
       font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 0.5px;
+      font-weight: 700;
+      fill: #374151;
     }
-
-    .item-title {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 10px;
-      font-weight: bold;
-      fill: #0f172a;
-    }
-
-    .item-desc {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 9.5px;
-      fill: #475569;
-    }
-
-    .badge-text {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 9px;
-      font-weight: bold;
-    }
-
-    .code-text {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 9px;
-      fill: #1e293b;
-    }
-
-    .tech-note {
-      font-family: 'Times New Roman', Times, serif;
-      font-size: 10px;
-      fill: #334155;
-    }
-
-    @page {
-      margin: 0;
-      size: 900px 430px;
-    }
-
-    @media print {
-      body {
-        padding: 0;
-        margin: 0;
-        min-height: auto;
-      }
-      .diagram-container {
-        width: 900px;
-      }
+    .mono-row {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 11px;
+      font-weight: 400;
+      fill: #111827;
     }
   </style>
 </head>
 <body>
+<svg viewBox="0 0 960 292" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#111827" />
+    </marker>
+  </defs>
 
-  <div class="diagram-container">
-    <svg viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <!-- Marcador seta direcional azul -->
-        <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
-        </marker>
+  <!-- ========================================================= -->
+  <!-- ETAPA 1: ESCUTA ASSÍNCRONA NO RELÓGIO                     -->
+  <!-- ========================================================= -->
+  <g id="stage-1">
+    <circle cx="32" cy="28" r="11.5" fill="#111827" />
+    <text x="32" y="32.5" text-anchor="middle" class="step-tag">1</text>
+    <text x="52" y="33.5" class="stage-title">Escuta assíncrona</text>
 
-        <!-- Marcador seta direcional escura -->
-        <marker id="arrow-dark" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0f172a" />
-        </marker>
+    <!-- Fonte A: Pilha de protocolos -->
+    <g transform="translate(20, 66)">
+      <rect x="0" y="0" width="184" height="64" rx="5" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+      <text x="92" y="27" text-anchor="middle" class="label-bold">Pilha de protocolos</text>
+      <text x="92" y="47" text-anchor="middle" class="label-small">Física à Aplicação</text>
+    </g>
 
-        <!-- Marcador seta verde -->
-        <marker id="arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
-        </marker>
-      </defs>
+    <!-- Fonte B: Módulos estruturais -->
+    <g transform="translate(20, 152)">
+      <rect x="0" y="0" width="184" height="64" rx="5" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+      <text x="92" y="27" text-anchor="middle" class="label-bold">Módulos estruturais</text>
+      <text x="92" y="47" text-anchor="middle" class="label-small">Clock, Topologia, Quântico</text>
+    </g>
 
-      <!-- ======================================================================= -->
-      <!-- PAINEL ESQUERDO: EMISSORES DE EVENTOS (PILHA E MÓDULOS)                 -->
-      <!-- ======================================================================= -->
-      <g id="bloco-emissores">
-        <rect x="30" y="20" width="220" height="24" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
-        <text x="140" y="36" text-anchor="middle" class="section-title" fill="#334155">FONTES DE EVENTOS</text>
+    <!-- Conectores convergentes para Etapa 2 -->
+    <path d="M 204,98 L 226,98 L 226,184 L 204,184" fill="none" stroke="#111827" stroke-width="1.8" />
+    <path d="M 226,141 L 296,141" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="261" y="129" text-anchor="middle" class="label-bold">emit()</text>
+    <text x="261" y="159" text-anchor="middle" class="label-small">listen_all()</text>
 
-        <!-- Camadas da Pilha -->
-        <g id="emissor-layers">
-          <rect x="30" y="55" width="220" height="150" rx="4" fill="#faf5ff" stroke="#a855f7" stroke-width="1.2" />
-          <text x="140" y="74" text-anchor="middle" class="item-title" fill="#6b21a8">Pilha de Protocolos</text>
-          
-          <rect x="42" y="85" width="196" height="20" rx="2" fill="#ffffff" stroke="#e9d5ff" stroke-width="1" />
-          <text x="140" y="99" text-anchor="middle" class="code-text">Camada 5: Aplicação (QKD, NEPR)</text>
-          
-          <rect x="42" y="110" width="196" height="20" rx="2" fill="#ffffff" stroke="#e9d5ff" stroke-width="1" />
-          <text x="140" y="124" text-anchor="middle" class="code-text">Camada 4: Transporte (Teleporte)</text>
+    <text x="112" y="252" text-anchor="middle" class="label-small">Captura no ciclo exato do evento</text>
+  </g>
 
-          <rect x="42" y="135" width="196" height="20" rx="2" fill="#ffffff" stroke="#e9d5ff" stroke-width="1" />
-          <text x="140" y="149" text-anchor="middle" class="code-text">Camada 3: Rede (Swapping)</text>
+  <!-- ========================================================= -->
+  <!-- ETAPA 2: SANITIZAÇÃO ESCALAR O(1)                         -->
+  <!-- ========================================================= -->
+  <g id="stage-2">
+    <circle cx="316" cy="28" r="11.5" fill="#111827" />
+    <text x="316" y="32.5" text-anchor="middle" class="step-tag">2</text>
+    <text x="336" y="33.5" class="stage-title">Sanitização escalar O(1)</text>
 
-          <rect x="42" y="160" width="196" height="20" rx="2" fill="#ffffff" stroke="#e9d5ff" stroke-width="1" />
-          <text x="140" y="174" text-anchor="middle" class="code-text">Camada 2: Enlace (Purificação)</text>
+    <!-- Bloco estrutural MetricsCollector -->
+    <g transform="translate(304, 66)">
+      <rect x="0" y="0" width="198" height="150" rx="5" fill="#ffffff" stroke="#111827" stroke-width="1.9" />
+      <circle cx="8" cy="8" r="1.5" fill="#4b5563" />
+      <circle cx="190" cy="8" r="1.5" fill="#4b5563" />
+      <circle cx="8" cy="142" r="1.5" fill="#4b5563" />
+      <circle cx="190" cy="142" r="1.5" fill="#4b5563" />
 
-          <rect x="42" y="185" width="196" height="15" rx="2" fill="#ffffff" stroke="#e9d5ff" stroke-width="1" />
-          <text x="140" y="196" text-anchor="middle" class="code-text">Camada 1: Física (EPR, Qubits)</text>
-        </g>
+      <text x="99" y="29" text-anchor="middle" class="device-title">MetricsCollector</text>
+      <line x1="16" y1="39" x2="182" y2="39" stroke="#d1d5db" stroke-width="1.2" />
+      <text x="99" y="59" text-anchor="middle" class="label-small">_safe_primitive(v)</text>
 
-        <!-- Módulos Estruturais -->
-        <g id="emissor-modulos">
-          <rect x="30" y="218" width="220" height="115" rx="4" fill="#eff6ff" stroke="#38bdf8" stroke-width="1.2" />
-          <text x="140" y="238" text-anchor="middle" class="item-title" fill="#0284c7">Módulos Estruturais</text>
+      <!-- Check: primitivos retidos -->
+      <path d="M 20,90 L 25,95 L 34,84" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="44" y="94" class="label-bold">int, float, str, bool</text>
 
-          <rect x="42" y="248" width="196" height="22" rx="2" fill="#ffffff" stroke="#bae6fd" stroke-width="1" />
-          <text x="140" y="263" text-anchor="middle" class="code-text">Módulo de Execução (Clock)</text>
+      <!-- Cross: objetos descartados -->
+      <path d="M 21,119 L 31,129 M 31,119 L 21,129" fill="none" stroke="#4b5563" stroke-width="2" stroke-linecap="round" />
+      <text x="44" y="128" class="label-regular">objetos descartados</text>
+    </g>
 
-          <rect x="42" y="275" width="196" height="22" rx="2" fill="#ffffff" stroke="#bae6fd" stroke-width="1" />
-          <text x="140" y="290" text-anchor="middle" class="code-text">Módulo de Topologia e Grafo</text>
+    <!-- Garantias de memória -->
+    <text x="304" y="246" class="label-regular">• Sem retenção em memória heap</text>
+    <text x="304" y="268" class="label-regular">• Consumo constante de memória O(1)</text>
 
-          <rect x="42" y="302" width="196" height="22" rx="2" fill="#ffffff" stroke="#bae6fd" stroke-width="1" />
-          <text x="140" y="317" text-anchor="middle" class="code-text">Módulo Quântico e Memórias</text>
-        </g>
+    <!-- Seta para Etapa 3 -->
+    <path d="M 502,141 L 580,141" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="541" y="129" text-anchor="middle" class="label-bold">writerow()</text>
+    <text x="541" y="159" text-anchor="middle" class="label-small">fluxo I/O</text>
+  </g>
 
-        <text x="140" y="358" text-anchor="middle" class="tech-note">
-          Disparo de eventos síncronos com a causalidade temporal
-        </text>
-      </g>
+  <!-- ========================================================= -->
+  <!-- ETAPA 3: PERSISTÊNCIA CONTÍNUA EM CSV                     -->
+  <!-- ========================================================= -->
+  <g id="stage-3">
+    <circle cx="600" cy="28" r="11.5" fill="#111827" />
+    <text x="600" y="32.5" text-anchor="middle" class="step-tag">3</text>
+    <text x="620" y="33.5" class="stage-title">Persistência contínua em CSV</text>
 
-      <!-- Linhas de Transmissão de Eventos para o Centro -->
-      <line x1="250" y1="130" x2="310" y2="170" stroke="#8b5cf6" stroke-width="1.8" marker-end="url(#arrow-blue)" />
-      <line x1="250" y1="275" x2="310" y2="210" stroke="#0284c7" stroke-width="1.8" marker-end="url(#arrow-blue)" />
-      <rect x="252" y="180" width="56" height="18" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
-      <text x="280" y="192" text-anchor="middle" class="badge-text" fill="#0f172a">Eventos</text>
+    <!-- Tabela de saída results.csv -->
+    <g transform="translate(588, 66)">
+      <rect x="0" y="0" width="352" height="150" rx="5" fill="#ffffff" stroke="#111827" stroke-width="1.9" />
+      <!-- Barra de título do arquivo -->
+      <path d="M 0,5 A 5,5 0 0,1 5,0 L 347,0 A 5,5 0 0,1 352,5 L 352,32 L 0,32 Z" fill="#f3f4f6" />
+      <line x1="0" y1="32" x2="352" y2="32" stroke="#111827" stroke-width="1.4" />
+      <text x="14" y="21" class="label-bold">results.csv</text>
+      <text x="338" y="21" text-anchor="end" class="label-small">CSV + JSON</text>
 
-      <!-- ======================================================================= -->
-      <!-- PAINEL CENTRAL: SUBSISTEMA METRICSCOLLECTOR                             -->
-      <!-- ======================================================================= -->
-      <g id="bloco-metricscollector">
-        <rect x="315" y="20" width="280" height="335" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5" />
-        <rect x="325" y="30" width="260" height="28" rx="3" fill="#0f172a" />
-        <text x="455" y="48" text-anchor="middle" class="section-title" fill="#ffffff">CLASSE METRICSCOLLECTOR</text>
+      <!-- Cabeçalho das colunas -->
+      <line x1="0" y1="60" x2="352" y2="60" stroke="#9ca3af" stroke-width="1.2" />
+      <text x="12" y="50" class="mono-header">tick | event | src | dst | val | details</text>
 
-        <!-- Etapa 1: Escuta Assíncrona -->
-        <g id="sub-listen">
-          <rect x="330" y="70" width="250" height="60" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.2" />
-          <text x="455" y="88" text-anchor="middle" class="item-title" fill="#1e293b">1. Escuta Assíncrona de Eventos</text>
-          <text x="455" y="103" text-anchor="middle" class="code-text">clock.listen_all(self._record)</text>
-          <text x="455" y="118" text-anchor="middle" class="item-desc">Captura imediata no ciclo exato de ocorrência</text>
-        </g>
+      <!-- Linhas de dados -->
+      <line x1="0" y1="90" x2="352" y2="90" stroke="#e5e7eb" stroke-width="1.1" />
+      <text x="12" y="79" class="mono-row">0 | epr_created | 0 | 1 | 0.95 | {"pair": 1}</text>
 
-        <!-- Seta interna 1 -> 2 -->
-        <line x1="455" y1="130" x2="455" y2="148" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow-dark)" />
+      <line x1="0" y1="120" x2="352" y2="120" stroke="#e5e7eb" stroke-width="1.1" />
+      <text x="12" y="109" class="mono-row">1 | swap_success | 1 | 2 | 0.90 | {"hops": 2}</text>
 
-        <!-- Etapa 2: Filtro de Memória O(1) -->
-        <g id="sub-filter">
-          <rect x="330" y="150" width="250" height="85" rx="3" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3" />
-          <text x="455" y="170" text-anchor="middle" class="item-title" fill="#1d4ed8">2. Filtro de Tipos Primitivos O(1)</text>
-          <text x="455" y="186" text-anchor="middle" class="code-text">_safe_primitive(v) -> int, float, str, bool</text>
-          <rect x="345" y="196" width="220" height="18" rx="2" fill="#ffffff" stroke="#93c5fd" stroke-width="1" />
-          <text x="455" y="209" text-anchor="middle" class="badge-text" fill="#b91c1c">Descarte de referências a objetos complexos</text>
-          <text x="455" y="226" text-anchor="middle" class="item-desc">Prevenção ativa de vazamento de memória em simulações longas</text>
-        </g>
+      <text x="12" y="139" class="mono-row">2 | teleport_done | 0 | 3 | 0.88 | {"ok": 1}</text>
+    </g>
 
-        <!-- Seta interna 2 -> 3 -->
-        <line x1="455" y1="235" x2="455" y2="253" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow-dark)" />
-
-        <!-- Etapa 3: Serialização e Fluxo Contínuo -->
-        <g id="sub-writer">
-          <rect x="330" y="255" width="250" height="65" rx="3" fill="#ffffff" stroke="#059669" stroke-width="1.3" />
-          <text x="455" y="275" text-anchor="middle" class="item-title" fill="#047857">3. Serialização Contínua em Disco</text>
-          <text x="455" y="291" text-anchor="middle" class="code-text">csv.writer.writerow(registro)</text>
-          <text x="455" y="306" text-anchor="middle" class="item-desc">Gravação sem retenção de lista em memória heap</text>
-        </g>
-
-        <text x="455" y="342" text-anchor="middle" class="tech-note">
-          Consumo de memória de ordem constante O(1)
-        </text>
-      </g>
-
-      <!-- Seta do Coletor para o Arquivo CSV -->
-      <line x1="595" y1="187" x2="640" y2="187" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)" />
-      <rect x="600" y="168" width="35" height="16" rx="2" fill="#ffffff" stroke="#10b981" stroke-width="1" />
-      <text x="617" y="179" text-anchor="middle" class="badge-text" fill="#047857">I/O</text>
-
-      <!-- ======================================================================= -->
-      <!-- PAINEL DIREITO: ARQUIVO CSV EM DISCO E ARTEFATOS                        -->
-      <!-- ======================================================================= -->
-      <g id="bloco-csv">
-        <rect x="645" y="20" width="225" height="24" rx="3" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1" />
-        <text x="757" y="36" text-anchor="middle" class="section-title" fill="#065f46">PERSISTÊNCIA EM DISCO</text>
-
-        <!-- Representação do Arquivo CSV -->
-        <g id="tabela-csv">
-          <rect x="645" y="55" width="225" height="278" rx="4" fill="#ffffff" stroke="#059669" stroke-width="1.4" />
-          
-          <!-- Cabeçalho do arquivo -->
-          <rect x="645" y="55" width="225" height="28" rx="4" fill="#047857" />
-          <text x="757" y="73" text-anchor="middle" class="item-title" fill="#ffffff">results.csv</text>
-
-          <!-- Definição das colunas formais do esquema -->
-          <rect x="653" y="90" width="209" height="42" rx="3" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1" />
-          <text x="757" y="104" text-anchor="middle" class="badge-text" fill="#14532d">Esquema Padronizado de Colunas:</text>
-          <text x="757" y="122" text-anchor="middle" class="code-text" font-size="8">clock_tick | event_type | source_node</text>
-          <text x="757" y="132" text-anchor="middle" class="code-text" font-size="8">target_node | value | details</text>
-
-          <!-- Registros exemplares de eventos -->
-          <g id="linhas-csv">
-            <rect x="653" y="142" width="209" height="34" rx="2" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
-            <text x="660" y="156" class="code-text" font-size="8" font-weight="bold">0, epr_created, 0, 1, 0.9500</text>
-            <text x="660" y="168" class="item-desc" font-size="8">{"fidelity": 0.95, "pair_id": 1}</text>
-
-            <rect x="653" y="182" width="209" height="34" rx="2" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
-            <text x="660" y="196" class="code-text" font-size="8" font-weight="bold">1, swap_success, 1, 2, 0.9025</text>
-            <text x="660" y="208" class="item-desc" font-size="8">{"attempt": 1, "route_len": 2}</text>
-
-            <rect x="653" y="222" width="209" height="34" rx="2" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
-            <text x="660" y="236" class="code-text" font-size="8" font-weight="bold">2, teleport_done, 0, 3, 0.8841</text>
-            <text x="660" y="248" class="item-desc" font-size="8">{"qubits": 1, "status": "ok"}</text>
-
-            <rect x="653" y="262" width="209" height="34" rx="2" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
-            <text x="660" y="276" class="code-text" font-size="8" font-weight="bold">3, e91_key_gen, 0, 3, 256</text>
-            <text x="660" y="288" class="item-desc" font-size="8">{"key_length": 256, "rounds": 10}</text>
-          </g>
-
-          <text x="757" y="320" text-anchor="middle" class="item-desc" fill="#047857">Gravação direta em arquivo texto delimitado</text>
-        </g>
-
-        <text x="757" y="358" text-anchor="middle" class="tech-note">
-          Reprodutibilidade para cadernos interativos e estatística
-        </text>
-      </g>
-
-      <!-- ======================================================================= -->
-      <!-- BASE INFERIOR: SÍNTESE DO FLUXO OPERACIONAL                             -->
-      <!-- ======================================================================= -->
-      <g id="sintese-inferior">
-        <rect x="30" y="380" width="840" height="36" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
-        <circle cx="50" cy="398" r="8" fill="#0284c7" />
-        <text x="50" y="401.5" text-anchor="middle" fill="#ffffff" font-family="Arial" font-size="9" font-weight="bold">i</text>
-        
-        <text x="70" y="402" class="tech-note" font-size="10.5">
-          Ciclo de telemetria assíncrona: captura no relógio de eventos, sanitização escalar para tipos primitivos e persistência contínua sem retenção de objetos em memória heap
-        </text>
-      </g>
-
-    </svg>
-  </div>
-
+    <text x="764" y="252" text-anchor="middle" class="label-small">Gravação contínua em disco para análise reprodutível</text>
+  </g>
+</svg>
 </body>
 </html>
