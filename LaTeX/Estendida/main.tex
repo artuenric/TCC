@@ -251,18 +251,20 @@ Em consonância com os esforços mais recentes de consolidação arquitetural do
 \subsection{Fluxo de Experimentação e Interface Gráfica}
 \label{subsec:fluxo_gui}
 
-O ciclo de experimentação com o QuantumNet articula a interface gráfica ao motor de simulação por meio de um fluxo sequencial em quatro etapas, conforme ilustrado na Figura \ref{fig:fluxo_experimental}. Na primeira etapa, identificada em 1 na figura, o pesquisador define as configurações globais no painel de parâmetros, ajustando capacidades de memória, probabilidades de heralding, custos operacionais e taxas de decoerência temporal persistidos em formato YAML. Na segunda etapa, representada em 2, o editor visual permite posicionar nós e conectar enlaces quânticos interativamente, gerando a descrição estruturada da topologia em notação de objetos JavaScript (JSON). Na terceira etapa, correspondente ao ponto 3, o motor orientado a eventos discretos processa as requisições ao longo da pilha de cinco camadas e avança o relógio de forma determinística. Por fim, no estágio 4 da Figura \ref{fig:fluxo_experimental}, o coletor \texttt{MetricsCollector} extrai em memória $O(1)$ as métricas de fidelidade, latência e consumo de recursos, serializando os resultados em CSV para análise estatística.
+O ciclo de experimentação com o QuantumNet articula a interface gráfica ao motor de simulação em uma esteira sequencial composta por quatro etapas complementares, desde a parametrização do cenário até a análise dos resultados coletados. A Figura \ref{fig:fluxo_experimental} sintetiza a organização desse fluxo de trabalho e os artefatos gerados em cada estágio.
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.96\linewidth]{imgs/fluxo_experimental.pdf}
+    \includegraphics[width=0.92\linewidth]{imgs/fluxo_experimental.pdf}
     \caption{Fluxo de trabalho experimental do QuantumNet em quatro etapas, sintetizando a parametrização, a modelagem de topologia, a execução por eventos discretos e a extração de telemetria.}
     \label{fig:fluxo_experimental}
 \end{figure}
 
+Na primeira etapa, identificada em 1 na Figura \ref{fig:fluxo_experimental}, o pesquisador define as configurações globais no painel de parâmetros, ajustando capacidades de memória, probabilidades de heralding, custos operacionais e taxas de decoerência temporal persistidos em formato YAML. Na segunda etapa, representada em 2, o editor visual permite posicionar nós e conectar enlaces quânticos interativamente, gerando a descrição estruturada da topologia em notação de objetos JavaScript (JSON). Na terceira etapa, correspondente ao ponto 3, o motor orientado a eventos discretos processa as requisições ao longo da pilha de cinco camadas e avança o relógio de forma determinística. Por fim, no estágio 4, o coletor \texttt{MetricsCollector} extrai em memória $O(1)$ as métricas de fidelidade, latência e consumo de recursos, serializando os resultados em CSV para análise estatística.
+
 Para operacionalizar as duas primeiras etapas sem exigir edição manual de arquivos, o QuantumNet disponibiliza uma interface web em Streamlit com navegação lateral entre as seções \textit{Parameters}, \textit{Topology} e \textit{Version}, cujas telas principais são reunidas na Figura \ref{fig:gui_telas}. No painel \textit{Parameters}, exibido em (a), o usuário seleciona entre o arquivo padrão ou personalizado, ajusta atributos agrupados por domínio funcional com apoio de dicas contextuais e salva a configuração em YAML. Na seção \textit{Topology}, apresentada em (b), os controles laterais e a lousa interativa permitem adicionar nós, conectar enlaces, inspecionar a prévia em JSON e gravar a topologia, cujo nome de arquivo vincula o grafo à configuração global. O detalhamento complementar dos controles da interface encontra-se preservado no Anexo \ref{anx:c}.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
     \centering
     \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
     \begin{minipage}[b]{0.56\linewidth}
