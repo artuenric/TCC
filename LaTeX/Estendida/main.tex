@@ -284,24 +284,20 @@ Para operacionalizar as duas primeiras etapas sem exigir edição manual de arqu
 \section{Prova de Conceito e Validação Fundamental}
 \label{sec:prova_conceito}
 
-A validação fundamental do QuantumNet foi conduzida a partir de um cenário representativo de solicitação e consumo de pares EPR em uma rede de repetidores quânticos. O ambiente experimental baseia-se em uma topologia em grade composta por 12 nós dispostos em dimensão $3 \times 4$. Cada nó da rede é inicializado com capacidade de 10 qubits em memória quântica local. Para mitigar o esgotamento dos estoques durante o processamento, um mecanismo de regeneração adiciona 5 novos qubits por nó a cada 10 ciclos de relógio da simulação. O experimento designa dois nós periféricos para atuar como extremos da comunicação: o nó 2, denominado Alice, e o nó 9, denominado Bob. A simulação avança estritamente conforme o processamento causal da fila de eventos discretos, encerrando-se quando todas as requisições programadas são atendidas ou esvaziadas.
+Em redes de repetidores quânticos, a capacidade limitada das memórias locais, a expiração de qubits por decoerência temporal e a necessidade de coordenar operações probabilísticas em múltiplos saltos impõem uma dinâmica acoplada entre todas as camadas da pilha. Antes de explorar cenários especializados de pesquisa, a validação fundamental verifica se o motor de eventos discretos e a arquitetura em cinco camadas do QuantumNet reproduzem dois comportamentos físicos esperados em operação nominal: o equilíbrio dinâmico da população de qubits sob expiração, regeneração e consumo, e a degradação progressiva da fidelidade de pares EPR mantidos em espera. A Figura \ref{fig:topologia_grade} esquematiza o ambiente topológico adotado para essa avaliação.
 
-O funcionamento da aplicação de validação apoia-se no algoritmo NEPR, da expressão em inglês \textit{Network Entanglement Pair Reservation}, formalizado no Algoritmo \ref{alg:nepr}. O protocolo organiza 10 requisições sequenciais interligadas por funções de retorno, de modo que uma nova solicitação só é iniciada após o encerramento completo da anterior. Cada requisição demanda o estabelecimento de 3 pares EPR de ponta a ponta entre Alice e Bob.
-
-A reserva constrói cada par de forma individual e progressiva. Para cada enlace lógico a ser formado, a camada de rede consulta o Módulo de Controle para computar a rota de menor custo no grafo topológico. Em cada salto do caminho, a camada de enlace tenta estabelecer o entrelaçamento preliminar via protocolo de anúncio de fótons únicos, consumindo um qubit físico da memória de cada nó vizinho. A fidelidade inicial do enlace resultante equivale ao produto das fidelidades dos dois qubits alocados. Se o valor obtido permanecer inferior ao limiar mínimo de fidelidade configurado, a operação é descartada e repetida até atingir o número máximo de tentativas estipulado, falhando a requisição caso as tentativas se esgotem sem sucesso.
-
-Concluído o estabelecimento de pares EPR em todos os saltos consecutivos do caminho, a camada de rede aciona a troca de entrelaçamento nos repetidores intermediários. A operação mede os pares adjacentes e projeta o emaranhamento entre os nós extremos da rota, descartando os recursos locais intermediários. A fidelidade do enlace de longa distância resultante corresponde ao produto das fidelidades de cada salto percorrido. Ao final da montagem dos 3 pares requisitados, a camada de aplicação simula o custo temporal de medição conjunta dos estados, consome os pares do canal e armazena os valores finais de fidelidade obtidos.
-
-A Figura \ref{fig:topologia_grade} esquematiza a topologia em grade $3 \times 4$ empregada nessa validação, indicando o posicionamento dos doze nós, a alocação de Alice no nó 2 e Bob no nó 9, e a rota de repetidores intermediários acionada durante a execução do protocolo NEPR.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1\linewidth]{imgs/topologia_grade.pdf}
-    \caption{Topologia em grade $3 \times 4$ do experimento de validação, indicando os doze nós da rede, o par de nós extremos Alice e Bob e a rota de repetidores intermediários.}
+    \includegraphics[width=0.80\linewidth]{imgs/topologia_grade.pdf}
+    \caption{Topologia em grade $3 \times 4$ do experimento de validação, destacando Alice no nó 2, Bob no nó 9, a rota ativa pelos repetidores R1 e R2 e o enlace virtual EPR estabelecido fim a fim.}
     \label{fig:topologia_grade}
 \end{figure}
 
-\begin{algorithm}[htbp]
+Para essa avaliação, configurou-se uma topologia em grade $3 \times 4$ composta por 12 nós. Cada nó inicia com 10 qubits em memória quântica local e recebe uma regeneração periódica de 5 novos qubits a cada 10 ciclos de relógio para evitar o esgotamento prematuro dos estoques. O cenário designa o nó 2 como origem, denominado Alice, e o nó 9 como destino, denominado Bob, conectando-os pela rota mínima por meio dos repetidores intermediários R1 e R2. A simulação avança estritamente segundo a ordem causal da fila de eventos discretos até que todas as requisições programadas sejam atendidas ou encerradas.
+
+A carga de trabalho do experimento utiliza o protocolo NEPR, da expressão em inglês \textit{Network Entanglement Pair Reservation}, cujo fluxo operacional através das cinco camadas é formalizado no Algoritmo \ref{alg:nepr}. O protocolo dispara 10 requisições sequenciais encadeadas por funções de retorno, de modo que uma nova solicitação inicia apenas após a conclusão da anterior, demandando 3 pares EPR fim a fim entre Alice e Bob em cada requisição.
+
+\begin{algorithm}[H]
 \caption{Algoritmo NEPR: Reserva de Pares de Entrelaçamento na Rede}
 \label{alg:nepr}
 \begin{algorithmic}[1]
@@ -334,66 +330,99 @@ A Figura \ref{fig:topologia_grade} esquematiza a topologia em grade $3 \times 4$
 \end{algorithmic}
 \end{algorithm}
 
-A avaliação da dinâmica temporal da rede analisou a oscilação da quantidade de qubits ativos em memória ao longo de toda a simulação, conforme exibido na Figura \ref{fig:qbitxtempo}. O sistema inicia com um patamar máximo de alocação de 120 qubits distribuídos uniformemente entre os 12 nós. A partir do início do relógio, observam-se decaimentos contínuos causados pela expiração natural de recursos que atingem seu tempo limite de vida útil sem serem utilizados em enlaces. As injeções periódicas de regeneração repõem periodicamente 5 qubits em cada nó a cada 10 ciclos de relógio, estabelecendo um regime cíclico que equilibra a disponibilidade global de recursos ao longo da execução. As requisições de aplicação geram impactos distintos sobre a curva: quando a solicitação é completada com sucesso, ocorre uma redução rápida na população devido ao consumo de qubits físicos nos saltos de enlace; por outro lado, tentativas abortadas no início do processo por baixa fidelidade interrompem a operação sem consumir os estoques previstos, preservando os qubits nos nós correspondentes.
+Conforme detalhado no Algoritmo \ref{alg:nepr}, a reserva constrói cada par de forma individual e progressiva. A partir da solicitação na camada de transporte, a camada de rede consulta o Módulo de Controle para obter a rota mínima no grafo. Em cada salto do caminho, a camada de enlace executa o protocolo de anúncio de fótons únicos sobre a camada física, consumindo um qubit local em cada extremo do enlace cuja fidelidade inicial equivale ao produto das fidelidades dos qubits alocados. Caso o valor fique abaixo do limiar configurado, a tentativa é descartada e repetida até o limite máximo permitido, falhando a requisição se as tentativas se esgotarem. Com todos os saltos estabelecidos, a camada de rede aciona o \textit{entanglement swapping} nos repetidores intermediários, descartando os pares locais e projetando o par EPR fim a fim entre Alice e Bob com fidelidade igual ao produto dos saltos percorridos. Concluídos os 3 pares, a camada de aplicação aguarda o custo temporal da medição conjunta, consome os estados do canal e registra as fidelidades finais.
 
-\begin{figure}[htbp]
+Com a execução do Algoritmo \ref{alg:nepr}, a primeira verificação avalia a dinâmica temporal da população de qubits ativos na rede, apresentada na Figura \ref{fig:resultados_validacao}a. O sistema inicia no patamar de 120 qubits distribuídos uniformemente entre os 12 nós. Ao longo do relógio discreto, observam-se decaimentos contínuos decorrentes da expiração natural de qubits que atingem seu limite de tempo de vida útil sem utilização, compensados pelas injeções periódicas de 5 qubits por nó a cada 10 ciclos. Esse equilíbrio cíclico interage diretamente com o tráfego da aplicação: requisições concluídas produzem quedas abruptas na curva pelo consumo de qubits físicos nos saltos de enlace, enquanto tentativas abortadas precocemente por baixa fidelidade preservam os estoques nos nós correspondentes.
+
+A segunda verificação examina a fidelidade retida dos pares EPR em função de sua ordem de criação dentro de uma mesma requisição, conforme exibido na Figura \ref{fig:resultados_validacao}b. Como o protocolo NEPR constrói os 3 pares sequencialmente e a camada de aplicação realiza a medição em lote somente após a finalização do terceiro par, os pares criados primeiro permanecem retidos em memória por mais ciclos de relógio. Sob o modelo de decoerência temporal do Módulo Quântico, o primeiro par apresenta a menor fidelidade retida, o segundo atinge valor intermediário e o terceiro, medido imediatamente após sua formação, registra a maior fidelidade do conjunto. Em conjunto, os comportamentos observados na Figura \ref{fig:resultados_validacao} validam a coerência operacional do relógio discreto, do gerenciamento de memória e da pilha em cinco camadas, fornecendo a base experimental para os estudos de pesquisa apresentados nos casos de uso da Seção \ref{sec:casos_uso}.
+
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\linewidth]{qbitxtempo.png}
-    \caption{População de qubits ativos na rede em função do tempo de simulação.}
-    \label{fig:qbitxtempo}
-\end{figure}
-
-A análise da fidelidade dos pares EPR em função da sua ordem de criação dentro de uma mesma requisição está representada na Figura \ref{fig:fxordem}. Como o protocolo NEPR gera os 3 pares demandados de forma sequencial mas a aplicação executa a medição em lote somente após a formação do último par, os primeiros pares gerados permanecem retidos no canal em compasso de espera por múltiplos ciclos de relógio. Em decorrência do modelo de decoerência temporal implementado no Módulo Quântico, os recursos sofrem perda de fidelidade proporcional ao tempo ocioso em memória. Os resultados evidenciam que o primeiro par criado apresenta a menor fidelidade retida, o segundo par atinge um valor intermediário e o terceiro par, medido imediatamente após sua finalização, atinge a maior taxa de fidelidade do conjunto. Esse comportamento confirma a capacidade do simulador de modelar realisticamente o impacto temporal do envelhecimento de memória quântica sobre protocolos de comunicação de múltiplos pares.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.8\linewidth]{fxordem.png}
-    \caption{Fidelidade retida dos pares EPR em função da ordem de criação na requisição.}
-    \label{fig:fxordem}
+    \begin{minipage}[b]{0.60\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{qbitxtempo.png}\\[4pt]
+        {\footnotesize (a) População de qubits ativos ao longo do tempo.}
+    \end{minipage}\hfill
+    \begin{minipage}[b]{0.37\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{fxordem.png}\\[4pt]
+        {\footnotesize (b) Fidelidade por ordem de criação.}
+    \end{minipage}
+    \caption{Resultados da validação fundamental do protocolo NEPR: (a) dinâmica temporal da população de qubits ativos na rede e (b) fidelidade retida dos pares EPR segundo a ordem de criação na requisição.}
+    \label{fig:resultados_validacao}
 \end{figure}
 
 \section{Casos de Uso}
 \label{sec:casos_uso}
 
-Os casos de uso apresentados nesta seção evidenciam a relevância do QuantumNet como ferramenta de apoio à pesquisa em redes quânticas. O simulador proposto já foi empregado em cenários de pesquisa distintos, incluindo estudos previamente publicados. A partir desses antecedentes, esta submissão retoma tais aplicações em formato sintético e as articula com demonstrações baseadas na implementação atualmente disponibilizada no repositório, permitindo observar as capacidades do simulador já exploradas na literatura e sua utilidade para novos experimentos. Detalhes adicionais sobre cada caso de teste estão disponíveis no Anexo \ref{anx:b}.
+Enquanto a prova de conceito da Seção \ref{sec:prova_conceito} verifica a operação nominal e integrada da pilha em cinco camadas, os casos de uso apresentados nesta seção avaliam a extensibilidade e a utilidade científica do QuantumNet em problemas especializados de pesquisa. Os dois estudos selecionados atuam em níveis complementares da arquitetura e submetem o simulador a exigências distintas. O primeiro caso investiga segurança e resiliência em cenários adversariais na Camada de Rede e no Plano de Controle, demonstrando que a ferramenta suporta injeção de falhas maliciosas e análise de vulnerabilidades além das condições normais de operação. O segundo caso atua na Camada de Enlace e no Módulo Quântico, evidenciando a capacidade de estender protocolos estocásticos de purificação sob canais de ruído heterogêneos e políticas dinâmicas de gestão de recursos sem comprometer o isolamento das camadas superiores.
+
+Ambos os casos de uso originaram artigos revisados por pares publicados no Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos (SBRC) de 2025 \cite{blackhole,purificacao}, o que fornece validação externa quanto à aplicabilidade do simulador em investigações reais da área. Para conciliar a amplitude científica desses estudos com a reprodutibilidade imediata na versão atual do código, cada subseção articula duas perspectivas complementares: a síntese do desenho experimental e dos achados publicados na literatura, acompanhada da demonstração sintetizada incorporada ao diretório \texttt{/examples} do repositório público do QuantumNet. Dessa forma, o leitor observa tanto o alcance científico já obtido com a plataforma quanto evidências operacionais diretamente executáveis.
 
 \subsection{Simulação de ataques a repetidores quânticos}
 \label{subsec:caso_blackhole}
 
-Este estudo de caso consiste na modelagem de comportamentos maliciosos em repetidores quânticos, com foco nos ataques do tipo \textit{Black Hole Repeater}. Nesse cenário, o objetivo é analisar como a manipulação do processo de \textit{entanglement swapping} por nós comprometidos pode degradar o desempenho da rede sem necessariamente alterar métricas tradicionalmente observadas no monitoramento. No trabalho \cite{blackhole}, esse problema foi investigado por meio da modelagem de repetidores maliciosos capazes de introduzir erros deliberados nas operações de \textit{swapping} ou falsificar métricas operacionais, comprometendo a taxa de sucesso das requisições e a eficiência global da rede \cite{blackhole}.
+O primeiro caso de uso aborda a modelagem de comportamentos maliciosos em repetidores quânticos na Camada de Rede, com foco nos ataques denominados \textit{Black Hole Repeaters} \cite{blackhole}. Em redes baseadas em entrelaçamento, a extensão de enlaces entre nós distantes depende da coordenação de medições de estado de Bell nos repetidores intermediários durante o \textit{entanglement swapping}, operação governada pela probabilidade de sucesso $P_{\mathrm{swap}}$. Um repetidor comprometido pode explorar esse mecanismo ao introduzir falhas deliberadas no \textit{swapping} ou reportar métricas falsificadas de desempenho ao plano de controle, desperdiçando os pares EPR previamente alocados nos enlaces locais da rota e degradando a disponibilidade do serviço.
 
-No repositório do QuantumNet, esse caso de uso é representado por uma implementação sintetizada do cenário de ataque, incorporada à dinâmica da camada de rede. A demonstração atualmente disponibilizada considera uma topologia linear composta por dois nós finais e dois repetidores intermediários, na qual um dos repetidores pode ser marcado como malicioso. A partir dessa configuração, o simulador permite injetar uma penalização controlada na probabilidade de sucesso do \textit{entanglement swapping}, tornando observável a degradação progressiva da taxa de sucesso fim a fim à medida que a intensidade do ataque aumenta.
+No estudo publicado em \cite{blackhole}, esse modelo de ameaça foi avaliado em diferentes topologias e intensidades de ataque, contemplando ações direcionadas e não direcionadas sobre a probabilidade $P_{\mathrm{swap}}$. Os resultados demonstraram uma queda pronunciada na taxa de sucesso das requisições fim a fim conforme a intensidade do ataque ou o número de nós comprometidos aumenta, enquanto a fidelidade média das rotas e o consumo médio de pares EPR permanecem praticamente inalterados. Como técnicas tradicionais de monitoramento, tais como a tomografia de estados quânticos, denominada \textit{Quantum State Tomography} (QST), e a tomografia de redes quânticas, denominada \textit{Quantum Network Tomography} (QNT), apoiam-se justamente na verificação da fidelidade e da capacidade efetiva dos canais, o ataque permanece essencialmente indetectável por essas abordagens. Além disso, constatou-se que tentar compensar a queda de desempenho alocando pares EPR extras por requisição agrava o esgotamento de recursos e amplifica o prejuízo global da rede \cite{blackhole}.
 
-A Figura \ref{fig:ataque_blackhole} ilustra a topologia linear utilizada no estudo, detalhando o contraste entre o repetidor íntegro R1 e a atuação maliciosa de R2 durante as operações de \textit{entanglement swapping}.
+Para permitir a verificação direta e reprodutível desse fenômeno na implementação atual do QuantumNet, incorporou-se ao repositório uma demonstração sintetizada na Camada de Rede, disponibilizada no notebook \texttt{demo\_attack.ipynb}. O cenário adota uma topologia linear composta pelos nós terminais Alice e Bob interligados pelos repetidores intermediários R1 e R2, conforme esquematizado na Figura \ref{fig:ataque_blackhole}. Na operação nominal ilustrada em A, ambos os repetidores executam o \textit{entanglement swapping} normalmente nas etapas A.1 e A.2, estabelecendo o par EPR fim a fim entre Alice e Bob. No cenário de ataque ilustrado em B, o repetidor R2 recebe uma penalização configurável $\delta$ sobre $P_{\mathrm{swap}}$ na etapa B.1, provocando a interrupção silenciosa do \textit{swapping} na etapa B.2 e o descarte dos pares EPR já consumidos nos enlaces anteriores.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1\linewidth]{imgs/ataque_blackhole.pdf}
-    \caption{Cenário de ataque Black Hole Repeater em topologia linear, ilustrando os nós terminais, os repetidores íntegros e a injeção de falhas no repetidor malicioso durante as operações de \textit{entanglement swapping}.}
+    \includegraphics[width=0.85\linewidth]{imgs/ataque_blackhole.pdf}
+    \caption{Cenário de ataque \textit{Black Hole Repeater} em topologia linear, contrastando a operação nominal da rede íntegra em (A) com a injeção de falhas no repetidor malicioso R2 durante o \textit{entanglement swapping} em (B).}
     \label{fig:ataque_blackhole}
 \end{figure}
 
-A partir disso, observa-se que o QuantumNet pode ser empregado para avaliar cenários adversariais que afetam diretamente os mecanismos de comunicação quântica, não se restrigindo às condições normais da rede. No artigo original, os experimentos avaliaram o impacto desses ataques em diferentes topologias e cenários, considerando métricas como taxa de sucesso das requisições, consumo de pares EPR e fidelidade média das rotas. Os resultados mostraram que os ataques podem reduzir significativamente a taxa de sucesso, enquanto produzem pouca variação em métricas como fidelidade e quantidade de EPR, o que dificulta sua detecção por técnicas tradicionais de monitoramento \cite{blackhole}. 
+A execução reprodutível de \texttt{demo\_attack.ipynb} produz dois gráficos experimentais que validam esse comportamento na implementação atual do simulador. Inicialmente, a Figura \ref{fig:caso_blackhole_comparacao} contrasta a operação sobre 200 requisições entre a rede íntegra e a rede com o repetidor R2 comprometido sob intensidade de ataque igual a $0{,}4$. Enquanto a rede íntegra alcança 100\% de atendimento com 200 requisições concluídas e nenhuma falha, a introdução do comportamento malicioso em R2 reduz a taxa de sucesso para 59{,}5\%, resultando em 119 sucessos e 81 falhas sem qualquer alteração topológica explícita.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\linewidth]{black_hole_comparacao.png}
+    \caption{Comparação de taxa de sucesso e volume de requisições gerada por \texttt{demo\_attack.ipynb} entre rede íntegra e repetidor R2 malicioso sob intensidade $0{,}4$.}
+    \label{fig:caso_blackhole_comparacao}
+\end{figure}
+
+Complementarmente, a Figura \ref{fig:caso_blackhole_sensibilidade} apresenta a análise de sensibilidade gerada pelo mesmo notebook ao variar progressivamente a penalização aplicada a $P_{\mathrm{swap}}$ de $0{,}0$ até $0{,}9$. A curva evidencia uma degradação quase linear da conectividade fim a fim, cuja taxa de sucesso cai de 100{,}0\% para 9{,}0\%, confirmando o impacto direto de falhas maliciosas em repetidores intermediários sobre a operação global da rede.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.76\linewidth]{image.png}
+    \caption{Análise de sensibilidade gerada por \texttt{demo\_attack.ipynb}, evidenciando a queda da taxa de sucesso em função da intensidade do ataque sobre $P_{\mathrm{swap}}$.}
+    \label{fig:caso_blackhole_sensibilidade}
+\end{figure}
+
+Do ponto de vista arquitetural, esse caso de uso valida a flexibilidade da Camada de Rede e do Módulo de Controle do QuantumNet para acomodar cenários adversariais. A separação explícita entre a geração local de enlaces, o roteamento e a lógica de \textit{entanglement swapping} permite injetar comportamentos bizantinos diretamente no repetidor intermediário e coletar métricas comparativas sem modificar as camadas física, de enlace ou de aplicação.
 
 \subsection{Agendamento de purificação na camada de enlace}
 \label{subsec:caso_purificacao}
 
-Esse cenário consiste na experimentação de estratégias de purificação de entrelaçamento na camada de enlace e é particularmente relevante em redes quânticas heterogêneas. Nessas redes a camada de enlace precisa decidir como combinar pares EPR degradados para produzir enlaces com fidelidade suficiente para as camadas superiores. 
+O segundo caso de uso concentra-se na Camada de Enlace e no Módulo Quântico, investigando estratégias de agendamento de purificação de entrelaçamento em redes quânticas com canais ruidosos heterogêneos \cite{purificacao}. Como enlaces físicos distintos podem apresentar ruídos do tipo \textit{bit-flip}, ruídos isotrópicos de Werner ou combinações dinâmicas entre ambos, a eficácia e a probabilidade de sucesso de cada rodada de purificação variam substancialmente conforme o modelo de erro vigente. Em especial, canais de Werner produzem menor ganho de fidelidade por rodada e menor probabilidade de sucesso do que canais \textit{bit-flip}, impondo três desafios centrais à camada de enlace: estimar o número adequado de rodadas sem conhecimento prévio do tipo de ruído do canal, mitigar a baixa probabilidade agregada de sucesso ao longo de múltiplas rodadas e evitar o desperdício de pares EPR ociosos sujeitos à decoerência temporal.
 
-Em \cite{purificacao}, esse problema foi investigado por meio de uma estratégia híbrida de agendamento de purificação, voltada a três desafios principais: a estimação do número adequado de rodadas de purificação sem conhecimento prévio do tipo de ruído do canal, a baixa probabilidade agregada de sucesso das operações e o desperdício de recursos associado a pares EPR ociosos.
+No trabalho publicado em \cite{purificacao}, esses desafios foram tratados por uma estratégia híbrida que combina purificação simétrica e purificação por bombeamento, conhecida como \textit{pumping}, ajustando dinamicamente o número de rodadas diante de falhas consecutivas, provisionando pares EPR extras de reserva e reaproveitando pares ociosos. Em comparação com abordagens estáticas de sobredimensionamento e subdimensionamento avaliadas sob canais \textit{bit-flip}, Werner e mistos, os resultados demonstraram que o agendamento híbrido evita tanto o descarte sistemático de recursos quanto o colapso da entrega em canais mais ruidosos, alcançando maior \textit{throughput} e eficiência no uso de pares EPR em cenários heterogêneos \cite{purificacao}.
 
-No repositório do simulador, esse caso de uso é representado por uma implementação representativa sintetizada desse cenário, incorporada à sua camada de enlace. A demonstração disponibilizada no repositório permite configurar o tipo de ruído do canal, a quantidade inicial de pares EPR, os parâmetros de decoerência e a estratégia de purificação empregada. Em particular, o experimento evidencia o comportamento do motor probabilístico de purificação sob canais \textit{bit-flip} e Werner, contrastando um cenário favorável, em que a purificação evolui com sucesso, com um cenário adverso em que uma abordagem estática falha por insuficiência de recursos. Nesse mesmo cenário adverso, a demonstração também mostra o uso de um mecanismo de reserva de pares EPR, que permite recuperar o processo após falhas e concluir a purificação com sucesso.
+Para tornar esse comportamento verificável na implementação atual do QuantumNet, uma demonstração representativa sintetizada foi integrada à Camada de Enlace no notebook executável \texttt{demo\_purification.ipynb}. A demonstração permite parametrizar o modelo de ruído do canal, a quantidade inicial de pares EPR, a taxa de decoerência e a política de purificação, contrastando o comportamento do motor probabilístico em um canal favorável com um cenário adverso sob ruído de Werner. A Figura \ref{fig:agendamento_purificacao} esquematiza esse contraste operacional. Na abordagem estática ilustrada em A, os quatro pares iniciais provisionados na etapa A.1 sofrem falha estocástica na rodada 1 na etapa A.2, levando ao aborto do processo por falta de pares sobressalentes. No agendador híbrido ilustrado em B, o pool de reserva de seis pares permite interceptar falhas nas rodadas 1 e 2 mediante a injeção de dois pares extras em cada recuperação nas etapas B.1 e B.2, assegurando a entrega do enlace purificado na etapa B.3.
 
-A Figura \ref{fig:agendamento_purificacao} sintetiza essa comparação, evidenciando como a alocação estática é interrompida diante de perdas probabilísticas e de que forma o pool de reserva reverte a falha e assegura a conclusão do processo.
-
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=1\linewidth]{imgs/agendamento_purificacao.pdf}
-    \caption{Funcionamento do agendamento de purificação de entrelaçamento com pool de reserva na camada de enlace, contrastando a falha da abordagem estática com a recuperação dinâmica diante de canais ruidosos.}
+    \includegraphics[width=0.90\linewidth]{imgs/agendamento_purificacao.pdf}
+    \caption{Funcionamento do agendamento de purificação de entrelaçamento na camada de enlace, contrastando o aborto da abordagem estática em (A) com a recuperação dinâmica via pool de reserva do agendador híbrido em (B).}
     \label{fig:agendamento_purificacao}
 \end{figure}
 
-% Em conjunto, os casos de uso mostram que o QuantumNet oferece mais do que a reprodução de cenários isolados, servindo como uma base estruturada para experimentação em diferentes níveis da pilha de protocolos. Os resultados indicam que a organização em camadas favorece a separação de responsabilidades entre mecanismos de enlace, roteamento, controle e avaliação de desempenho, sem perder a integração entre esses níveis. Essa característica reforça a extensibilidade da ferramenta, permitindo incorporar, adaptar e analisar protocolos distintos de forma consistente, preservando a coerência arquitetural do simulador.
+A Figura \ref{fig:caso_purificacao_saida} reproduz a saída real gerada pela execução do notebook \texttt{demo\_purification.ipynb} no canal $(0,1)$ sujeito a ruído de Werner sob estratégia simétrica com duas rodadas planejadas, quatro pares EPR ativos iniciais e um pool de reserva composto por seis pares adicionais. Observa-se que, sob a mesma semente aleatória e as mesmas condições de ruído, ocorrem duas falhas estocásticas consecutivas nas rodadas 1 e 2. Na abordagem estática sem pool de reserva, essas falhas destroem os pares alocados e abortam o procedimento. Com o agendador híbrido, cada falha é interceptada dinamicamente pela injeção de dois pares sobressalentes do pool, consumindo quatro dos seis pares reservados e concluindo a purificação com êxito e fidelidade final de $0{,}926396$, o que comprova na prática a eficácia do mecanismo de recuperação implementado no simulador.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\linewidth]{saida.png}
+    \caption{Saída real de execução do notebook \texttt{demo\_purification.ipynb} sob ruído de Werner, evidenciando as falhas interceptadas nas rodadas 1 e 2, a injeção de pares do pool de reserva e a fidelidade final de $0{,}926396$.}
+    \label{fig:caso_purificacao_saida}
+\end{figure}
+
+Sob o ponto de vista arquitetural, esse segundo caso de uso confirma que o encapsulamento dos modelos de erro no Módulo Quântico e das políticas de purificação na Camada de Enlace permite introduzir agendadores adaptativos e mecanismos de contingência de recursos de forma localizada. Novos modelos de canal e algoritmos de controle de enlace podem ser acoplados e comparados de maneira determinística e reprodutível sem exigir modificações na camada de rede ou nas aplicações usuárias.
+
+Em conjunto, os dois casos de uso complementam a prova de conceito da Seção \ref{sec:prova_conceito} ao demonstrar que o QuantumNet sustenta investigações científicas distintas em diferentes níveis da pilha de protocolos. Enquanto o estudo de \textit{Black Hole Repeaters} exercita a Camada de Rede e o Plano de Controle em condições adversariais e múltiplas topologias, o estudo de agendamento híbrido exercita a Camada de Enlace e o Módulo Quântico diante de ruído heterogêneo e restrições estocásticas de recursos. Essa abrangência confirma que a arquitetura em cinco camadas preserva a separação de responsabilidades sem perder a integração entre níveis, consolidando o simulador como uma base extensível para a avaliação de protocolos da futura Internet Quântica.
 
 \section{Conclusão e Trabalhos Futuros}  
 \label{sec:conclusao}
