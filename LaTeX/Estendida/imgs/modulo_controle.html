@@ -57,7 +57,7 @@
       font-family: Arial, Helvetica, sans-serif;
       font-size: 13.5px;
       font-weight: 700;
-      fill: #111827;
+      fill: #000000;
     }
     .label-regular {
       font-family: Arial, Helvetica, sans-serif;
@@ -77,16 +77,16 @@
 <svg viewBox="0 0 960 485" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#111827" />
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#000000" />
     </marker>
 
     <!-- Mini nó quântico circular com selo do átomo integrado -->
     <g id="qnode-mini">
-      <circle cx="0" cy="0" r="17" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
-      <circle cx="0" cy="0" r="2.6" fill="#111827" />
-      <ellipse cx="0" cy="0" rx="11.5" ry="4.2" fill="none" stroke="#111827" stroke-width="1" />
-      <ellipse cx="0" cy="0" rx="11.5" ry="4.2" fill="none" stroke="#111827" stroke-width="1" transform="rotate(60)" />
-      <ellipse cx="0" cy="0" rx="11.5" ry="4.2" fill="none" stroke="#111827" stroke-width="1" transform="rotate(-60)" />
+      <circle cx="0" cy="0" r="17" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
+      <circle cx="0" cy="0" r="2.6" fill="#000000" />
+      <ellipse cx="0" cy="0" rx="11.5" ry="4.2" fill="none" stroke="#000000" stroke-width="1" />
+      <ellipse cx="0" cy="0" rx="11.5" ry="4.2" fill="none" stroke="#000000" stroke-width="1" transform="rotate(60)" />
+      <ellipse cx="0" cy="0" rx="11.5" ry="4.2" fill="none" stroke="#000000" stroke-width="1" transform="rotate(-60)" />
     </g>
   </defs>
 
@@ -97,7 +97,7 @@
     <text x="26" y="28" class="panel-title">(A) Plano decisório de roteamento e validação (Controller)</text>
 
     <!-- A.1 Leitura do grafo e cálculo de menor caminho -->
-    <circle cx="38" cy="60" r="11" fill="#111827" />
+    <circle cx="38" cy="60" r="11" fill="#000000" />
     <text x="38" y="64" text-anchor="middle" class="step-tag">A.1</text>
     <text x="56" y="65" class="stage-title">Cálculo de menor caminho</text>
 
@@ -124,21 +124,21 @@
     <text x="156" y="260" text-anchor="middle" class="label-small">Menor caminho sobre o grafo</text>
 
     <!-- Seta A.1 -> A.2 -->
-    <path d="M 274,154 L 314,154" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+    <path d="M 274,154 L 314,154" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow)" />
 
     <!-- A.2 Geração e registro de tabelas -->
-    <circle cx="332" cy="60" r="11" fill="#111827" />
+    <circle cx="332" cy="60" r="11" fill="#000000" />
     <text x="332" y="64" text-anchor="middle" class="step-tag">A.2</text>
     <text x="350" y="65" class="stage-title">Tabelas de roteamento</text>
 
     <!-- Chassi do Controlador + tabela de encaminhamento -->
     <g transform="translate(322, 86)">
-      <rect x="0" y="0" width="252" height="146" rx="5" fill="#ffffff" stroke="#111827" stroke-width="1.9" />
+      <rect x="0" y="0" width="252" height="146" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.9" />
       <!-- Barra de chassi do Controller -->
       <path d="M 0,5 A 5,5 0 0,1 5,0 L 247,0 A 5,5 0 0,1 252,5 L 252,32 L 0,32 Z" fill="#f3f4f6" />
-      <line x1="0" y1="32" x2="252" y2="32" stroke="#111827" stroke-width="1.6" />
-      <circle cx="10" cy="16" r="2" fill="#111827" />
-      <circle cx="242" cy="16" r="2" fill="#111827" />
+      <line x1="0" y1="32" x2="252" y2="32" stroke="#000000" stroke-width="1.6" />
+      <circle cx="10" cy="16" r="2" fill="#000000" />
+      <circle cx="242" cy="16" r="2" fill="#000000" />
       <text x="126" y="21.5" text-anchor="middle" class="device-title">Controller (Host 0)</text>
 
       <!-- Cabeçalho da tabela -->
@@ -162,20 +162,20 @@
     <text x="448" y="256" text-anchor="middle" class="label-small">Registro preventivo em cada Host</text>
 
     <!-- Seta A.2 -> A.3 -->
-    <path d="M 574,154 L 616,154" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+    <path d="M 574,154 L 616,154" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow)" />
 
     <!-- A.3 Validação e anúncio -->
-    <circle cx="634" cy="60" r="11" fill="#111827" />
+    <circle cx="634" cy="60" r="11" fill="#000000" />
     <text x="634" y="64" text-anchor="middle" class="step-tag">A.3</text>
     <text x="652" y="65" class="stage-title">Validação e sinalização</text>
 
     <!-- Losango de decisão check_route -->
-    <polygon points="694,104 764,154 694,204 624,154" fill="#ffffff" stroke="#111827" stroke-width="1.9" />
+    <polygon points="694,104 764,154 694,204 624,154" fill="#ffffff" stroke="#000000" stroke-width="1.9" />
     <text x="694" y="150" text-anchor="middle" class="label-bold">check_route</text>
     <text x="694" y="168" text-anchor="middle" class="label-small">nós e arestas?</text>
 
     <!-- Ramo Sim -->
-    <path d="M 764,154 L 800,154 L 800,126 L 818,126" fill="none" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow)" />
+    <path d="M 764,154 L 800,154 L 800,126 L 818,126" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
     <text x="782" y="144" text-anchor="middle" class="label-bold">Sim</text>
     <text x="826" y="122" class="label-bold">Anúncio da rota</text>
     <text x="826" y="140" class="label-small">Nós intermediários</text>
@@ -199,7 +199,7 @@
     <text x="26" y="306" class="panel-title">(B) Injeção de dependência e estado compartilhado (NetworkContext)</text>
 
     <!-- B.1 Referências mutáveis -->
-    <circle cx="38" cy="340" r="11" fill="#111827" />
+    <circle cx="38" cy="340" r="11" fill="#000000" />
     <text x="38" y="344" text-anchor="middle" class="step-tag">B.1</text>
     <text x="56" y="345" class="stage-title">Referências compartilhadas</text>
 
@@ -210,16 +210,16 @@
     <text x="40" y="450" class="label-bold">Configuração global</text>
 
     <!-- Linhas convergentes para o hub NetworkContext -->
-    <line x1="186" y1="373" x2="226" y2="373" stroke="#111827" stroke-width="1.6" />
-    <line x1="186" y1="397" x2="226" y2="397" stroke="#111827" stroke-width="1.6" />
-    <line x1="186" y1="421" x2="226" y2="421" stroke="#111827" stroke-width="1.6" />
-    <line x1="186" y1="445" x2="226" y2="445" stroke="#111827" stroke-width="1.6" />
-    <line x1="226" y1="373" x2="226" y2="445" stroke="#111827" stroke-width="1.8" />
-    <path d="M 226,409 L 266,409" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+    <line x1="186" y1="373" x2="226" y2="373" stroke="#000000" stroke-width="1.6" />
+    <line x1="186" y1="397" x2="226" y2="397" stroke="#000000" stroke-width="1.6" />
+    <line x1="186" y1="421" x2="226" y2="421" stroke="#000000" stroke-width="1.6" />
+    <line x1="186" y1="445" x2="226" y2="445" stroke="#000000" stroke-width="1.6" />
+    <line x1="226" y1="373" x2="226" y2="445" stroke="#000000" stroke-width="1.8" />
+    <path d="M 226,409 L 266,409" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow)" />
 
     <!-- Bloco estrutural NetworkContext -->
     <g transform="translate(274, 366)">
-      <rect x="0" y="0" width="212" height="86" rx="5" fill="#f3f4f6" stroke="#111827" stroke-width="2" />
+      <rect x="0" y="0" width="212" height="86" rx="5" fill="#f3f4f6" stroke="#000000" stroke-width="2" />
       <circle cx="8" cy="8" r="1.5" fill="#4b5563" />
       <circle cx="204" cy="8" r="1.5" fill="#4b5563" />
       <circle cx="8" cy="78" r="1.5" fill="#4b5563" />
@@ -230,18 +230,18 @@
     </g>
 
     <!-- B.2 Acesso desacoplado pelas 5 camadas -->
-    <circle cx="536" cy="340" r="11" fill="#111827" />
+    <circle cx="536" cy="340" r="11" fill="#000000" />
     <text x="536" y="344" text-anchor="middle" class="step-tag">B.2</text>
     <text x="554" y="345" class="stage-title">Acesso desacoplado pela pilha</text>
 
     <!-- Fan-out para as 5 camadas -->
-    <line x1="486" y1="409" x2="526" y2="409" stroke="#111827" stroke-width="2" />
-    <line x1="526" y1="366" x2="526" y2="454" stroke="#111827" stroke-width="1.8" />
-    <path d="M 526,366 L 552,366" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#arrow)" />
-    <path d="M 526,388 L 552,388" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#arrow)" />
-    <path d="M 526,410 L 552,410" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#arrow)" />
-    <path d="M 526,432 L 552,432" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#arrow)" />
-    <path d="M 526,454 L 552,454" fill="none" stroke="#111827" stroke-width="1.6" marker-end="url(#arrow)" />
+    <line x1="486" y1="409" x2="526" y2="409" stroke="#000000" stroke-width="2" />
+    <line x1="526" y1="366" x2="526" y2="454" stroke="#000000" stroke-width="1.8" />
+    <path d="M 526,366 L 552,366" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow)" />
+    <path d="M 526,388 L 552,388" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow)" />
+    <path d="M 526,410 L 552,410" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow)" />
+    <path d="M 526,432 L 552,432" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow)" />
+    <path d="M 526,454 L 552,454" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow)" />
 
     <text x="562" y="370.5" class="label-bold">5. Camada de Aplicação</text>
     <text x="562" y="392.5" class="label-bold">4. Camada de Transporte</text>

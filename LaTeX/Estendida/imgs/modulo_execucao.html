@@ -45,7 +45,7 @@
       font-family: Arial, Helvetica, sans-serif;
       font-size: 13.5px;
       font-weight: 700;
-      fill: #111827;
+      fill: #000000;
     }
     .label-regular {
       font-family: Arial, Helvetica, sans-serif;
@@ -65,7 +65,7 @@
 <svg viewBox="0 0 960 248" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#111827" />
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#000000" />
     </marker>
   </defs>
 
@@ -74,33 +74,33 @@
   <!-- ========================================================= -->
   <g id="clock-flow">
     <!-- Etapa 1: Agendamento -->
-    <circle cx="38" cy="28" r="11.5" fill="#111827" />
+    <circle cx="38" cy="28" r="11.5" fill="#000000" />
     <text x="38" y="32.5" text-anchor="middle" class="step-tag">1</text>
     <text x="58" y="33.5" class="stage-title">Agendamento</text>
 
     <text x="30" y="72" class="label-bold">schedule(3, fn1)</text>
-    <path d="M 30,81 L 194,81" fill="none" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow)" />
+    <path d="M 30,81 L 194,81" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
 
     <text x="30" y="114" class="label-bold">schedule(3, fn2)</text>
-    <path d="M 30,123 L 194,123" fill="none" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow)" />
+    <path d="M 30,123 L 194,123" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
 
     <text x="30" y="156" class="label-bold">schedule(7, fn3)</text>
-    <path d="M 30,165 L 194,165" fill="none" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow)" />
+    <path d="M 30,165 L 194,165" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
 
     <text x="30" y="204" class="label-small">Restrição: atraso ≥ 0</text>
     <text x="30" y="222" class="label-small">t_alvo = t_atual + atraso</text>
 
     <!-- Etapa 2: Fila de prioridade Min-Heap + FIFO -->
-    <circle cx="220" cy="28" r="11.5" fill="#111827" />
+    <circle cx="220" cy="28" r="11.5" fill="#000000" />
     <text x="220" y="32.5" text-anchor="middle" class="step-tag">2</text>
     <text x="240" y="33.5" class="stage-title">Fila de prioridade (min-heap)</text>
 
     <!-- Estrutura de fila com 4 slots ordenados -->
     <g transform="translate(208, 56)">
-      <rect x="0" y="0" width="218" height="140" rx="5" fill="#ffffff" stroke="#111827" stroke-width="1.9" />
+      <rect x="0" y="0" width="218" height="140" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.9" />
       <!-- Próximo evento em destaque sutil -->
       <path d="M 0,5 A 5,5 0 0,1 5,0 L 213,0 A 5,5 0 0,1 218,5 L 218,35 L 0,35 Z" fill="#f3f4f6" />
-      <line x1="0" y1="35" x2="218" y2="35" stroke="#111827" stroke-width="1.4" />
+      <line x1="0" y1="35" x2="218" y2="35" stroke="#000000" stroke-width="1.4" />
       <line x1="0" y1="70" x2="218" y2="70" stroke="#9ca3af" stroke-width="1.2" />
       <line x1="0" y1="105" x2="218" y2="105" stroke="#9ca3af" stroke-width="1.2" />
 
@@ -119,30 +119,30 @@
     <text x="317" y="222" text-anchor="middle" class="label-small">Desempate FIFO para eventos no mesmo ciclo</text>
 
     <!-- Seta de disparo para Etapa 3 -->
-    <path d="M 426,88 L 496,88" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+    <path d="M 426,88 L 496,88" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow)" />
     <text x="461" y="76" text-anchor="middle" class="label-bold">step()</text>
     <text x="461" y="108" text-anchor="middle" class="label-small">run()</text>
 
     <!-- Etapa 3: Avanço discreto por saltos -->
-    <circle cx="516" cy="28" r="11.5" fill="#111827" />
+    <circle cx="516" cy="28" r="11.5" fill="#000000" />
     <text x="516" y="32.5" text-anchor="middle" class="step-tag">3</text>
     <text x="536" y="33.5" class="stage-title">Salto temporal sem ciclos vazios</text>
 
     <!-- Ícone minimalista de relógio discreto -->
     <g transform="translate(524, 88)">
-      <circle cx="0" cy="0" r="19" fill="#ffffff" stroke="#111827" stroke-width="1.9" />
-      <circle cx="0" cy="0" r="2.2" fill="#111827" />
-      <line x1="0" y1="0" x2="0" y2="-11" stroke="#111827" stroke-width="2" stroke-linecap="round" />
-      <line x1="0" y1="0" x2="9" y2="3" stroke="#111827" stroke-width="2" stroke-linecap="round" />
-      <line x1="0" y1="-19" x2="0" y2="-15" stroke="#111827" stroke-width="1.4" />
-      <line x1="19" y1="0" x2="15" y2="0" stroke="#111827" stroke-width="1.4" />
-      <line x1="0" y1="19" x2="0" y2="15" stroke="#111827" stroke-width="1.4" />
-      <line x1="-19" y1="0" x2="-15" y2="0" stroke="#111827" stroke-width="1.4" />
+      <circle cx="0" cy="0" r="19" fill="#ffffff" stroke="#000000" stroke-width="1.9" />
+      <circle cx="0" cy="0" r="2.2" fill="#000000" />
+      <line x1="0" y1="0" x2="0" y2="-11" stroke="#000000" stroke-width="2" stroke-linecap="round" />
+      <line x1="0" y1="0" x2="9" y2="3" stroke="#000000" stroke-width="2" stroke-linecap="round" />
+      <line x1="0" y1="-19" x2="0" y2="-15" stroke="#000000" stroke-width="1.4" />
+      <line x1="19" y1="0" x2="15" y2="0" stroke="#000000" stroke-width="1.4" />
+      <line x1="0" y1="19" x2="0" y2="15" stroke="#000000" stroke-width="1.4" />
+      <line x1="-19" y1="0" x2="-15" y2="0" stroke="#000000" stroke-width="1.4" />
     </g>
 
     <!-- Linha do tempo discreta (t=0 a t=10) -->
     <!-- Eixo base: x=562 (t=0) até x=922 (t=10), passo = 36px/ciclo -->
-    <line x1="562" y1="156" x2="932" y2="156" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow)" />
+    <line x1="562" y1="156" x2="932" y2="156" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
 
     <!-- Marcas de ciclos ociosos (1, 2, 4, 5, 6, 8, 9) -->
     <line x1="598" y1="151" x2="598" y2="161" stroke="#9ca3af" stroke-width="1.4" />
@@ -154,25 +154,25 @@
     <line x1="886" y1="151" x2="886" y2="161" stroke="#9ca3af" stroke-width="1.4" />
 
     <!-- Pontos de ciclos ativos (t=0, t=3, t=7, t=10) -->
-    <circle cx="562" cy="156" r="5" fill="#111827" />
+    <circle cx="562" cy="156" r="5" fill="#000000" />
     <text x="562" y="180" text-anchor="middle" class="label-bold">t = 0</text>
 
-    <circle cx="670" cy="156" r="5.5" fill="#111827" />
+    <circle cx="670" cy="156" r="5.5" fill="#000000" />
     <text x="670" y="180" text-anchor="middle" class="label-bold">t = 3</text>
     <text x="670" y="102" text-anchor="middle" class="label-bold">fn1, fn2</text>
 
-    <circle cx="814" cy="156" r="5.5" fill="#111827" />
+    <circle cx="814" cy="156" r="5.5" fill="#000000" />
     <text x="814" y="180" text-anchor="middle" class="label-bold">t = 7</text>
     <text x="814" y="102" text-anchor="middle" class="label-bold">fn3</text>
 
-    <circle cx="922" cy="156" r="5.5" fill="#111827" />
+    <circle cx="922" cy="156" r="5.5" fill="#000000" />
     <text x="922" y="180" text-anchor="middle" class="label-bold">t = 10</text>
     <text x="922" y="102" text-anchor="middle" class="label-bold">fn4</text>
 
     <!-- Arcos de salto direto ignorando ciclos vazios -->
-    <path d="M 566,148 Q 616,104 664,148" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
-    <path d="M 676,148 Q 742,96 808,148" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
-    <path d="M 820,148 Q 868,104 916,148" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+    <path d="M 566,148 Q 616,104 664,148" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow)" />
+    <path d="M 676,148 Q 742,96 808,148" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow)" />
+    <path d="M 820,148 Q 868,104 916,148" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow)" />
 
     <text x="742" y="222" text-anchor="middle" class="label-small">Ciclos intermediários sem eventos são saltados diretamente</text>
   </g>

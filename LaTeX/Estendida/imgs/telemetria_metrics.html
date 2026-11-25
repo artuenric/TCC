@@ -51,7 +51,7 @@
       font-family: Arial, Helvetica, sans-serif;
       font-size: 13.5px;
       font-weight: 700;
-      fill: #111827;
+      fill: #000000;
     }
     .label-regular {
       font-family: Arial, Helvetica, sans-serif;
@@ -75,7 +75,7 @@
       font-family: Consolas, "Courier New", monospace;
       font-size: 11px;
       font-weight: 400;
-      fill: #111827;
+      fill: #000000;
     }
   </style>
 </head>
@@ -83,7 +83,7 @@
 <svg viewBox="0 0 960 292" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#111827" />
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#000000" />
     </marker>
   </defs>
 
@@ -91,27 +91,27 @@
   <!-- ETAPA 1: ESCUTA ASSÍNCRONA NO RELÓGIO                     -->
   <!-- ========================================================= -->
   <g id="stage-1">
-    <circle cx="32" cy="28" r="11.5" fill="#111827" />
+    <circle cx="32" cy="28" r="11.5" fill="#000000" />
     <text x="32" y="32.5" text-anchor="middle" class="step-tag">1</text>
     <text x="52" y="33.5" class="stage-title">Escuta assíncrona</text>
 
     <!-- Fonte A: Pilha de protocolos -->
     <g transform="translate(20, 66)">
-      <rect x="0" y="0" width="184" height="64" rx="5" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+      <rect x="0" y="0" width="184" height="64" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
       <text x="92" y="27" text-anchor="middle" class="label-bold">Pilha de protocolos</text>
       <text x="92" y="47" text-anchor="middle" class="label-small">Física à Aplicação</text>
     </g>
 
     <!-- Fonte B: Módulos estruturais -->
     <g transform="translate(20, 152)">
-      <rect x="0" y="0" width="184" height="64" rx="5" fill="#ffffff" stroke="#111827" stroke-width="1.8" />
+      <rect x="0" y="0" width="184" height="64" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.8" />
       <text x="92" y="27" text-anchor="middle" class="label-bold">Módulos estruturais</text>
       <text x="92" y="47" text-anchor="middle" class="label-small">Clock, Topologia, Quântico</text>
     </g>
 
     <!-- Conectores convergentes para Etapa 2 -->
-    <path d="M 204,98 L 226,98 L 226,184 L 204,184" fill="none" stroke="#111827" stroke-width="1.8" />
-    <path d="M 226,141 L 296,141" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+    <path d="M 204,98 L 226,98 L 226,184 L 204,184" fill="none" stroke="#000000" stroke-width="1.8" />
+    <path d="M 226,141 L 296,141" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow)" />
     <text x="261" y="129" text-anchor="middle" class="label-bold">emit()</text>
     <text x="261" y="159" text-anchor="middle" class="label-small">listen_all()</text>
 
@@ -122,13 +122,13 @@
   <!-- ETAPA 2: SANITIZAÇÃO ESCALAR O(1)                         -->
   <!-- ========================================================= -->
   <g id="stage-2">
-    <circle cx="316" cy="28" r="11.5" fill="#111827" />
+    <circle cx="316" cy="28" r="11.5" fill="#000000" />
     <text x="316" y="32.5" text-anchor="middle" class="step-tag">2</text>
     <text x="336" y="33.5" class="stage-title">Sanitização escalar O(1)</text>
 
     <!-- Bloco estrutural MetricsCollector -->
     <g transform="translate(304, 66)">
-      <rect x="0" y="0" width="198" height="150" rx="5" fill="#ffffff" stroke="#111827" stroke-width="1.9" />
+      <rect x="0" y="0" width="198" height="150" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.9" />
       <circle cx="8" cy="8" r="1.5" fill="#4b5563" />
       <circle cx="190" cy="8" r="1.5" fill="#4b5563" />
       <circle cx="8" cy="142" r="1.5" fill="#4b5563" />
@@ -139,7 +139,7 @@
       <text x="99" y="59" text-anchor="middle" class="label-small">_safe_primitive(v)</text>
 
       <!-- Check: primitivos retidos -->
-      <path d="M 20,90 L 25,95 L 34,84" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 20,90 L 25,95 L 34,84" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
       <text x="44" y="94" class="label-bold">int, float, str, bool</text>
 
       <!-- Cross: objetos descartados -->
@@ -152,7 +152,7 @@
     <text x="304" y="268" class="label-regular">• Consumo constante de memória O(1)</text>
 
     <!-- Seta para Etapa 3 -->
-    <path d="M 502,141 L 580,141" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#arrow)" />
+    <path d="M 502,141 L 580,141" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow)" />
     <text x="541" y="129" text-anchor="middle" class="label-bold">writerow()</text>
     <text x="541" y="159" text-anchor="middle" class="label-small">fluxo I/O</text>
   </g>
@@ -161,16 +161,16 @@
   <!-- ETAPA 3: PERSISTÊNCIA CONTÍNUA EM CSV                     -->
   <!-- ========================================================= -->
   <g id="stage-3">
-    <circle cx="600" cy="28" r="11.5" fill="#111827" />
+    <circle cx="600" cy="28" r="11.5" fill="#000000" />
     <text x="600" y="32.5" text-anchor="middle" class="step-tag">3</text>
     <text x="620" y="33.5" class="stage-title">Persistência contínua em CSV</text>
 
     <!-- Tabela de saída results.csv -->
     <g transform="translate(588, 66)">
-      <rect x="0" y="0" width="352" height="150" rx="5" fill="#ffffff" stroke="#111827" stroke-width="1.9" />
+      <rect x="0" y="0" width="352" height="150" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.9" />
       <!-- Barra de título do arquivo -->
       <path d="M 0,5 A 5,5 0 0,1 5,0 L 347,0 A 5,5 0 0,1 352,5 L 352,32 L 0,32 Z" fill="#f3f4f6" />
-      <line x1="0" y1="32" x2="352" y2="32" stroke="#111827" stroke-width="1.4" />
+      <line x1="0" y1="32" x2="352" y2="32" stroke="#000000" stroke-width="1.4" />
       <text x="14" y="21" class="label-bold">results.csv</text>
       <text x="338" y="21" text-anchor="end" class="label-small">CSV + JSON</text>
 
