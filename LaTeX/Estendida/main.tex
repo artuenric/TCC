@@ -186,7 +186,7 @@ A opção intencional pela representação escalar de fidelidade e pela decoerê
 \section{QuantumNet}
 \label{sec:quantumnet}
 
-O QuantumNet é um simulador de redes quânticas de código aberto em Python concebido com foco em extensibilidade, reprodutibilidade e clareza estrutural, permitindo incorporar novos protocolos, parâmetros e cenários experimentais sem comprometer a organização interna do ambiente. Seu código-fonte encontra-se disponível em repositório público\footnote{Repositório público do projeto: \url{https://github.com/quantumgercom/QuantumNet}.}, favorecendo inspeção, reutilização, replicação de experimentos e evolução colaborativa, além de contar com uma interface gráfica integrada para configuração de parâmetros e edição de topologias. Detalhes sobre a organização do repositório e o ambiente de execução estão disponíveis no Anexo \ref{anx:a}.
+O QuantumNet é um simulador de redes quânticas de código aberto em Python concebido com foco em extensibilidade, reprodutibilidade e clareza estrutural, permitindo incorporar novos protocolos, parâmetros e cenários experimentais sem comprometer a organização interna do ambiente. Seu código-fonte encontra-se disponível em repositório público\footnote{Repositório público do projeto: \url{https://github.com/quantumgercom/QuantumNet}.}, favorecendo inspeção, reutilização, replicação de experimentos e evolução colaborativa, além de contar com uma interface gráfica integrada para configuração de parâmetros e edição de topologias.
 
 \subsection{Arquitetura}
 
@@ -440,75 +440,5 @@ Este trabalho foi parcialmente financiado pelo Conselho Nacional de Desenvolvime
 
 \bibliographystyle{sbc}
 \bibliography{sbc-template}
-
-\appendix
-
-\section{Organização do Repositório e Reprodutibilidade}
-\label{anx:a}
-
-A organização do repositório do \textit{QuantumNet} separa documentação, exemplos de uso, código-fonte e arquivos de configuração do ambiente:
-
-\begin{itemize}
-    \item O diretório \texttt{/docs} reúne a documentação com arquivos descritivos sobre componentes centrais do simulador, como relógio de execução, controle, camadas, topologia e \textit{logging}, funcionando como apoio para compreensão do projeto.
-    
-    \item O diretório \texttt{/examples} concentra exemplos práticos e \textit{notebooks} voltados à demonstração de cenários e funcionalidades específicas, além dos casos de uso.
-    
-    \item O código principal do simulador encontra-se no diretório \texttt{/quantumnet}, que concentra a implementação do núcleo da ferramenta.
-    
-    \item Na raiz do repositório, estão os arquivos voltados à configuração e à reprodutibilidade do ambiente, além do arquivo \texttt{README.md}, que centraliza as instruções de instalação e execução. 
-\end{itemize}
-
-A Figura \ref{fig:estrutura_reprodutibilidade} sintetiza a organização dos diretórios do repositório e o fluxo estruturado em três níveis adotado para garantir a reprodutibilidade dos experimentos.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=1\linewidth]{imgs/estrutura_reprodutibilidade.pdf}
-    \caption{Estrutura organizacional de pastas e fluxo de reprodutibilidade do repositório QuantumNet em três níveis operacionais.}
-    \label{fig:estrutura_reprodutibilidade}
-\end{figure}
-
-O \texttt{README} reúne os requisitos de instalação, os procedimentos de configuração do ambiente, os comandos de execução e um teste rápido de validação do simulador. Por esse motivo, optou-se por não reproduzir neste apêndice um guia operacional detalhado, concentrando-se aqui apenas na descrição geral da estratégia de reprodutibilidade adotada. O \textit{QuantumNet} pode ser executado localmente com \textit{Python 3.10}, a partir das dependências listadas em \texttt{requirements.txt}, ou em ambiente isolado com \textit{Docker}. Além disso, o repositório distingue dois cenários: (i) um ambiente mínimo, que permite a execução do simulador com suas dependências essenciais, e (ii) um ambiente ampliado, destinado à reprodução de \textit{notebooks} e experimentos interativos com dependências adicionais.
-
-Os experimentos reportados neste trabalho foram executados em um computador com sistema operacional \textit{Ubuntu}, versão 24.04, em arquitetura \textit{x64}, utilizando \textit{Python 3.10}. Essas informações complementam a descrição do ambiente de software e contextualizam as condições de execução adotadas na avaliação do simulador.
-
-
-\section{Demonstração dos Casos de Uso}
-\label{anx:b}
-
-Nesta seção, apresentamos em detalhes os cenários práticos de uso do simulador. Para evidenciar o funcionamento interno da ferramenta. A reprodução dos experimentos pode ser realizada diretamente pelos notebooks Jupyter disponibilizados no repositório do projeto, preferencialmente no ambiente configurado via Docker descrito no \textit{README}, embora essa estratégia não seja obrigatória. A partir de um ambiente previamente configurado, a execução deste caso de uso é realizada diretamente no notebook \texttt{demo\_attack.ipynb} e \texttt{demo\_purification.ipynb} disponíveis no diretório \texttt{/examples}  \footnote{\url{https://github.com/quantumgercom/QuantumNet/tree/main/examples}}. Para reproduzir o experimento, basta abrir os arquivos e executar sequencialmente todas as células.
-
-\subsection{Simulação de ataques a repetidores quânticos}
-
-No caso de uso \ref{subsec:caso_blackhole} Simulação de ataques a repetidores quânticos, o resultado esperado é a geração de duas visualizações comparativas que evidenciam o impacto de um ataque do tipo \textit{black hole repeater} sobre o repetidor R2. 
-
-\begin{figure}[!t]
-    \centering
-    \includegraphics[width=0.6\linewidth]{black_hole_comparacao.png}
-    \caption{Rede íntegra vs. R2 malicioso.}
-    \label{fig:g1}
-\end{figure}
-
-\begin{figure}[!t]
-    \centering
-    \includegraphics[width=0.5\linewidth]{image.png}
-    \caption{Impacto da intensidade do ataque.}
-    \label{fig:g2}
-\end{figure}
-
-Na Figura \ref{fig:g1}, compara-se a taxa de sucesso da rede em duas condições: uma rede íntegra, em que todos os repetidores operam normalmente, e uma rede comprometida, em que R2 atua de forma maliciosa ao reduzir a probabilidade de sucesso do \textit{entanglement swapping}.
-
-O segundo gráfico, representado na Figura \ref{fig:g2}, apresenta uma análise de sensibilidade em relação à intensidade do ataque, mostrando a degradação progressiva da taxa de sucesso à medida que aumenta a penalização imposta ao processo de \textit{swapping}. Essa visualização permite observar que o comprometimento do repetidor afeta diretamente a conectividade quântica estabelecida entre os nós extremos, reforçando como falhas maliciosas em elementos intermediários podem comprometer a operação global da rede mesmo sem alterar explicitamente sua topologia.
-
-\subsection{Agendamento de purificação na camada de enlace}
-No caso de uso \ref{subsec:caso_purificacao} Agendamento de purificação na camada de enlace, o resultado esperado é a produção de uma saída textual detalhada que descreve, passo a passo, a execução do processo de purificação em um canal sujeito a ruído do tipo \textit{Werner}. Na configuração apresentada no notebook, o experimento utiliza um pool de reserva com seis pares EPR adicionais, permitindo que o agendador híbrido reaja a falhas probabilísticas ocorridas durante as rodadas de purificação.  Na última célula no notebook, observa-se na saída final o provisionamento inicial do canal, o início da estratégia simétrica, as tentativas de recuperação acionadas após falhas em rodadas intermediárias e a conclusão bem-sucedida da purificação. Como comportamento esperado, o texto final evidencia que, mesmo sob as mesmas condições ruidosas em que uma abordagem estática falharia, o uso do pool de reserva permite evitar a interrupção do processo e completar a purificação com sucesso. No cenário demonstrado, a execução termina com fidelidade final de aproximadamente 0{,}926396, confirmando que o mecanismo de agendamento híbrido consegue restaurar a execução diante de falhas probabilísticas e preservar a viabilidade do enlace quântico.
-
-A Figura \ref{fig:saida_notebook_purificacao} reproduz a saída gerada pela célula final do notebook, evidenciando as mensagens de interceptação de falhas pelo agendador híbrido, a injeção de pares do pool de reserva e a fidelidade obtida ao término do procedimento.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=1\linewidth]{imgs/saida_notebook_purificacao.pdf}
-    \caption{Saída de execução do notebook de agendamento de purificação, evidenciando as rodadas de purificação, o acionamento do pool de reserva e a fidelidade final alcançada.}
-    \label{fig:saida_notebook_purificacao}
-\end{figure}
 
 \end{document}
