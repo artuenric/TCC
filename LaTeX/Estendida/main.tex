@@ -262,24 +262,29 @@ O ciclo de experimentação com o QuantumNet articula a interface gráfica ao mo
 
 Na primeira etapa, identificada em 1 na Figura \ref{fig:fluxo_experimental}, o pesquisador define as configurações globais no painel de parâmetros, ajustando capacidades de memória, probabilidades de heralding, custos operacionais e taxas de decoerência temporal persistidos em formato YAML. Na segunda etapa, representada em 2, o editor visual permite posicionar nós e conectar enlaces quânticos interativamente, gerando a descrição estruturada da topologia em notação de objetos JavaScript (JSON). Na terceira etapa, correspondente ao ponto 3, o motor orientado a eventos discretos processa as requisições ao longo da pilha de cinco camadas e avança o relógio de forma determinística. Por fim, no estágio 4, o coletor \texttt{MetricsCollector} extrai em memória $O(1)$ as métricas de fidelidade, latência e consumo de recursos, serializando os resultados em CSV para análise estatística.
 
-Para operacionalizar as duas primeiras etapas sem exigir edição manual de arquivos, o QuantumNet disponibiliza uma interface web em Streamlit com navegação lateral entre as seções \textit{Parameters}, \textit{Topology} e \textit{Version}, cujas telas principais são reunidas na Figura \ref{fig:gui_telas}. No painel \textit{Parameters}, exibido em (a), o usuário seleciona entre o arquivo padrão ou personalizado, ajusta atributos agrupados por domínio funcional com apoio de dicas contextuais e salva a configuração em YAML. Na seção \textit{Topology}, apresentada em (b), os controles laterais e a lousa interativa permitem adicionar nós, conectar enlaces, inspecionar a prévia em JSON e gravar a topologia, cujo nome de arquivo vincula o grafo à configuração global. O detalhamento complementar dos controles da interface encontra-se preservado no Anexo \ref{anx:c}.
+Para operacionalizar as duas primeiras etapas sem exigir edição manual de arquivos, a interface gráfica em Streamlit do QuantumNet foi concebida para concentrar a configuração dos principais elementos da preparação de experimentos e simulações, com instruções de execução listadas no arquivo \texttt{README} do repositório. A Figura \ref{fig:parameters}, dividida em três partes, demonstra o uso da seção de configuração de parâmetros.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
-    \begin{minipage}[b]{0.56\linewidth}
-        \centering
-        \fbox{\includegraphics[width=\linewidth]{imgs/gui_parametros.png}}\\[4pt]
-        {\footnotesize (a) Tela \textit{Parameters} em YAML.}
-    \end{minipage}\hfill
-    \begin{minipage}[b]{0.40\linewidth}
-        \centering
-        \fbox{\includegraphics[width=\linewidth]{imgs/gui_topologia.png}}\\[4pt]
-        {\footnotesize (b) Tela \textit{Topology} em JSON.}
-    \end{minipage}
-    \caption{Telas operacionais da interface gráfica em Streamlit do QuantumNet: (a) painel de parametrização global e (b) editor visual de topologia com serialização em JSON.}
-    \label{fig:gui_telas}
+    \includegraphics[width=1\linewidth]{parameters.pdf}
+    \caption{Interface gráfica do QuantumNet para seleção e configuração de parâmetros da simulação.}
+    \label{fig:parameters}
 \end{figure}
+
+Na parte \textbf{1} da Figura \ref{fig:parameters}, visualiza-se a barra lateral que reúne as três seções principais da interface: \textit{Parameters}, \textit{Topology} e \textit{Version}. Na parte \textbf{2}, correspondente à seção de parâmetros, a interface apresenta os atributos configuráveis e padronizados da rede, cujos valores influenciam diretamente o comportamento da simulação. Cada elemento dispõe de um ícone de ajuda contextual, acessível ao passar o cursor do mouse, que descreve o significado do parâmetro e o impacto esperado de sua modificação sobre a rede. A parte \textbf{3} exibe o final da página de parâmetros, dedicado à definição da topologia utilizada na simulação. O usuário pode construir uma topologia diretamente no próprio \textit{script}, bastando não marcar a opção \texttt{Set Topology}, ou utilizar uma topologia padrão previamente definida ou carregada a partir de um arquivo JSON, desde que informe o nome do arquivo no campo indicado. Ao clicar no botão de salvar, essas informações são persistidas em um arquivo de configuração em formato YAML armazenado no diretório \texttt{config}.
+
+Ao selecionar a seção \textit{Topology} no menu lateral, a Figura \ref{fig:topology}, também dividida em três partes, exibe a tela dedicada à construção e edição visual da topologia da rede.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=1\linewidth,height=5cm,keepaspectratio]{topology.pdf}
+    \caption{Interface gráfica do QuantumNet para construção e edição da topologia da rede, incluindo (1) área visual interativa para manipulação dos nós e conexões, (2) painel de configuração dos elementos selecionados e (3) visualização do arquivo JSON gerado.}
+    \label{fig:topology}
+\end{figure}
+
+Na parte \textbf{1} da Figura \ref{fig:topology}, apresenta-se a lousa interativa para construção e modificação visual da rede, onde é possível adicionar novos nós, remover elementos existentes e ajustar conexões conforme a necessidade do cenário, trabalhando tanto com um arquivo JSON próprio quanto com um arquivo padrão já previsto pela configuração geral. Na parte \textbf{2}, ao selecionar um nó, a interface abre um formulário específico para aquele elemento, reunindo suas opções de configuração e os controles auxiliares para persistência e recuperação do cenário em edição; assim como na seção de parâmetros, cada atributo configurável é acompanhado de um ícone de interrogação que explica o efeito da alteração realizada. Por último, na parte \textbf{3}, o usuário acompanha em tempo real a prévia do arquivo JSON gerado.
+
+A relação entre a topologia e os parâmetros globais é mantida pela referência definida na seção de parâmetros: ao indicar no arquivo global o nome exato da topologia desejada, associa-se corretamente a configuração geral da rede ao arquivo JSON correspondente. Dessa forma, as informações globais e a descrição da topologia permanecem armazenadas em arquivos distintos, porém vinculados entre si. Como apoio prático ao uso dessa estratégia, o notebook \texttt{demo\_default\_topology.ipynb}, disponível no diretório \texttt{examples} do repositório, ilustra a utilização conjunta dos arquivos de configuração da rede e da topologia em um \textit{script} de simulação.
 
 \section{Prova de Conceito e Validação Fundamental}
 \label{sec:prova_conceito}
@@ -505,32 +510,5 @@ A Figura \ref{fig:saida_notebook_purificacao} reproduz a saída gerada pela cél
     \caption{Saída de execução do notebook de agendamento de purificação, evidenciando as rodadas de purificação, o acionamento do pool de reserva e a fidelidade final alcançada.}
     \label{fig:saida_notebook_purificacao}
 \end{figure}
-
-\section{Interface Gráfica}
-\label{anx:c}
-
-A interface gráfica do QuantumNet foi concebida para concentrar a configuração dos principais elementos da preparação de experimentos e simulações. No arquivo \texttt{README} estão listados os passos para executar a interface gráfica. A figura \ref{fig:parameters}, dividida em 3 partes, demonstra um exemplo de uso dessa interface gráfica:
-
-\begin{figure}[!t]
-    \centering
-    \includegraphics[width=1\linewidth]{parameters.pdf}
-    \caption{Interface gráfica do QuantumNet para seleção e configuração de parâmetros da simulação.}
-    \label{fig:parameters}
-\end{figure}
-
-Na parte \textbf{1} é possível visualizar a barra lateral que reúne três seções principais da interface: \textit{Parameters}, \textit{Topology} e \textit{Version}. Na parte \textbf{2}, seção de parâmetros, a interface mostra os atributos configuráveis e padronizados da rede. Esses são valores que influenciam diretamente o comportamento da simulação. Cada elemento apresenta um ícone de ajuda contextual, acessível ao passar o cursor do mouse, que descreve o significado do parâmetro e o impacto esperado de sua modificação sobre a rede. A parte \textbf{3} mostra o final da página de parâmetros, que trata da definição da topologia a ser utilizada na simulação. O usuário pode construir uma topologia durante o próprio \textit{script}, basta não marcar o botão \texttt{Set Topology}. Mas, se preferir, pode utilizar uma topologia padrão previamente definida ou a partir de um JSON, desde que explicite o nome do arquivo no campo indicado. Em seguida, ao clicar no botão de salvar, essas informações são persistidas em um arquivo de configuração em formato YAML, presentes no diretório \texttt{config}.
-
-Ao selecionar no menu lateral para a seção \textit{Topology}, a Figura \ref{fig:topology}, dividida em 3 partes, mostra a seção dedicada à edição da topologia propriamente dita.
-
-\begin{figure}[!t]
-    \centering
-    \includegraphics[width=1\linewidth,height=5cm]{topology.pdf}
-    \caption{Interface gráfica do QuantumNet para construção e edição da topologia da rede, incluindo (1) área visual interativa para manipulação dos nós e conexões, (2) painel de configuração dos elementos selecionados e (3) visualização do arquivo JSON gerado.}
-    \label{fig:topology}
-\end{figure}
-
-A parte \textbf{1} mostra a tela onde o usuário interage com uma lousa para construção e modificação visual da rede. Aqui é possível adicionar novos nós, remover elementos existentes e realizar os ajustes conforme a necessidade do cenário. Dentro desse fluxo, o usuário pode optar por trabalhar com um arquivo JSON próprio ou reutilizar um arquivo padrão já previsto pela configuração geral. A parte \textbf{2}, ao selecionar um nó, a interface abre um formulário para aquele elemento, no qual são disponibilizadas as opções de configuração correspondentes, além de controles auxiliares para persistência e recuperação do cenário em edição. Assim como ocorre na seção de parâmetros, cada atributo configurável é acompanhado de um ícone de interrogação, que informa ao usuário o efeito da alteração realizada. Por último, na parte \textbf{3}, é possível acompanhar a prévia do arquivo JSON.
-
-A relação entre a topologia e os parâmetros é mantida por meio da referência definida na seção de parâmetros: ao indicar no arquivo global o nome exato da topologia desejada, torna-se possível associar corretamente a configuração global da rede ao arquivo JSON correspondente. As informações globais e a descrição da topologia permanecem armazenadas em arquivos distintos, porém relacionados entre si. Para entender como utilizar essa estratégia de arquivos, o Notebook \texttt{demo\_default\_topology.ipynb}, presente no diretório \texttt{examples} do repositório, mostra um exemplo de uso dos arquivos de configuração da rede e da topologia para a criação de um script de simulação.
 
 \end{document}
