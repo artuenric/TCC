@@ -32,6 +32,9 @@
 
      
 \sloppy
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 
 \title{QuantumNet: Um Simulador de Redes Quânticas baseado em uma Arquitetura em Camadas com Interface Gráfica}
 
@@ -94,7 +97,7 @@ Essa ausência de uma pilha completa em camadas nas plataformas de simulação c
 
 Embora esses documentos recomendem explicitamente a organização da rede nos planos de dados, controle e gerenciamento sobre uma pilha hierárquica de camadas para garantir modularidade, interoperabilidade e escalabilidade, os simuladores disponíveis ainda carecem de uma estruturação completa e formal em cinco camadas alinhada a esses planos. Diante desse descompasso entre as diretrizes arquiteturais da futura Internet Quântica e as plataformas de experimentação vigentes, este trabalho apresenta o \textbf{QuantumNet}, um simulador de redes quânticas de código aberto, orientado a eventos discretos e desenvolvido em linguagem Python. A ferramenta adota como diferencial central uma arquitetura explícita em cinco camadas funcionais, compreendendo os níveis físico, de enlace, de rede, de transporte e de aplicação, alinhada aos princípios conceituais das RFCs informativas 9340 \cite{rfc9340arquitetural} e 9583 \cite{rfc9583aplication} e aos \textit{Internet-Drafts} de arquitetura em discussão no QIRG \cite{irtf-qirg-qi-multiplane-arch-01,van-meter-qirg-quantum-network-architecture-00}.
 
-Com essa organização, o QuantumNet assegura o isolamento de responsabilidades entre as operações físicas, a sinalização clássica e a entrega de entrelaçamento fim a fim, oferecendo um ambiente flexível e extensível para a proposição e avaliação de algoritmos de roteamento, purificação e transporte quântico. Como contribuição complementar, o simulador incorpora uma interface gráfica interativa voltada à modelagem visual de topologias e à configuração de parâmetros experimentais, reduzindo a curva de aprendizado e ampliando a acessibilidade da ferramenta tanto para a pesquisa acadêmica quanto para fins educacionais.
+Com essa organização, o QuantumNet assegura o isolamento de responsabilidades entre operações físicas, sinalização clássica e entrega de entrelaçamento fim a fim, oferecendo um ambiente flexível e extensível para propor e avaliar algoritmos de roteamento, purificação e transporte quântico. Como contribuição complementar, o simulador incorpora uma interface gráfica interativa voltada à modelagem visual de topologias e à configuração de parâmetros experimentais, reduzindo a curva de aprendizado e ampliando a acessibilidade para pesquisa acadêmica e fins educacionais.
 
 O restante deste artigo está organizado da seguinte forma. A Seção \ref{sec:trabalhos-relacionados} apresenta os trabalhos relacionados e uma análise comparativa dos simuladores consolidados na literatura. A Seção \ref{sec:quantumnet} detalha a arquitetura do QuantumNet, abrangendo a pilha de cinco camadas e os módulos estruturais de simulação. A Seção \ref{sec:prova_conceito} apresenta a prova de conceito por meio de um protocolo de reserva de entrelaçamento fim a fim em topologia em grade. A Seção \ref{sec:casos_uso} expõe casos de uso em pesquisas publicadas, cobrindo repetidores maliciosos e agendamento de purificação. Por fim, a Seção \ref{sec:conclusao} sintetiza as conclusões e delineia direções para trabalhos futuros.
 
@@ -354,7 +357,7 @@ Com a execução do Algoritmo \ref{alg:nepr}, a primeira verificação avalia a 
 
 A segunda verificação examina a fidelidade retida dos pares EPR em função de sua ordem de criação dentro de uma mesma requisição, conforme exibido na Figura \ref{fig:resultados_validacao}b. Como o protocolo NEPR constrói os 3 pares sequencialmente e a camada de aplicação realiza a medição em lote somente após a finalização do terceiro par, os pares criados primeiro permanecem retidos em memória por mais ciclos de relógio. Sob o modelo de decoerência temporal do Módulo Quântico, o primeiro par apresenta a menor fidelidade retida, o segundo atinge valor intermediário e o terceiro, medido imediatamente após sua formação, registra a maior fidelidade do conjunto. Em conjunto, os comportamentos observados na Figura \ref{fig:resultados_validacao} validam a coerência operacional do relógio discreto, do gerenciamento de memória e da pilha em cinco camadas, fornecendo a base experimental para os estudos de pesquisa apresentados nos casos de uso da Seção \ref{sec:casos_uso}.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \begin{minipage}[b]{0.60\linewidth}
         \centering
@@ -386,7 +389,7 @@ No estudo publicado em \cite{blackhole}, esse modelo de ameaça foi avaliado em 
 
 Para permitir a verificação direta e reprodutível desse fenômeno na implementação atual do QuantumNet, incorporou-se ao repositório uma demonstração sintetizada na Camada de Rede, disponibilizada no notebook \texttt{demo\_attack.ipynb}\footnote{Notebook do cenário \textit{Black Hole Repeater}: \url{https://github.com/quantumgercom/QuantumNet/blob/main/examples/demo_attack.ipynb}.}. O cenário adota uma topologia linear composta pelos nós terminais Alice e Bob interligados pelos repetidores intermediários R1 e R2, conforme esquematizado na Figura \ref{fig:ataque_blackhole}. Na operação nominal ilustrada em A, ambos os repetidores executam o \textit{entanglement swapping} normalmente nas etapas A.1 e A.2, estabelecendo o par EPR fim a fim entre Alice e Bob. No cenário de ataque ilustrado em B, o repetidor R2 recebe uma penalização configurável $\delta$ sobre $P_{\mathrm{swap}}$ na etapa B.1, provocando a interrupção silenciosa do \textit{swapping} na etapa B.2 e o descarte dos pares EPR já consumidos nos enlaces anteriores.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.85\linewidth]{imgs/ataque_blackhole.pdf}
     \caption{Cenário de ataque \textit{Black Hole Repeater} em topologia linear, contrastando a operação nominal da rede íntegra em (A) com a injeção de falhas no repetidor malicioso R2 durante o \textit{entanglement swapping} em (B).}
@@ -422,7 +425,7 @@ No trabalho publicado em \cite{purificacao}, esses desafios foram tratados por u
 
 Para tornar o mecanismo de contingência verificável na implementação atual do QuantumNet, uma demonstração representativa sintetizada foi integrada à Camada de Enlace no notebook executável \texttt{demo\_purification.ipynb}\footnote{Notebook do agendador híbrido de purificação: \url{https://github.com/quantumgercom/QuantumNet/blob/main/examples/demo_purification.ipynb}.}. Nessa implementação, o orquestrador de agendamento híbrido permite parametrizar o modelo de ruído do canal, a quantidade inicial de pares EPR, a taxa de decoerência, a estratégia base de purificação, seja simétrica ou \textit{pumping}, e o tamanho do pool de reserva. Desse modo, o notebook executa a estratégia base simétrica em três cenários sequenciais: inicialmente valida o motor probabilístico em um canal favorável sob ruído \textit{bit-flip} sem reserva e, em seguida, contrasta em um cenário adverso sob ruído de Werner a abordagem estática sem reserva com o agendador híbrido equipado com pool de contingência. A Figura \ref{fig:agendamento_purificacao} esquematiza esse contraste no canal de Werner. Na abordagem estática ilustrada em A, os quatro pares iniciais provisionados na etapa A.1 sofrem falha estocástica na rodada 1 na etapa A.2, levando à interrupção do processo por falta de pares sobressalentes. No agendador híbrido ilustrado em B, o pool de reserva de seis pares permite interceptar falhas nas rodadas 1 e 2 mediante a injeção de dois pares extras em cada recuperação nas etapas B.1 e B.2, assegurando a entrega do enlace purificado na etapa B.3.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.90\linewidth]{imgs/agendamento_purificacao.pdf}
     \caption{Funcionamento do agendamento de purificação de entrelaçamento em canal de Werner na camada de enlace, contrastando a interrupção da abordagem estática sem reserva em (A) com a recuperação dinâmica via pool de reserva do agendador híbrido sobre a estratégia simétrica em (B).}
