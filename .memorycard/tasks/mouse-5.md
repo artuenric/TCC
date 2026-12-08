@@ -1,10 +1,10 @@
 ---
 id: mouse-5
 title: Avaliar inclusão de referências não citadas no texto
-status: todo
-position: 11
+status: suspend
+position: 1
 created_at: 2026-11-24T22:19:59.740-03:00
-updated_at: 2026-11-24T22:20:01.400-03:00
+updated_at: 2026-12-06T18:05:37.074-03:00
 author:
   name: Arthur Henrique
   email: 111461334+artuenric@users.noreply.github.com

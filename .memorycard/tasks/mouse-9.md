@@ -1,10 +1,10 @@
 ---
 id: mouse-9
 title: Revisao de Coerencia 4 - Sugestoes de Melhoria Estrutural e Cientifica
-status: todo
-position: 15
+status: suspend
+position: 0
 created_at: 2026-11-26T09:25:01.740-03:00
-updated_at: 2026-11-26T09:25:29.406-03:00
+updated_at: 2026-12-06T18:05:36.699-03:00
 author:
   name: Arthur Henrique
   email: 111461334+artuenric@users.noreply.github.com

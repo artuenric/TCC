@@ -1,10 +1,10 @@
 ---
 id: mouse-3
 title: Revisar visual das imagens e diagramas gerados
-status: in-progress
-position: 0
+status: suspend
+position: 2
 created_at: 2026-11-24T17:35:16.388-03:00
-updated_at: 2026-11-24T22:39:38.627-03:00
+updated_at: 2026-12-08T18:26:30.143-03:00
 author:
   name: Arthur Henrique
   email: 111461334+artuenric@users.noreply.github.com

@@ -24,6 +24,11 @@
       "id": "registro-done",
       "name": "Registro DONE",
       "order": 3
+    },
+    {
+      "id": "suspend",
+      "name": "Suspend",
+      "order": 4
     }
   ],
   "board": {
