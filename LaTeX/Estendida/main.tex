@@ -344,6 +344,7 @@ Em relação ao perfil padrão de \texttt{SimulationConfig}, apenas dois grupos 
 \footnotesize
 \begin{algorithmic}[1]
 \State $K \gets 10$,\; $P \gets 3$,\; Alice $\gets 2$,\; Bob $\gets 9$
+\State $\text{maxTentativasPar} \gets 5$,\; $\text{maxTentativasEnlace} \gets 10$,\; $F_{\text{limiar}} \gets 0{,}8$
 \State Instanciar relógio discreto $\mathcal{C}$, rede em grade $3{\times}4$ com 12 nós
 \State Configurar: 10 qubits iniciais por nó, regeneração $+5$ a cada 10 ciclos
 \For{$i \gets 1$ \textbf{to} $K$} \Comment{requisições encadeadas via callback}
@@ -390,7 +391,8 @@ Em relação ao perfil padrão de \texttt{SimulationConfig}, apenas dois grupos 
         \State \textbf{[Aplicação]} registrar falha sem medição \Comment{pares parciais ficam no canal sem \textit{rollback}}
     \Else
         \State \textbf{[Aplicação]} aguardar custo de medição em $\mathcal{C}$
-        \State $\text{eprs} \gets \text{canal}(\text{Alice}, \text{Bob})[0\mathbin{:}P]$;\; $\text{medições} \gets [F(\text{epr}) \mid \text{epr} \in \text{eprs}]$
+        \State consumir em ordem FIFO até $P$ pares de $\text{canal}(\text{Alice}, \text{Bob})$ em $\text{eprs}$
+        \State $\text{medições} \gets [F(\text{epr}) \mid \text{epr} \in \text{eprs}]$
         \State registrar sucesso com medições
     \EndIf
 \EndFor
