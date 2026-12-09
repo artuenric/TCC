@@ -343,70 +343,54 @@ Em relação ao perfil padrão de \texttt{SimulationConfig}, apenas dois grupos 
 \label{alg:nepr}
 \footnotesize
 \begin{algorithmic}[1]
-\State $K \gets 10$,\; $P \gets 3$,\; Alice $\gets 2$,\; Bob $\gets 9$
-\State $\text{maxTentativasPar} \gets 5$,\; $\text{maxTentativasEnlace} \gets 10$,\; $F_{\text{limiar}} \gets 0{,}8$
-\State Instanciar relógio discreto $\mathcal{C}$, rede em grade $3{\times}4$ com 12 nós
-\State Configurar: 10 qubits iniciais por nó, regeneração $+5$ a cada 10 ciclos
+\State \textbf{Entrada:} $G(3{\times}4)$, $\text{Alice}\gets 2$, $\text{Bob}\gets 9$, $K\gets 10$, $P\gets 3$, $F_{\text{limiar}}\gets 0{,}8$, $M_{\text{par}}\gets 5$, $M_{\text{enlace}}\gets 10$
+\State Instanciar relógio $\mathcal{C}$;\; configurar 10 qubits iniciais/nó e regeneração $+5$ a cada 10 ciclos
 \For{$i \gets 1$ \textbf{to} $K$} \Comment{requisições encadeadas via callback}
     \State \textbf{[Aplicação]} disparar requisição NEPR de $P$ pares EPR entre Alice e Bob
-    \State \textbf{[Transporte]} coordenar reserva de $P$ pares EPR fim a fim junto à camada de rede
-    \State $\text{falhouReq} \gets \text{falso}$
-    \For{$j \gets 1$ \textbf{to} $P$} \Comment{um par fim a fim por vez}
-        \State $\text{parCriado} \gets \text{falso}$;\; $a \gets 0$
-        \While{\textbf{not} $\text{parCriado}$ \textbf{and} $a < \text{maxTentativasPar}$}
-            \State $a \gets a + 1$
-            \State \textbf{[Rede]} calcular rota mínima Alice $\to$ Bob;\; $\text{rotaOk} \gets \text{verdadeiro}$
-            \For{cada salto $(u, v)$ na rota}
-                \State $\text{sucesso} \gets \text{falso}$;\; $t \gets 0$
-                \While{\textbf{not} $\text{sucesso}$ \textbf{and} $t < \text{maxTentativasEnlace}$}
-                    \State $t \gets t + 1$
-                    \If{$u$ e $v$ possuem qubits em memória} \Comment{modo alta fidelidade}
-                        \State \textbf{[Enlace/Físico]} consumir $q_u, q_v$;\; $F \gets F(q_u)\cdot F(q_v)$
+    \For{$j \gets 1$ \textbf{to} $P$} \Comment{\textbf{[Transporte]} um par fim a fim por vez}
+        \For{tentativa $a \gets 1$ \textbf{to} $M_{\text{par}}$}
+            \State \textbf{[Rede]} $R = (v_0, \dots, v_m) \gets \text{rota mínima}(\text{Alice}, \text{Bob})$
+            \For{cada salto $(u, v) \in R$}
+                \For{tentativa $t \gets 1$ \textbf{to} $M_{\text{enlace}}$} \Comment{\textbf{[Enlace/Físico]} \textit{heralding}, modo alta fidelidade}
+                    \If{$u$ e $v$ possuem qubits em memória}
+                        \State consumir $q_u, q_v$;\; $F \gets F(q_u)\cdot F(q_v)$
                         \If{$F \ge F_{\text{limiar}}$}
-                            \State armazenar par EPR em $(u,v)$;\; $\text{sucesso} \gets \text{verdadeiro}$
+                            \State armazenar EPR em $(u, v)$;\; \textbf{ir para} próximo salto
                         \Else
                             \State descartar par EPR
                         \EndIf
                     \EndIf
-                \EndWhile
-                \If{\textbf{not} $\text{sucesso}$}
-                    \State $\text{rotaOk} \gets \text{falso}$;\; \textbf{interromper} saltos
+                \EndFor
+                \State \textbf{ir para} próxima tentativa $a$ \Comment{salto $(u,v)$ esgotou $M_{\text{enlace}}$}
+            \EndFor
+            \For{$k \gets 1$ \textbf{to} $m - 1$} \Comment{\textbf{[Rede]} \textit{swapping} repetidor a repetidor}
+                \State selecionar melhores $e_1 \in (v_0, v_k)$ e $e_2 \in (v_k, v_{k+1})$
+                \State $P_{\text{swap}} \gets F(e_1)\cdot F(e_2)$;\; sortear $r \sim \mathcal{U}(0,1)$
+                \If{$r \le P_{\text{swap}}$}
+                    \State criar EPR virtual em $(v_0, v_{k+1})$ com $F_{\text{novo}} \gets F(e_1)\cdot F(e_2)$;\; remover $e_1, e_2$
+                \Else
+                    \State \textbf{ir para} próxima tentativa $a$ \Comment{pares locais/virtuais ficam sob TTL}
                 \EndIf
             \EndFor
-            \If{$\text{rotaOk}$ \textbf{and} rota multissalto}
-                \State \textbf{[Rede]} \textit{swapping} salto a salto: $P_{\text{swap}} \gets F_1 \cdot F_2$;\; sortear $r \sim \mathcal{U}(0,1)$
-                \If{$r \le P_{\text{swap}}$ em todos os repetidores}
-                    \State criar par virtual em $(\text{Alice}, \text{Bob})$ com $F_{\text{novo}} \gets \prod F(\text{salto})$
-                    \State remover EPRs locais consumidos;\; $\text{parCriado} \gets \text{verdadeiro}$
-                \EndIf \Comment{em falha, EPRs locais ficam no canal sob decoerência e TTL}
-            \ElsIf{$\text{rotaOk}$}
-                \State $\text{parCriado} \gets \text{verdadeiro}$
-            \EndIf
-        \EndWhile
-        \If{\textbf{not} $\text{parCriado}$}
-            \State $\text{falhouReq} \gets \text{verdadeiro}$;\; \textbf{interromper} laço de $j$
-        \EndIf
+            \State \textbf{ir para} próximo par $j$ \Comment{par fim a fim estabelecido em $(\text{Alice}, \text{Bob})$}
+        \EndFor
+        \State \textbf{[Aplicação]} registrar falha sem medição;\; \textbf{ir para} próximo $i$ \Comment{pares parciais sem \textit{rollback}}
     \EndFor
-    \If{$\text{falhouReq}$}
-        \State \textbf{[Aplicação]} registrar falha sem medição \Comment{pares parciais ficam no canal sem \textit{rollback}}
-    \Else
-        \State \textbf{[Aplicação]} aguardar custo de medição em $\mathcal{C}$
-        \State consumir em ordem FIFO até $P$ pares de $\text{canal}(\text{Alice}, \text{Bob})$ em $\text{eprs}$
-        \State $\text{medições} \gets [F(\text{epr}) \mid \text{epr} \in \text{eprs}]$
-        \State registrar sucesso com medições
-    \EndIf
+    \State \textbf{[Aplicação]} aguardar custo de medição em $\mathcal{C}$
+    \State consumir em ordem FIFO até $P$ pares de $\text{canal}(\text{Alice}, \text{Bob})$ em $\text{eprs}$
+    \State registrar sucesso com $[F(\text{epr}) \mid \text{epr} \in \text{eprs}]$
 \EndFor
-\State Parar regeneração; simulação encerrada
+\State Parar regeneração;\; drenar eventos de expiração TTL restantes em $\mathcal{C}$
 \end{algorithmic}
 \end{algorithm}
 
 A carga de trabalho do experimento utiliza o protocolo NEPR, da expressão em inglês \textit{Network Entanglement Pair Reservation}, cujo fluxo operacional através das cinco camadas é formalizado no Algoritmo \ref{alg:nepr}. O experimento é reproduzível a partir do notebook \texttt{demo\_nepr.ipynb}\footnote{Notebook da prova de conceito NEPR: \url{https://github.com/quantumgercom/QuantumNet/blob/main/examples/demo_nepr.ipynb}.}, parametrizado conforme a Tabela \ref{tab:parametros_nepr}, com Alice fixada no nó 2, Bob no nó 9 e 3 pares EPR por requisição. O protocolo dispara 10 requisições sequenciais encadeadas por funções de retorno, de modo que uma nova solicitação inicia apenas após a conclusão da anterior, demandando 3 pares EPR fim a fim entre Alice e Bob em cada requisição.
 
-Conforme detalhado no Algoritmo \ref{alg:nepr}, cada requisição do protocolo NEPR inicia na camada de aplicação e é encaminhada à camada de transporte, que coordena a construção dos 3 pares EPR fim a fim de forma individual e progressiva junto às camadas inferiores, podendo retentar cada par até o limite máximo de 5 tentativas antes de declarar falha na requisição. Para cada tentativa, a camada de rede consulta o Módulo de Controle para obter a rota mínima no grafo. Em cada salto do caminho, a camada de enlace aciona o \textit{heralding} da camada física em modo de alta fidelidade. Diferentemente da variante probabilística da camada física parametrizada pela faixa de criação do canal na Tabela \ref{tab:parametros_nepr}, esse modo não aplica sorteio adicional de probabilidade do enlace nessa etapa, condicionando o sucesso do salto à disponibilidade de qubits em memória e ao atendimento do limiar $F = F(q_u)\cdot F(q_v) \ge F_{\text{limiar}}$, com descarte do par e repetição até o limite máximo de 10 tentativas caso a fidelidade fique abaixo do critério. Com todos os saltos estabelecidos, o componente estocástico de sucesso atua na camada de rede durante o \textit{entanglement swapping}, no qual cada repetidor intermediário realiza um teste probabilístico com $P_{\mathrm{swap}} = F_1 \cdot F_2$ antes de projetar o par EPR virtual entre Alice e Bob com fidelidade igual ao produto dos saltos e remover os pares locais consumidos.
+Conforme detalhado no Algoritmo \ref{alg:nepr}, cada requisição do protocolo NEPR inicia na camada de aplicação e é encaminhada à camada de transporte, que coordena a construção dos 3 pares EPR fim a fim de forma individual e progressiva junto às camadas inferiores, podendo retentar cada par até o limite máximo de 5 tentativas antes de declarar falha na requisição. Para cada tentativa, a camada de rede consulta o Módulo de Controle para obter a rota mínima no grafo. Em cada salto do caminho, a camada de enlace aciona o \textit{heralding} da camada física em modo de alta fidelidade. Diferentemente da variante probabilística da camada física parametrizada pela faixa de criação do canal na Tabela \ref{tab:parametros_nepr}, esse modo não aplica sorteio adicional de probabilidade do enlace nessa etapa, condicionando o sucesso do salto à disponibilidade de qubits em memória e ao atendimento do limiar $F = F(q_u)\cdot F(q_v) \ge F_{\text{limiar}}$, com descarte do par e repetição até o limite máximo de 10 tentativas caso a fidelidade fique abaixo do critério. Com todos os saltos estabelecidos, o componente estocástico de sucesso atua na camada de rede durante o \textit{entanglement swapping} repetidor a repetidor, no qual cada repetidor intermediário seleciona os melhores pares adjacentes $e_1$ e $e_2$, executa um sorteio independente com probabilidade $P_{\mathrm{swap}} = F(e_1) \cdot F(e_2)$ e, em caso de êxito, cria imediatamente o par EPR virtual intermediário com fidelidade $F_{\text{novo}} = F(e_1) \cdot F(e_2)$ enquanto remove $e_1$ e $e_2$ até alcançar o enlace fim a fim entre Alice e Bob.
 
-No que se refere ao gerenciamento de recursos em cenário de falha, o protocolo não executa \textit{rollback} explícito sobre pares EPR parcialmente reservados. Caso uma requisição esgote as retentativas da camada de transporte antes de completar os 3 pares solicitados, a camada de aplicação registra a falha sem efetuar medição, e os pares fim a fim já concluídos permanecem armazenados no canal virtual entre Alice e Bob. Da mesma forma, se uma tentativa falhar em um salto intermediário ou no teste probabilístico do \textit{swapping}, os pares locais já estabelecidos permanecem em seus respectivos enlaces físicos. Esses estados remanescentes continuam sujeitos à decoerência temporal a cada ciclo de relógio até serem reaproveitados por tentativas ou requisições subsequentes ou removidos automaticamente ao atingir o limiar de expiração TTL. Quando todos os 3 pares são concluídos com êxito, a camada de aplicação aguarda o custo temporal da medição conjunta, consome os estados do canal e registra as fidelidades finais.
+No que se refere ao gerenciamento de recursos em cenário de falha, o protocolo não executa \textit{rollback} explícito sobre pares EPR parcialmente reservados. Caso uma requisição esgote as retentativas da camada de transporte antes de completar os 3 pares solicitados, a camada de aplicação registra a falha sem efetuar medição, e os pares fim a fim já concluídos permanecem armazenados no canal virtual entre Alice e Bob. Da mesma forma, se uma tentativa falhar em um salto intermediário ou no teste probabilístico de um repetidor durante o \textit{swapping}, os pares locais ou virtuais intermediários remanescentes permanecem em seus respectivos canais. Esses estados remanescentes continuam sujeitos à decoerência temporal a cada ciclo de relógio até serem reaproveitados por tentativas ou requisições subsequentes ou removidos automaticamente ao atingir o limiar de expiração TTL. Quando todos os 3 pares são concluídos com êxito, a camada de aplicação aguarda o custo temporal da medição conjunta, consome os estados do canal e registra as fidelidades finais.
 
-Com a execução do Algoritmo \ref{alg:nepr}, a primeira verificação avalia a dinâmica temporal da população de qubits ativos na rede, apresentada na Figura \ref{fig:resultados_validacao}a. O sistema inicia no patamar de 120 qubits distribuídos uniformemente entre os 12 nós. Durante a janela ativa de tráfego, compreendida entre os ciclos 0 e 81, as 10 requisições NEPR são concluídas com êxito enquanto ocorrem 8 ciclos de regeneração periódica que adicionam 5 qubits por nó, totalizando 60 novos qubits a cada 10 ciclos. Entre cada pulso de regeneração, observam-se reduções no estoque decorrentes do consumo direto pelas operações de \textit{heralding}: cada tentativa consome um qubit físico em cada extremo do salto, mesmo quando o par EPR gerado é descartado por fidelidade inferior ao limiar, resultando em 112 qubits consumidos ao longo das 56 tentativas registradas, sendo 38 bem-sucedidas e 18 descartadas por baixa fidelidade. Como o TTL de 114 ciclos supera a duração das 10 requisições, a população acumulada atinge o patamar de 488 qubits ativos no ciclo 80 e permanece estável após o encerramento da regeneração no ciclo 81. A partir do ciclo 114, os lotes não consumidos atingem sequencialmente o limite de permanência em memória, provocando nove quedas escalonadas a cada 10 ciclos até o esvaziamento completo da rede no ciclo 194. Ainda que nenhuma requisição tenha falhado nessa rodada, o modelo de contabilidade do simulador garante que, em caso de abortamento precoce por esgotamento de tentativas ou falha no \textit{swapping}, os qubits já alocados não são restituídos, enquanto o encerramento interrompe o consumo nos saltos e pares subsequentes.
+Com a execução do Algoritmo \ref{alg:nepr}, a primeira verificação avalia a dinâmica temporal da população de qubits ativos na rede, apresentada na Figura \ref{fig:resultados_validacao}a. O sistema inicia no patamar de 120 qubits distribuídos uniformemente entre os 12 nós. Durante a janela ativa de tráfego, compreendida entre os ciclos 0 e 81, as 10 requisições NEPR são concluídas com êxito enquanto ocorrem 8 ciclos de regeneração periódica que adicionam 5 qubits por nó, totalizando 60 novos qubits a cada 10 ciclos. Entre cada pulso de regeneração, observam-se reduções no estoque decorrentes do consumo direto pelas operações de \textit{heralding}: cada tentativa consome um qubit físico em cada extremo do salto, mesmo quando o par EPR gerado é descartado por fidelidade inferior ao limiar, resultando em 112 qubits consumidos ao longo das 56 tentativas registradas, sendo 38 bem-sucedidas e 18 descartadas por baixa fidelidade. Como o TTL de 114 ciclos supera a duração das 10 requisições, a população acumulada atinge o patamar de 488 qubits ativos no ciclo 80 e permanece estável após o encerramento da regeneração no ciclo 81. A partir do ciclo 114, os lotes não consumidos atingem sequencialmente o limite de permanência em memória, provocando nove quedas escalonadas a cada 10 ciclos até o esvaziamento completo da rede no ciclo 194. Ainda que nenhuma requisição tenha falhado nessa rodada, o modelo de contabilidade do simulador garante que, em caso de abortamento precoce por esgotamento das tentativas de um par, seja por falha nos saltos ou no \textit{swapping}, os qubits já alocados não são restituídos, enquanto o encerramento interrompe o consumo nos saltos e pares subsequentes.
 
 A segunda verificação examina a fidelidade média retida dos pares EPR em função de sua ordem de criação dentro de uma mesma requisição, conforme exibido na Figura \ref{fig:resultados_validacao}b. Como o protocolo NEPR constrói os 3 pares sequencialmente e a camada de aplicação realiza a medição em lote somente após a finalização do terceiro par, os pares criados primeiro permanecem mais tempo em espera no canal. Ao longo das 10 requisições concluídas na rodada única, o efeito combinado desse tempo de espera com a renovação periódica de qubits entre ciclos de regeneração produz uma progressão média crescente acima do limiar mínimo de $0{,}80$: o primeiro par apresenta a menor fidelidade média retida, de $0{,}817$, o segundo atinge valor intermediário de $0{,}842$ e o terceiro, medido imediatamente após sua formação, registra a maior fidelidade média do conjunto, igual a $0{,}906$. Em conjunto, os comportamentos observados na Figura \ref{fig:resultados_validacao} validam a coerência operacional do relógio discreto, do gerenciamento de memória e da pilha em cinco camadas, fornecendo a base experimental para os estudos de pesquisa apresentados nos casos de uso da Seção \ref{sec:casos_uso}.
 
