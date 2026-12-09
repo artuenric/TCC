@@ -304,7 +304,7 @@ Em redes de repetidores quânticos, a capacidade limitada das memórias locais, 
     \label{fig:topologia_grade}
 \end{figure}
 
-Para essa avaliação, configurou-se uma topologia em grade $3 \times 4$ composta por 12 nós. Cada nó inicia com 10 qubits em memória quântica local e recebe uma regeneração periódica de 5 novos qubits a cada 10 ciclos de relógio para evitar o esgotamento prematuro dos estoques. O cenário designa o nó 2 como origem, denominado Alice, e o nó 9 como destino, denominado Bob, conectando-os pela rota mínima por meio dos repetidores intermediários R1 e R2. A simulação avança estritamente segundo a ordem causal da fila de eventos discretos até que todas as requisições programadas sejam atendidas ou encerradas.
+Para essa avaliação, configurou-se uma topologia em grade $3 \times 4$ composta por 12 nós. Cada nó inicia com 10 qubits em memória quântica local e recebe uma regeneração periódica de 5 novos qubits a cada 10 ciclos de relógio para evitar o esgotamento prematuro dos estoques. O cenário designa o nó 2 como origem, denominado Alice, e o nó 9 como destino, denominado Bob, conectando-os pela rota mínima por meio dos repetidores intermediários R1 e R2. A carga de trabalho consiste em 10 requisições sequenciais encadeadas de 3 pares EPR fim a fim entre Alice e Bob, avançando estritamente segundo a ordem causal da fila de eventos discretos até que todas as requisições sejam atendidas ou encerradas.
 
 \begin{table}[!htbp]
     \centering
@@ -321,8 +321,9 @@ Para essa avaliação, configurou-se uma topologia em grade $3 \times 4$ compost
          & Limiar e prob. mínima de purificação & $0{,}8$ e $0{,}5$ & $0{,}8$ e $0{,}5$ \\ \hline
         \multirow{3}{*}{Decoerência e TTL} & Fator de retenção por ciclo (\texttt{per\_timeslot}) & $0{,}90$ & $0{,}98$ \\
          & Fator de retenção por medição (\texttt{per\_measurement}) & $0{,}99$ & $0{,}99$ \\
-         & Limiar de expiração TTL de qubit e de EPR & $0{,}10$ e $0{,}10$ & $0{,}10$ e $0{,}10$ \\ \hline
-        Probabilidades & Faixa de prob. de criação de EPR no canal & $[0{,}2;\, 1{,}0]$ & Inativa no modo alta fidelidade \\ \hline
+         & Limiar de expiração TTL e permanência máxima & $0{,}10$; TTL de $22$ ciclos & $0{,}10$; TTL de $114$ ciclos \\ \hline
+        \multirow{2}{*}{Probabilidades} & Faixa de prob. de criação de EPR no canal & $[0{,}2;\, 1{,}0]$ & Inativa no modo alta fidelidade \\
+         & Sucesso do \textit{entanglement swapping} & $P_{\mathrm{swap}} = F_1 \cdot F_2$ & $P_{\mathrm{swap}} = F_1 \cdot F_2$ \\ \hline
         Limites de tentativas & Enlace, transporte e entrelaçamento & $10$, $2$ e $5$ & $10$, $2$ e $5$ \\ \hline
         Custos temporais & \textit{Heralding}, \textit{on-demand}, \textit{replay}, purificação, \textit{swapping}, criação de qubit, E91 e medição NEPR & $1$ ciclo cada & $1$ ciclo cada \\ \hline
         \multirow{2}{*}{Recursos de rede} & Qubits iniciais por nó e EPRs por canal & $10$ e $10$ & $10$ e $10$ \\
