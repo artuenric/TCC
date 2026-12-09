@@ -22,6 +22,7 @@
 \usepackage{array}
 \usepackage{tabularx}
 \usepackage{multirow}
+\usepackage[section]{placeins}
 \usepackage{graphicx,url}
 \usepackage{hyperref}
 \makeatletter
@@ -37,6 +38,10 @@
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
 
 \title{QuantumNet: Um Simulador de Redes Quânticas baseado em uma Arquitetura em Camadas com Interface Gráfica}
 
@@ -57,11 +62,11 @@
 \maketitle
 
 \begin{abstract}
-Physical and operational constraints hinder the experimental evaluation of Quantum Internet protocols, making simulators essential for controlled and reproducible research. This work presents QuantumNet, an open-source, discrete-event quantum network simulator built on an explicit five-layer architecture. Aligned with classical network models and informational Quantum Internet RFCs, this organization promotes modularity and adherence to emerging architectural guidelines. Additionally, QuantumNet provides a graphical interface for configuring validated parameters, constructing network topologies, and exporting structured configuration files, expanding its accessibility for research and education. The tool was evaluated through a proof of concept for end-to-end entangled pair reservation and two use cases involving security in quantum repeaters and entanglement purification strategies. The results demonstrate the feasibility of the proposed architecture for experimenting with protocols across different network layers.
+Physical and operational constraints hinder the experimental evaluation of Quantum Internet protocols, making simulators essential for controlled and reproducible research. This work presents QuantumNet, an open-source, discrete-event quantum network simulator built on an explicit five-layer architecture. Inspired by classical network models and the architectural principles discussed in informational Quantum Internet documents, this organization promotes modularity and consistency with emerging architectural discussions. Additionally, QuantumNet provides a graphical interface for configuring validated parameters, constructing network topologies, and exporting structured configuration files, expanding its accessibility for research and education. The tool was evaluated through a proof of concept for end-to-end entangled pair reservation and two use cases involving security in quantum repeaters and entanglement purification strategies. The results demonstrate the feasibility of the proposed architecture for experimenting with protocols across different network layers.
 \end{abstract}
      
 \begin{resumo}
-Restrições físicas e operacionais dificultam a avaliação experimental de protocolos da Internet Quântica, tornando os simuladores essenciais para investigações controladas e reprodutíveis. Este trabalho apresenta o QuantumNet, um simulador de redes quânticas de código aberto, orientado a eventos discretos e estruturado em cinco camadas explícitas. Alinhada aos modelos clássicos de redes e às RFCs informativas da Internet Quântica, essa arquitetura promove modularidade e aderência às diretrizes arquiteturais emergentes. Além disso, o QuantumNet oferece uma interface gráfica para configurar parâmetros validados, construir topologias de rede e exportar arquivos estruturados de configuração, ampliando sua acessibilidade para pesquisa e ensino. A ferramenta foi avaliada por meio de uma prova de conceito de reserva de pares entrelaçados fim a fim e de dois casos de uso envolvendo segurança em repetidores quânticos e estratégias de purificação de entrelaçamento. Os resultados demonstram a viabilidade da arquitetura proposta para a experimentação de protocolos em diferentes camadas da rede.
+Restrições físicas e operacionais dificultam a avaliação experimental de protocolos da Internet Quântica, tornando os simuladores essenciais para investigações controladas e reprodutíveis. Este trabalho apresenta o QuantumNet, um simulador de redes quânticas de código aberto, orientado a eventos discretos e estruturado em cinco camadas explícitas. Inspirada nos modelos clássicos de redes e nos princípios arquiteturais discutidos nos documentos informativos da Internet Quântica, essa arquitetura promove modularidade e consonância com as diretrizes arquiteturais emergentes. Além disso, o QuantumNet oferece uma interface gráfica para configurar parâmetros validados, construir topologias de rede e exportar arquivos estruturados de configuração, ampliando sua acessibilidade para pesquisa e ensino. A ferramenta foi avaliada por meio de uma prova de conceito de reserva de pares entrelaçados fim a fim e de dois casos de uso envolvendo segurança em repetidores quânticos e estratégias de purificação de entrelaçamento. Os resultados demonstram a viabilidade da arquitetura proposta para a experimentação de protocolos em diferentes camadas da rede.
 \end{resumo}
 
 
@@ -144,7 +149,7 @@ A Tabela \ref{tab:comparativo_arquitetura} sintetiza o comparativo arquitetural 
         \hline
         \textbf{Simulador} & \textbf{Motor Temporal} & \textbf{Representação Quântica} & \textbf{Organização Arquitetural} & \textbf{Relação com o QIRG} & \textbf{Protocolos Nativos} \\ \hline
         NetSquid & Eventos discretos via PyDynAA & Vetores ket, matrizes de densidade, estabilizadores e estados de grafo & Componentes físicos e protocolos assíncronos sem pilha fixa & Não explicitada & Primitivas de enlace e troca customizáveis \\
-        SeQUeNCe & Eventos discretos em picossegundos & Notação bra-ket e matrizes de densidade & Cinco módulos funcionais com comunicação cruzada & Parcial sem camada de transporte & Barrett-Kok, purificação BBPSSW, troca e reserva \\
+        SeQUeNCe & Eventos discretos em picossegundos & Notação bra-ket e matrizes de densidade & Cinco módulos funcionais com comunicação cruzada & Sem separação explícita em planos & Barrett-Kok, purificação BBPSSW, troca e reserva \\
         QuISP & Eventos discretos via OMNeT++ & Base de erros de Pauli e estados de grafo & Conjuntos distribuídos de regras em componentes & Arquitetura própria em regras & Geração, purificação, troca e tomografia \\
         QuNetSim & Tempo real por linhas de execução & Motores externos EQSN, ProjectQ e CQC & Pilha OSI parcial com três camadas superiores & Divergente em controle e enlace & Teletransporte, codificação superdensa, GHZ e roteamento \\
         \textbf{QuantumNet} & Eventos discretos por ciclos virtuais & Fidelidade escalar e decoerência analítica sob demanda & Pilha explícita completa em cinco camadas & Inspirada nos princípios e três planos do QIRG & \textit{Heralding}, purificação, troca, roteamento e teletransporte \\ \hline
@@ -214,18 +219,18 @@ Além da pilha de protocolos, a arquitetura apoia-se em cinco módulos estrutura
 
 \textbf{Módulo de Configuração}: centraliza os parâmetros que definem cada instância de simulação, estabelecendo tipos de nós, modelos e probabilidades de erro, capacidades de memória, custos operacionais e restrições experimentais. Conforme detalhado na Figura \ref{fig:modulo_configuracao}, o fluxo interno do módulo opera em três etapas encadeadas. Inicialmente, como ilustrado em 1 na figura, as definições do experimento são fornecidas por arquivos estruturados em formato YAML, pela interface gráfica ou por sobrescrita programática em código. Em seguida, no ponto 2 da Figura \ref{fig:modulo_configuracao}, o validador verifica faixas probabilísticas no intervalo $[0, 1]$, garante custos e contagens não negativos, assegura coerência nos modelos de ruído e preenche automaticamente valores padrão para campos omitidos. Por fim, conforme o estágio 3 da figura, os dados validados são mapeados para a classe tipada \texttt{SimulationConfig}, estruturada em sete grupos funcionais denominados \texttt{decoherence}, \texttt{fidelity}, \texttt{probability}, \texttt{protocol}, \texttt{defaults}, \texttt{costs} e \texttt{topology}.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=1\linewidth]{imgs/modulo_configuracao.pdf}
+    \includegraphics[width=0.92\linewidth]{imgs/modulo_configuracao.pdf}
     \caption{Funcionamento interno do Módulo de Configuração em três etapas, da entrada de parâmetros e validação até a hierarquia tipada \texttt{SimulationConfig}.}
     \label{fig:modulo_configuracao}
 \end{figure}
 
 \textbf{Módulo de Execução}: implementa a dinâmica temporal do ambiente por meio do relógio de simulação orientada a eventos discretos representado pela classe \texttt{Clock}. Conforme ilustrado na Figura \ref{fig:modulo_execucao}, o fluxo de agendamento e avanço temporal organiza-se em três etapas encadeadas. No primeiro passo da figura, identificado em 1, novas operações são inseridas pelo método \texttt{schedule} com atraso não negativo, determinando o ciclo futuro de execução. Na sequência, como representado em 2 na Figura \ref{fig:modulo_execucao}, esses eventos são organizados em uma fila de prioridade do tipo \textit{min-heap} ordenada pelo ciclo de disparo, utilizando um contador sequencial de desempate em ordem de chegada, conhecida como \textit{First-In, First-Out} (FIFO), para eventos agendados no mesmo instante. Por último, conforme mostrado em 3, os métodos \texttt{step} e \texttt{run} avançam o relógio por saltos diretos entre ciclos ativos, ignorando intervalos intermediários ociosos sem comprometer a causalidade cronológica. Complementarmente, o módulo oferece um mecanismo de emissão síncrona de eventos por meio do método \texttt{emit}, que permite às camadas registrar ocorrências operacionais sem alterar o ciclo corrente do relógio. Cada registro emitido é despachado de forma síncrona aos ouvintes cadastrados via \texttt{on}, voltados a tipos específicos de evento, e via \texttt{listen\_all}, mecanismo de inscrição global utilizado pelo coletor de métricas \texttt{MetricsCollector}.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=1\linewidth]{imgs/modulo_execucao.pdf}
+    \includegraphics[width=0.92\linewidth]{imgs/modulo_execucao.pdf}
     \caption{Funcionamento interno do Módulo de Execução centrado na classe \texttt{Clock}, detalhando o agendamento de operações, a fila de prioridade com desempate FIFO e o avanço temporal por saltos discretos.}
     \label{fig:modulo_execucao}
 \end{figure}
@@ -236,9 +241,9 @@ Além da pilha de protocolos, a arquitetura apoia-se em cinco módulos estrutura
 
 \textbf{Módulo Quântico}: modela as primitivas quânticas e a degradação temporal utilizadas pela pilha de protocolos. A entidade \texttt{Qubit} abstrai as unidades de informação alocadas nas memórias locais e suas operações básicas de estado e medição, enquanto \texttt{Epr} representa os pares entrelaçados distribuídos nos canais da rede. Ambas as classes adotam uma representação escalar composta por fidelidade inicial, fidelidade e instante de referência, referência ao relógio e taxa de decoerência, evitando o custo de matrizes de densidade $2^N$. A fidelidade corrente de qubits e pares EPR é avaliada sob demanda segundo $F(t) = F_{\mathrm{base}} \cdot \gamma^{\Delta t}$, em que $F_{\mathrm{base}}$ inicia igual à fidelidade inicial e é redefinida a cada atualização de fidelidade, $\gamma$ é a taxa por ciclo e $\Delta t = t_{\mathrm{atual}} - t_{\mathrm{base}}$. Em complemento, a camada física calcula a partir desses parâmetros o tempo de vida útil, denominado \textit{Time-to-Live} (TTL), e agenda no relógio de eventos o descarte automático dos qubits e pares EPR cuja fidelidade cai abaixo dos respectivos limiares configurados.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=1\linewidth]{imgs/telemetria_metrics.pdf}
+    \includegraphics[width=0.92\linewidth]{imgs/telemetria_metrics.pdf}
     \caption{Funcionamento do subsistema de telemetria centrado na classe \texttt{MetricsCollector}, destacando a escuta síncrona no relógio, a sanitização escalar sem retenção de objetos e a gravação contínua em disco.}
     \label{fig:telemetria_metrics}
 \end{figure}
@@ -292,16 +297,16 @@ A relação entre a topologia e os parâmetros globais é mantida pela referênc
 
 Em redes de repetidores quânticos, a capacidade limitada das memórias locais, a expiração de qubits por decoerência temporal e a necessidade de coordenar operações probabilísticas em múltiplos saltos impõem uma dinâmica acoplada entre todas as camadas da pilha. Antes de explorar cenários especializados de pesquisa, a validação fundamental verifica se o motor de eventos discretos e a arquitetura em cinco camadas do QuantumNet reproduzem dois comportamentos físicos esperados em operação nominal: o equilíbrio dinâmico da população de qubits sob expiração, regeneração e consumo, e a degradação progressiva da fidelidade de pares EPR mantidos em espera. A Figura \ref{fig:topologia_grade} esquematiza o ambiente topológico adotado para essa avaliação.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.80\linewidth]{imgs/topologia_grade.pdf}
+    \includegraphics[width=0.78\linewidth]{imgs/topologia_grade.pdf}
     \caption{Topologia em grade $3 \times 4$ do experimento de validação, destacando Alice no nó 2, Bob no nó 9, a rota ativa pelos repetidores R1 e R2 e o enlace virtual EPR estabelecido fim a fim.}
     \label{fig:topologia_grade}
 \end{figure}
 
 Para essa avaliação, configurou-se uma topologia em grade $3 \times 4$ composta por 12 nós. Cada nó inicia com 10 qubits em memória quântica local e recebe uma regeneração periódica de 5 novos qubits a cada 10 ciclos de relógio para evitar o esgotamento prematuro dos estoques. O cenário designa o nó 2 como origem, denominado Alice, e o nó 9 como destino, denominado Bob, conectando-os pela rota mínima por meio dos repetidores intermediários R1 e R2. A simulação avança estritamente segundo a ordem causal da fila de eventos discretos até que todas as requisições programadas sejam atendidas ou encerradas.
 
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \caption{Parâmetros de simulação e controle experimental adotados na prova de conceito do protocolo NEPR em comparação aos valores padrão da classe \texttt{SimulationConfig}.}
     \label{tab:parametros_nepr}
@@ -332,6 +337,7 @@ Para assegurar a reprodutibilidade experimental e explicitar o comportamento do 
 
 Em relação ao perfil padrão de \texttt{SimulationConfig}, apenas dois grupos são sobrescritos para viabilizar o regime multissalto contínuo: o fator de retenção de fidelidade por ciclo sobe de $0{,}90$ para $0{,}98$, mantendo a retenção por medição em $0{,}99$, e a regeneração periódica é habilitada com 5 novos qubits por nó a cada 10 ciclos. Como o TTL de qubits e pares EPR é calculado analiticamente a partir do limiar de expiração de $0{,}10$ e do fator por ciclo, essa alteração amplia a permanência máxima em memória de 22 para 114 ciclos. Por fim, no controle experimental, a semente aleatória é fixada em 42 para assegurar determinismo, e os resultados apresentados na Figura \ref{fig:resultados_validacao} correspondem a uma única execução completa da simulação contendo 10 requisições sequenciais encadeadas. Dessa forma, os gráficos retratam a trajetória temporal exata e as fidelidades individuais dessa rodada específica, sem cálculo de médias ou agregação estatística entre múltiplas execuções independentes.
 
+\FloatBarrier
 \begin{algorithm}[!htbp]
 \caption{Algoritmo NEPR: Reserva de Pares de Entrelaçamento na Rede}
 \label{alg:nepr}
@@ -443,18 +449,18 @@ Para permitir a verificação direta e reprodutível desse fenômeno na implemen
 
 A execução reprodutível de \texttt{demo\_attack.ipynb} produz dois gráficos experimentais que validam esse comportamento na implementação atual do simulador. Para isolar o efeito da penalização sobre $P_{\mathrm{swap}}$, o notebook preserva os demais parâmetros padrão da Tabela \ref{tab:parametros_nepr}, mas desativa a decoerência definindo os fatores por ciclo e por medição como $1{,}0$, adota 10 pares EPR iniciais por canal e fixa a semente aleatória em 42. Tanto na comparação da Figura \ref{fig:caso_blackhole_comparacao} quanto em cada um dos dez níveis de intensidade avaliados na Figura \ref{fig:caso_blackhole_sensibilidade}, os resultados correspondem a valores agregados sobre um lote de 200 execuções independentes, nas quais cada requisição é processada sobre uma nova instância da rede. Inicialmente, a Figura \ref{fig:caso_blackhole_comparacao} contrasta a operação sobre 200 requisições entre a rede íntegra e a rede com o repetidor R2 comprometido sob intensidade de ataque igual a $0{,}4$. Enquanto a rede íntegra alcança 100\% de atendimento com 200 requisições concluídas e nenhuma falha, a introdução do comportamento malicioso em R2 reduz a taxa de sucesso para 59{,}5\%, resultando em 119 sucessos e 81 falhas sem qualquer alteração topológica explícita.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.88\linewidth]{black_hole_comparacao.png}
+    \includegraphics[width=0.82\linewidth]{black_hole_comparacao.png}
     \caption{Comparação de taxa de sucesso e volume de requisições gerada por \texttt{demo\_attack.ipynb} entre rede íntegra e repetidor R2 malicioso sob intensidade $0{,}4$.}
     \label{fig:caso_blackhole_comparacao}
 \end{figure}
 
 Complementarmente, a Figura \ref{fig:caso_blackhole_sensibilidade} apresenta a análise de sensibilidade gerada pelo mesmo notebook ao variar progressivamente a penalização aplicada a $P_{\mathrm{swap}}$ de $0{,}0$ até $0{,}9$. A curva evidencia uma degradação quase linear da conectividade fim a fim, cuja taxa de sucesso cai de 100{,}0\% para 9{,}0\%, confirmando o impacto direto de falhas maliciosas em repetidores intermediários sobre a operação global da rede.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.76\linewidth]{image.png}
+    \includegraphics[width=0.72\linewidth]{image.png}
     \caption{Análise de sensibilidade gerada por \texttt{demo\_attack.ipynb}, evidenciando a queda da taxa de sucesso em função da intensidade do ataque sobre $P_{\mathrm{swap}}$.}
     \label{fig:caso_blackhole_sensibilidade}
 \end{figure}
