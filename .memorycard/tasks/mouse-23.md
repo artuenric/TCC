@@ -1,10 +1,10 @@
 ---
 id: mouse-23
 title: Avaliar remocao do self.history no coletor de metricas
-status: todo
-position: 1
+status: done
+position: 43
 created_at: 2026-12-12T20:01:33.452-03:00
-updated_at: 2026-12-12T20:01:33.452-03:00
+updated_at: 2026-12-13T17:17:53.192-03:00
 author:
   name: Arthur Henrique
   email: 111461334+artuenric@users.noreply.github.com

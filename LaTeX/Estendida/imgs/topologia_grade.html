@@ -151,21 +151,18 @@
   </g>
 
   <!-- ========================================================= -->
-  <!-- ROTA MÍNIMA ATIVA: ALICE (2) -> R1 (6) -> R2 (5) -> BOB (9) -->
+  <!-- ROTA MÍNIMA ATIVA: ALICE (2) -> REPETIDOR (6) -> BOB (10) -->
   <!-- ========================================================= -->
   <g id="active-route" stroke="#000000" stroke-width="3.2" stroke-linecap="round">
-    <line x1="555" y1="66" x2="555" y2="180" />
-    <line x1="555" y1="180" x2="335" y2="180" />
-    <line x1="335" y1="180" x2="335" y2="294" />
+    <line x1="555" y1="66" x2="555" y2="294" />
   </g>
 
   <!-- ========================================================= -->
-  <!-- ENLACE VIRTUAL EPR FIM A FIM: DIAGONAL TRACEJADA COM PULO -->
-  <!-- Reta de Alice (555,66) a Bob (335,294) cruza y=180 em x=445 -->
+  <!-- ENLACE VIRTUAL EPR FIM A FIM: ARCO TRACEJADO À DIREITA    -->
   <!-- ========================================================= -->
-  <path d="M 533,88.8 L 451.2,173.5 A 9,9 0 0,0 438.8,186.5 L 357,271.2"
+  <path d="M 590,88 C 648,132 648,228 590,272"
         fill="none" stroke="#000000" stroke-width="2.2" stroke-dasharray="6,4" stroke-linecap="round" />
-  <text x="470" y="242" text-anchor="middle" class="route-label">Par EPR fim a fim</text>
+  <text x="624" y="132" text-anchor="start" class="route-label">Par EPR fim a fim</text>
 
   <!-- ========================================================= -->
   <!-- OS 12 NÓS DA GRADE 3x4                                    -->
@@ -189,36 +186,36 @@
     <text x="0" y="-28" text-anchor="middle" class="node-label-neutral">Nó 3</text>
   </g>
 
-  <!-- LINHA 1: Nós 4, 5 (R2), 6 (R1), 7 -->
+  <!-- LINHA 1: Nós 4, 5, 6 (Repetidor), 7 -->
   <g transform="translate(115, 180)">
     <use href="#neutral-node" />
     <text x="0" y="-28" text-anchor="middle" class="node-label-neutral">Nó 4</text>
   </g>
   <g transform="translate(335, 180)">
-    <use href="#repeater-node" />
-    <text x="0" y="-31" text-anchor="middle" class="node-label-active">Repetidor R2 (Nó 5)</text>
+    <use href="#neutral-node" />
+    <text x="0" y="-28" text-anchor="middle" class="node-label-neutral">Nó 5</text>
   </g>
   <g transform="translate(555, 180)">
     <use href="#repeater-node" />
-    <text x="0" y="-31" text-anchor="middle" class="node-label-active">Repetidor R1 (Nó 6)</text>
+    <text x="0" y="-31" text-anchor="middle" class="node-label-active">Repetidor (Nó 6)</text>
   </g>
   <g transform="translate(775, 180)">
     <use href="#neutral-node" />
     <text x="0" y="-28" text-anchor="middle" class="node-label-neutral">Nó 7</text>
   </g>
 
-  <!-- LINHA 2: Nós 8, 9 (Bob), 10, 11 -->
+  <!-- LINHA 2: Nós 8, 9, 10 (Bob), 11 -->
   <g transform="translate(115, 294)">
     <use href="#neutral-node" />
     <text x="0" y="38" text-anchor="middle" class="node-label-neutral">Nó 8</text>
   </g>
   <g transform="translate(335, 294)">
-    <use href="#terminal-node" />
-    <text x="0" y="40" text-anchor="middle" class="node-label-active">Bob (Nó 9)</text>
+    <use href="#neutral-node" />
+    <text x="0" y="38" text-anchor="middle" class="node-label-neutral">Nó 9</text>
   </g>
   <g transform="translate(555, 294)">
-    <use href="#neutral-node" />
-    <text x="0" y="38" text-anchor="middle" class="node-label-neutral">Nó 10</text>
+    <use href="#terminal-node" />
+    <text x="0" y="40" text-anchor="middle" class="node-label-active">Bob (Nó 10)</text>
   </g>
   <g transform="translate(775, 294)">
     <use href="#neutral-node" />

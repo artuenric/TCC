@@ -380,6 +380,17 @@ A model writes for a reader who shares no context, because that fits the widest 
 >
 > I'd rather keep this PR account specific and open a separate ticket for the `MergeService` fix and the backfill. Let me know if that works.
 
+## G. Unhedged certainty
+
+### 27. Categorical assertions without direct evidence
+
+**Watch for:** universal or absolute claims about how systems, users, or markets always behave ("always," "never," "every," "all," "guarantees," "proves," "is essential," "cannot") when no citation or direct experimental proof supports the certainty.
+**Problem:** AI text often states expected or common behaviors as absolute facts. Unless a claim is backed by a specific citation or directly observed in the work's own data, avoid categorical phrasing. Use measured, conditional wording (such as "tends to," "can," "often," or "in many cases") for expected behaviors, and reserve definite statements for cited findings or observed results.
+**Before:**
+> E-commerce platforms cannot understand customer satisfaction without sentiment analysis, which always improves product recommendations.
+**After:**
+> Star ratings alone do not always capture the reasons behind customer satisfaction, so sentiment analysis can help e-commerce platforms extract finer signals for product indexing and recommendation.
+
 ## When not to act
 
 Each pattern describes a default choice, and a person can make any one of them on purpose. Leave a watched phrase alone inside a quotation, a title, a proper name, or a passage that discusses the phrase rather than uses it. Salutations and sign-offs on a letter or comment predate chatbots. Text written before November 30, 2022 is not AI-written. People who judge by feel do little better than chance, and human writing keeps absorbing AI habits, so several tells together are the safeguard.
