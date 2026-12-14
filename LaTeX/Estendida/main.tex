@@ -338,7 +338,7 @@ Para assegurar a reprodutibilidade experimental e explicitar o comportamento do 
 Em relação ao perfil padrão de \texttt{SimulationConfig}, apenas dois grupos são sobrescritos para viabilizar o regime multissalto contínuo: o fator de retenção de fidelidade por ciclo sobe de $0{,}90$ para $0{,}98$, mantendo a retenção por medição em $0{,}99$, e a regeneração periódica é habilitada com 5 novos qubits por nó a cada 10 ciclos. Como o TTL de qubits e pares EPR é calculado analiticamente a partir do limiar de expiração de $0{,}10$ e do fator por ciclo, essa alteração amplia a permanência máxima em memória de 22 para 114 ciclos. Por fim, no controle experimental, a semente aleatória é fixada em 42 para assegurar determinismo, e os resultados apresentados na Figura \ref{fig:resultados_validacao} correspondem a uma única execução completa da simulação contendo 10 requisições sequenciais encadeadas, sem agregação estatística entre múltiplas rodadas independentes. Nesse arranjo, todas as 10 requisições alcançam o evento de conclusão, embora a quantidade de pares efetivamente medidos varie após o início das expirações por TTL, de modo que a Figura \ref{fig:resultados_validacao}b exibe a fidelidade média por ordem de criação calculada sobre os pares disponíveis em cada posição ($n=10$ no primeiro par, $n=6$ no segundo e $n=4$ no terceiro).
 
 \FloatBarrier
-\begin{algorithm}[!htbp]
+\begin{algorithm}[!ht]
 \caption{Algoritmo NEPR: Reserva de Pares de Entrelaçamento na Rede}
 \label{alg:nepr}
 \footnotesize
