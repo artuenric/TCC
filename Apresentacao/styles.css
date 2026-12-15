@@ -1293,16 +1293,28 @@ body {
 .motivacao-pop-icon {
   opacity: 0;
   transform: translateX(-68px) scale(0.84);
-  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.motivacao-pop-icon.is-step-visible {
-  opacity: 1;
-  transform: translateX(0) scale(1);
+.motivacao-step-panel.is-step-visible .motivacao-pop-icon--first {
+  animation: popFromBehind 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
 }
 
-/* Janelinha de software (Passo 4: Simulador com topologia em malha de 6 nós) */
+.motivacao-step-panel.is-step-visible .motivacao-pop-icon--second {
+  animation: popFromBehind 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.46s forwards;
+}
+
+@keyframes popFromBehind {
+  from {
+    opacity: 0;
+    transform: translateX(-68px) scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Janelinha de software (Passos 3 e 4: Clássico em preto vs Quântico em azul) */
 .soft-window {
   width: 100%;
   max-width: 480px;
@@ -1312,6 +1324,10 @@ body {
   overflow: hidden;
 }
 
+.soft-window--black {
+  border-color: #000000;
+}
+
 .soft-window-bar {
   display: flex;
   align-items: center;
@@ -1319,6 +1335,10 @@ body {
   padding: 10px 14px;
   background: var(--navy-wave);
   color: var(--white);
+}
+
+.soft-window--black .soft-window-bar {
+  background: #000000;
 }
 
 .soft-window-title {
@@ -1351,8 +1371,33 @@ body {
 }
 
 .soft-window-body {
+  position: relative;
   padding: 16px 20px;
   background: var(--ice);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.soft-window--black .soft-window-body {
+  background: #ffffff;
+}
+
+.soft-window-thumbs-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.soft-window-thumbs-badge {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid var(--danger);
   display: flex;
   align-items: center;
   justify-content: center;

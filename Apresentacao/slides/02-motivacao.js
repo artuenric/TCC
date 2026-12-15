@@ -26,19 +26,19 @@ window.DECK_SECTIONS.push(`
                   Testar protocolos e aplicações em hardware quântico real envolve <strong>custo elevado</strong> e <strong>acesso restrito</strong>.
                 </span>
               </li>
-              <li data-step="4">
+              <li data-step="2">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
                   Infraestruturas físicas atuais ainda não viabilizam experimentação contínua em larga escala.
                 </span>
               </li>
-              <li data-step="5">
+              <li data-step="3">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
                   Simuladores de redes clássicas não atendem às restrições e fenômenos da mecânica quântica.
                 </span>
               </li>
-              <li data-step="6">
+              <li data-step="4">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
                   <strong>Simuladores de redes quânticas</strong> tornam-se indispensáveis para validar protocolos e cenários de uso.
@@ -47,8 +47,8 @@ window.DECK_SECTIONS.push(`
             </ul>
 
             <div class="motivacao-visual">
-              <!-- Passos 1 a 3: Computador quântico + ícones finos saindo de trás da imagem -->
-              <div class="motivacao-step-panel" data-step-range="1-3">
+              <!-- Passo 1: Computador quântico + ícones finos saindo automaticamente de trás -->
+              <div class="motivacao-step-panel" data-step-only="1">
                 <div class="motivacao-photo-row">
                   <img
                     class="motivacao-photo"
@@ -56,8 +56,8 @@ window.DECK_SECTIONS.push(`
                     alt="Computador quântico real"
                   />
                   <div class="motivacao-pop-icons">
-                    <!-- Passo 2: Pilha de cédulas (traço fino e sofisticado, sem card) -->
-                    <div class="motivacao-pop-icon" data-step="2" aria-label="Custo elevado">
+                    <!-- Pilha de cédulas -->
+                    <div class="motivacao-pop-icon motivacao-pop-icon--first" aria-label="Custo elevado">
                       <svg width="64" height="64" viewBox="0 0 48 48" fill="none" stroke="#C9181E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="6" y="10" width="32" height="18" rx="3" fill="#FFFFFF" />
                         <rect x="9" y="15" width="32" height="18" rx="3" fill="#FFFFFF" />
@@ -67,8 +67,8 @@ window.DECK_SECTIONS.push(`
                       </svg>
                     </div>
 
-                    <!-- Passo 3: Cadeado (traço fino e sofisticado, sem card) -->
-                    <div class="motivacao-pop-icon" data-step="3" aria-label="Acesso restrito">
+                    <!-- Cadeado -->
+                    <div class="motivacao-pop-icon motivacao-pop-icon--second" aria-label="Acesso restrito">
                       <svg width="64" height="64" viewBox="0 0 48 48" fill="none" stroke="#0F2647" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M16 21v-5a8 8 0 0 1 16 0v5" />
                         <rect x="11" y="21" width="26" height="20" rx="4" fill="#FFFFFF" />
@@ -80,8 +80,8 @@ window.DECK_SECTIONS.push(`
                 </div>
               </div>
 
-              <!-- Passo 4: Bancada óptica QKD (sem subtítulo) -->
-              <div class="motivacao-step-panel" data-step-only="4">
+              <!-- Passo 2: Bancada óptica QKD -->
+              <div class="motivacao-step-panel" data-step-only="2">
                 <img
                   class="motivacao-photo motivacao-photo--wide"
                   src="assets/qkdlab.jpg"
@@ -89,8 +89,73 @@ window.DECK_SECTIONS.push(`
                 />
               </div>
 
-              <!-- Passo 6: Janelinha de software com topologia em malha de 6 nós iguais -->
-              <div class="motivacao-step-panel" data-step-only="6">
+              <!-- Passo 3: Janelinha preta de simulador clássico com mãozinha negativa sobreposta -->
+              <div class="motivacao-step-panel" data-step-only="3">
+                <div class="soft-window soft-window--black" role="img" aria-label="Simulador de redes clássicas incompatível com redes quânticas">
+                  <div class="soft-window-bar">
+                    <span class="soft-window-title">simulador-rede-classica</span>
+                    <div class="soft-window-actions" aria-hidden="true">
+                      <span class="soft-win-btn">
+                        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                          <line x1="2" y1="6" x2="10" y2="6" />
+                        </svg>
+                      </span>
+                      <span class="soft-win-btn">
+                        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4">
+                          <rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1" />
+                        </svg>
+                      </span>
+                      <span class="soft-win-btn soft-win-btn--close">
+                        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                          <line x1="2.5" y1="2.5" x2="9.5" y2="9.5" />
+                          <line x1="9.5" y1="2.5" x2="2.5" y2="9.5" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="soft-window-body">
+                    <svg class="motivacao-svg-scene" viewBox="0 0 420 260" fill="none">
+                      <!-- Enlaces da topologia em malha em preto -->
+                      <g stroke="#000000" stroke-width="2.4" stroke-opacity="0.35">
+                        <line x1="135" y1="44" x2="285" y2="44" />
+                        <line x1="285" y1="44" x2="356" y2="130" />
+                        <line x1="356" y1="130" x2="285" y2="216" />
+                        <line x1="285" y1="216" x2="135" y2="216" />
+                        <line x1="135" y1="216" x2="64" y2="130" />
+                        <line x1="64" y1="130" x2="135" y2="44" />
+                        <line x1="135" y1="44" x2="285" y2="216" />
+                        <line x1="285" y1="44" x2="135" y2="216" />
+                        <line x1="64" y1="130" x2="356" y2="130" />
+                        <line x1="135" y1="44" x2="356" y2="130" />
+                        <line x1="64" y1="130" x2="285" y2="216" />
+                      </g>
+
+                      <!-- 6 nós idênticos em preto sem ícone quântico -->
+                      <g fill="#FFFFFF" stroke="#000000" stroke-width="2.2">
+                        <circle cx="135" cy="44" r="22" />
+                        <circle cx="285" cy="44" r="22" />
+                        <circle cx="356" cy="130" r="22" />
+                        <circle cx="285" cy="216" r="22" />
+                        <circle cx="135" cy="216" r="22" />
+                        <circle cx="64" cy="130" r="22" />
+                      </g>
+                    </svg>
+
+                    <!-- Mãozinha negativa sobreposta no centro da rede -->
+                    <div class="soft-window-thumbs-overlay" aria-hidden="true">
+                      <div class="soft-window-thumbs-badge">
+                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#C9181E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M17 14V2" />
+                          <path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Passo 4: Janelinha azul de simulador quântico com topologia em malha de 6 nós iguais -->
+              <div class="motivacao-step-panel" data-step-only="4">
                 <div class="soft-window" role="img" aria-label="Janela de simulador exibindo topologia em malha com seis nós quânticos idênticos">
                   <div class="soft-window-bar">
                     <span class="soft-window-title">simulador-rede-quantica</span>
@@ -242,19 +307,19 @@ window.DECK_SECTIONS.push(`
               <li data-step="2">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  A <span class="rfc-code">RFC 9340</span> estabelece os princípios arquiteturais da rede, com destaque para a separação explícita entre planos de dados e controle.
+                  A <span class="rfc-code">RFC 9340</span> define os princípios arquiteturais, propondo uma estrutura em camadas inspirada no modelo clássico OSI e a separação entre planos de dados e controle.
                 </span>
               </li>
               <li data-step="3">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  A <span class="rfc-code">RFC 9583</span> sistematiza requisitos, casos de uso e cenários de aplicação para orientar o desenvolvimento de soluções.
+                  A <span class="rfc-code">RFC 9583</span> sistematiza os cenários de aplicação e requisitos da Internet Quântica para orientar o desenvolvimento de soluções.
                 </span>
               </li>
               <li data-step="4">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  Essa organização arquitetural em níveis e planos permite que protocolos evoluam de forma modular e independente.
+                  Essa padronização já em curso reflete o amadurecimento atual da área e prepara o caminho para a futura Internet Quântica.
                 </span>
               </li>
             </ul>
