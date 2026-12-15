@@ -966,6 +966,65 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Slide 1: Agenda */
+.agenda-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  align-self: center;
+}
+
+.agenda-item {
+  appearance: none;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.agenda-item:hover {
+  transform: translateX(6px);
+}
+
+.agenda-item:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 4px;
+}
+
+.agenda-page {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cobalt);
+  color: var(--white);
+  font-family: "Poppins", sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.agenda-title {
+  font-family: "Poppins", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
 /* Impressão / Exportação estática para PDF 16:9 */
 @media print {
   @page {

@@ -40,3 +40,4 @@ Este documento define as regras visuais e estruturais para a criação e evoluç
 ## 3. Estilo de Texto
 
 - Respeitar as diretrizes do repositório: não usar travessões (`—` ou `--`) nem parênteses como aposto explicativo.
+- **Subtítulos nos slides:** Só adicionar subtítulo (`p.slide-subtitle`) em um slide quando o usuário solicitar explicitamente. Nem todo slide precisa de subtítulo.

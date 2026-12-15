@@ -34,6 +34,22 @@
     }
   });
 
+  // Sincroniza os números de página e a navegação clicável da Agenda
+  document.querySelectorAll(".agenda-item[data-target-stage]").forEach((item) => {
+    const stageName = item.getAttribute("data-target-stage");
+    const targetIdx = slides.findIndex(
+      (slide) => slide.getAttribute("data-stage") === stageName
+    );
+    if (targetIdx === -1) return;
+
+    const pageEl = item.querySelector("[data-agenda-page]");
+    if (pageEl) {
+      pageEl.textContent = String(targetIdx + 1);
+    }
+
+    item.addEventListener("click", () => goTo(targetIdx));
+  });
+
   function scaleStage() {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
