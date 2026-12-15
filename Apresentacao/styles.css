@@ -1441,6 +1441,160 @@ body {
   color: var(--cobalt);
 }
 
+/* Slide 7 e 8: Fundamentos (Layout esquerda texto + direita visual exclusivo) */
+.fund-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 44px;
+  width: 100%;
+  align-items: center;
+}
+
+.fund-bullets {
+  gap: 22px;
+}
+
+.fund-bullets li {
+  font-size: 21px;
+  line-height: 1.44;
+}
+
+.fund-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 410px;
+  width: 100%;
+}
+
+.fund-step-panel {
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.fund-svg {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+}
+
+/* Slide 9: Comparativo animado Clássico vs Quântico */
+.cvq-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cvq-svg {
+  width: 100%;
+  max-width: 1120px;
+  height: auto;
+  max-height: 540px;
+}
+
+/* Slide 10: Justificativa - Tabela Comparativa */
+.just-table-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.just-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border: 2px solid var(--cobalt);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 16.5px;
+  line-height: 1.35;
+}
+
+.just-table thead th {
+  background: var(--navy-wave);
+  color: var(--white);
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+  padding: 14px 16px;
+}
+
+.just-table tbody td {
+  padding: 14px 16px;
+  color: var(--ink);
+  border-top: 1px solid rgba(22, 73, 196, 0.18);
+  vertical-align: middle;
+}
+
+.just-table tbody td:first-child {
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.just-table tbody tr.just-row-qnet {
+  background: rgba(22, 73, 196, 0.09);
+}
+
+.just-table tbody tr.just-row-qnet td {
+  border-top: 2px solid var(--cobalt);
+  font-weight: 600;
+}
+
+.just-table tbody tr.just-row-qnet td:first-child {
+  color: var(--cobalt);
+  font-weight: 800;
+}
+
+.just-mark-ok {
+  color: var(--success);
+  font-weight: 800;
+}
+
+.just-mark-no {
+  color: var(--danger);
+  font-weight: 800;
+}
+
+/* Slide 11: Lacuna e Posicionamento */
+.lacuna-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 44px;
+  width: 100%;
+  align-items: center;
+}
+
+.lacuna-bullets {
+  gap: 22px;
+}
+
+.lacuna-bullets li {
+  font-size: 20.5px;
+  line-height: 1.44;
+}
+
+.lacuna-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.lacuna-svg {
+  width: 100%;
+  max-width: 470px;
+  height: auto;
+}
+
 /* Animação de revelação progressiva por etapas (data-step e data-step-only) */
 .slide [data-step] {
   opacity: 0;
