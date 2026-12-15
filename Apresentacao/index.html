@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuantumNet — Apresentação TCC (Modelo 6 Etapas)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="deck-viewport">
+    <main class="deck-stage" id="deck-stage" aria-live="polite">
+
+      <!-- =========================================================
+           SLIDE 1: CONTEXTO
+           ========================================================= -->
+      <section class="slide slide--light is-active" data-stage="Contexto">
+        <svg class="wave-decor" viewBox="0 0 440 220" fill="none" aria-hidden="true">
+          <path d="M90 220C140 150 205 125 270 145C335 165 375 95 440 70V220H90Z" fill="#7A9CE0" fill-opacity="0.35" />
+          <path d="M165 220C215 168 275 155 330 170C380 183 410 135 440 115V220H165Z" fill="#1649C4" fill-opacity="0.88" />
+          <path d="M250 220C295 188 345 185 385 194C415 200 430 175 440 165V220H250Z" fill="#0F2647" />
+        </svg>
+
+        <header class="slide-header">
+          <div class="slide-title-group">
+            <h1 class="slide-title">Contexto</h1>
+            <p class="slide-subtitle">
+              A transição para redes quânticas interconectadas e a padronização da futura Internet Quântica
+            </p>
+          </div>
+          <span class="stage-pill">1 / 6 · Contexto</span>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-asymmetric">
+            <div>
+              <div class="context-pillars">
+                <div class="pillar-row">
+                  <div class="pillar-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <rect x="3" y="11" width="18" height="10" rx="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="pillar-title">Distribuição Quântica de Chaves</div>
+                    <div class="pillar-desc">
+                      Comunicação segura baseada em princípios físicos fundamentais, com detecção intrínseca de interceptação.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pillar-row">
+                  <div class="pillar-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <circle cx="6" cy="6" r="3" />
+                      <circle cx="18" cy="6" r="3" />
+                      <circle cx="12" cy="18" r="3" />
+                      <path d="M8.5 7.5 11 15M15.5 7.5 13 15M9 6h6" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="pillar-title">Computação Quântica Distribuída</div>
+                    <div class="pillar-desc">
+                      Interconexão de processadores heterogêneos e geograficamente dispersos para ampliar capacidade computacional.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pillar-row">
+                  <div class="pillar-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <circle cx="12" cy="12" r="9" />
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="pillar-title">Sensoriamento de Alta Precisão</div>
+                    <div class="pillar-desc">
+                      Sincronização de relógios atômicos e redes de sensores entrelaçados com sensibilidade superior à clássica.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rfc-strip">
+                <span class="rfc-badge">IRTF · QIRG</span>
+                <span>Diretrizes arquiteturais nas RFCs 9340 e 9583 para separação de planos e camadas.</span>
+              </div>
+            </div>
+
+            <div class="panel" style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="panel-heading">Ecossistema da Internet Quântica</div>
+              <svg viewBox="0 0 540 330" width="100%" height="auto" role="img" aria-label="Diagrama de rede quântica com nós terminais, repetidores e plano de controle">
+                <rect x="0" y="0" width="540" height="330" rx="12" fill="#F2F4F8" />
+                <!-- Plano de Controle -->
+                <rect x="135" y="18" width="270" height="54" rx="10" fill="#0F2647" />
+                <text x="270" y="41" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="14" font-weight="700">Plano de Controle e Arquitetura</text>
+                <text x="270" y="59" text-anchor="middle" fill="#7A9CE0" font-family="JetBrains Mono, monospace" font-size="11">QIRG · RFC 9340 / RFC 9583</text>
+
+                <!-- Linhas de controle -->
+                <line x1="185" y1="72" x2="185" y2="155" stroke="#7A9CE0" stroke-width="2" stroke-dasharray="5 4" />
+                <line x1="355" y1="72" x2="355" y2="155" stroke="#7A9CE0" stroke-width="2" stroke-dasharray="5 4" />
+                <line x1="270" y1="72" x2="270" y2="235" stroke="#7A9CE0" stroke-width="2" stroke-dasharray="5 4" />
+
+                <!-- Enlaces Ópticos -->
+                <line x1="78" y1="185" x2="185" y2="185" stroke="#1649C4" stroke-width="4" />
+                <line x1="185" y1="185" x2="355" y2="185" stroke="#1649C4" stroke-width="4" />
+                <line x1="355" y1="185" x2="462" y2="185" stroke="#1649C4" stroke-width="4" />
+                <line x1="185" y1="185" x2="270" y2="265" stroke="#4B72C4" stroke-width="3" />
+                <line x1="355" y1="185" x2="270" y2="265" stroke="#4B72C4" stroke-width="3" />
+
+                <!-- Nós Terminais -->
+                <circle cx="78" cy="185" r="32" fill="#FFFFFF" stroke="#1649C4" stroke-width="4" />
+                <text x="78" y="182" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="13" font-weight="800">Nó A</text>
+                <text x="78" y="198" text-anchor="middle" fill="#475569" font-family="Poppins, sans-serif" font-size="10">Aplicação</text>
+
+                <circle cx="462" cy="185" r="32" fill="#FFFFFF" stroke="#1649C4" stroke-width="4" />
+                <text x="462" y="182" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="13" font-weight="800">Nó B</text>
+                <text x="462" y="198" text-anchor="middle" fill="#475569" font-family="Poppins, sans-serif" font-size="10">Aplicação</text>
+
+                <!-- Repetidores -->
+                <circle cx="185" cy="185" r="26" fill="#1649C4" />
+                <text x="185" y="189" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="13" font-weight="700">R1</text>
+
+                <circle cx="355" cy="185" r="26" fill="#1649C4" />
+                <text x="355" y="189" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="13" font-weight="700">R2</text>
+
+                <circle cx="270" cy="265" r="24" fill="#4B72C4" />
+                <text x="270" y="269" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="13" font-weight="700">R3</text>
+
+                <!-- Legenda -->
+                <rect x="20" y="294" width="500" height="24" rx="6" fill="#FFFFFF" />
+                <circle cx="42" cy="306" r="5" fill="#1649C4" />
+                <text x="54" y="310" fill="#334155" font-family="Poppins, sans-serif" font-size="11.5" font-weight="600">Repetidores Quânticos</text>
+                <line x1="205" y1="306" x2="230" y2="306" stroke="#1649C4" stroke-width="3.5" />
+                <text x="238" y="310" fill="#334155" font-family="Poppins, sans-serif" font-size="11.5" font-weight="600">Enlace EPR Óptico</text>
+                <line x1="365" y1="306" x2="390" y2="306" stroke="#7A9CE0" stroke-width="2" stroke-dasharray="4 3" />
+                <text x="398" y="310" fill="#334155" font-family="Poppins, sans-serif" font-size="11.5" font-weight="600">Sinalização Clássica</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 2: MOTIVAÇÃO
+           ========================================================= -->
+      <section class="slide slide--white" data-stage="Motivação">
+        <header class="slide-header">
+          <div class="slide-title-group">
+            <h1 class="slide-title">Motivação</h1>
+            <p class="slide-subtitle">
+              Por que experimentar protocolos quânticos em hardware real ainda é inviável na maior parte das pesquisas
+            </p>
+          </div>
+          <span class="stage-pill">2 / 6 · Motivação</span>
+        </header>
+
+        <div class="slide-body" style="flex-direction: column; justify-content: center; gap: 18px;">
+          <div class="grid-3">
+            <article class="barrier-card">
+              <div class="barrier-visual">
+                <svg viewBox="0 0 220 90" width="100%" height="90" aria-hidden="true">
+                  <circle cx="52" cy="45" r="24" fill="#1649C4" fill-opacity="0.14" stroke="#1649C4" stroke-width="2.5" />
+                  <text x="52" y="50" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">|ψ⟩</text>
+                  <path d="M88 45h38" stroke="#475569" stroke-width="2.5" />
+                  <polygon points="124,39 135,45 124,51" fill="#475569" />
+                  <circle cx="168" cy="45" r="24" fill="#C9181E" fill-opacity="0.1" stroke="#C9181E" stroke-width="2.5" stroke-dasharray="4 3" />
+                  <text x="168" y="50" text-anchor="middle" fill="#C9181E" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">|ψ⟩⊗|ψ⟩</text>
+                  <line x1="149" y1="26" x2="187" y2="64" stroke="#C9181E" stroke-width="3" />
+                </svg>
+              </div>
+              <h3 class="barrier-title">Teorema da Não-Clonagem</h3>
+              <p class="barrier-text">
+                Um estado quântico arbitrário e desconhecido não pode ser copiado. Medir o sinal destrói a superposição e impede a regeneração direta.
+              </p>
+            </article>
+
+            <article class="barrier-card">
+              <div class="barrier-visual">
+                <svg viewBox="0 0 220 90" width="100%" height="90" aria-hidden="true">
+                  <line x1="25" y1="72" x2="195" y2="72" stroke="#94A3B8" stroke-width="1.5" />
+                  <line x1="25" y1="15" x2="25" y2="72" stroke="#94A3B8" stroke-width="1.5" />
+                  <path d="M27 18 Q 62 22, 95 48 T 192 68" fill="none" stroke="#C9181E" stroke-width="3.5" />
+                  <text x="115" y="28" fill="#C9181E" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">e^(-αL)</text>
+                  <text x="192" y="84" text-anchor="end" fill="#475569" font-family="Poppins, sans-serif" font-size="10.5">Distância</text>
+                </svg>
+              </div>
+              <h3 class="barrier-title">Atenuação Exponencial</h3>
+              <p class="barrier-text">
+                Fótons transmitidos em fibras ópticas sofrem perda exponencial com a distância, limitando enlaces diretos sem repetição intermediária.
+              </p>
+            </article>
+
+            <article class="barrier-card">
+              <div class="barrier-visual">
+                <svg viewBox="0 0 220 90" width="100%" height="90" aria-hidden="true">
+                  <circle cx="52" cy="45" r="20" fill="#1649C4" />
+                  <text x="52" y="49" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">F=1.0</text>
+                  <path d="M80 45h56" stroke="#F47A1F" stroke-width="2.5" stroke-dasharray="4 3" />
+                  <circle cx="108" cy="45" r="14" fill="#FFFFFF" stroke="#F47A1F" stroke-width="2.5" />
+                  <path d="M108 38v7l5 3" stroke="#F47A1F" stroke-width="2" fill="none" />
+                  <circle cx="166" cy="45" r="20" fill="#F47A1F" fill-opacity="0.2" stroke="#F47A1F" stroke-width="2.5" />
+                  <text x="166" y="49" text-anchor="middle" fill="#B45309" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">F↓</text>
+                </svg>
+              </div>
+              <h3 class="barrier-title">Decoerência e Ruído</h3>
+              <p class="barrier-text">
+                Memórias quânticas perdem fidelidade rapidamente com o tempo de retenção e com interações ambientais, exigindo coordenação precisa.
+              </p>
+            </article>
+          </div>
+
+          <div class="motivation-footer-banner">
+            <div>
+              <strong>Papel central dos simuladores computacionais</strong>
+              <p style="margin-top: 3px; font-size: 14.5px; color: rgba(255,255,255,0.9);">
+                Bancadas ópticas possuem custo elevado e disponibilidade restrita. A simulação viabiliza validar topologias, protocolos e métricas antes do hardware.
+              </p>
+            </div>
+            <span class="rfc-badge" style="background: #0F2647; white-space: nowrap;">Ambiente Controlado &amp; Reprodutível</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 3: FUNDAMENTOS
+           ========================================================= -->
+      <section class="slide slide--light" data-stage="Fundamentos">
+        <header class="slide-header">
+          <div class="slide-title-group">
+            <h1 class="slide-title">Fundamentos</h1>
+            <p class="slide-subtitle">
+              Diferença operacional entre amplificação clássica e repetidores quânticos baseados em entrelaçamento
+            </p>
+          </div>
+          <span class="stage-pill">3 / 6 · Fundamentos</span>
+        </header>
+
+        <div class="slide-body" style="align-items: center;">
+          <div class="comparison-stack">
+            <!-- Linha Clássica -->
+            <div class="comparison-row">
+              <div class="comparison-label">
+                <span class="tag-classic">A · Rede Clássica</span>
+                <strong style="font-size: 18px; color: var(--ink);">Amplificação Direta</strong>
+                <span style="font-size: 13.5px; color: var(--ink-muted); line-height: 1.4;">
+                  O amplificador óptico regenera o pulso luminoso atenuado sem destruir a informação.
+                </span>
+              </div>
+              <svg viewBox="0 0 840 120" width="100%" height="120" role="img" aria-label="Amplificação clássica em fibra óptica">
+                <rect x="10" y="16" width="130" height="84" rx="10" fill="#F2F4F8" stroke="#94A3B8" stroke-width="2" />
+                <text x="75" y="54" text-anchor="middle" fill="#0F172A" font-family="Poppins, sans-serif" font-size="14" font-weight="700">Transmissor A</text>
+                <text x="75" y="74" text-anchor="middle" fill="#475569" font-family="Poppins, sans-serif" font-size="11.5">Pulso de luz</text>
+
+                <line x1="140" y1="58" x2="345" y2="58" stroke="#475569" stroke-width="4" />
+                <text x="242" y="42" text-anchor="middle" fill="#64748B" font-family="Poppins, sans-serif" font-size="12">Atenuação na fibra</text>
+
+                <polygon points="345,24 445,58 345,92" fill="#4B72C4" />
+                <text x="383" y="62" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="12" font-weight="700">Amp.</text>
+                <text x="395" y="110" text-anchor="middle" fill="#475569" font-family="Poppins, sans-serif" font-size="11">Ganho coerente direto</text>
+
+                <line x1="445" y1="58" x2="680" y2="58" stroke="#1649C4" stroke-width="5" />
+                <text x="562" y="42" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="12" font-weight="600">Sinal regenerado</text>
+
+                <rect x="680" y="16" width="145" height="84" rx="10" fill="#F2F4F8" stroke="#1649C4" stroke-width="2" />
+                <text x="752" y="54" text-anchor="middle" fill="#0F172A" font-family="Poppins, sans-serif" font-size="14" font-weight="700">Receptor B</text>
+                <text x="752" y="74" text-anchor="middle" fill="#475569" font-family="Poppins, sans-serif" font-size="11.5">Recepção íntegra</text>
+              </svg>
+            </div>
+
+            <!-- Linha Quântica -->
+            <div class="comparison-row" style="border-color: rgba(22, 73, 196, 0.28);">
+              <div class="comparison-label">
+                <span class="tag-quantum">B · Rede Quântica</span>
+                <strong style="font-size: 18px; color: var(--cobalt);">Repetidor Quântico</strong>
+                <span style="font-size: 13.5px; color: var(--ink-muted); line-height: 1.4;">
+                  Pares EPR locais são purificados e encadeados via <em>entanglement swapping</em> até os extremos.
+                </span>
+              </div>
+              <svg viewBox="0 0 840 165" width="100%" height="165" role="img" aria-label="Repetição quântica com pares EPR, purificação e entanglement swapping">
+                <!-- Enlace EPR fim a fim (arco superior) -->
+                <path d="M75 42 C 260 4, 570 4, 755 42" fill="none" stroke="#119949" stroke-width="3.5" stroke-dasharray="7 5" />
+                <rect x="315" y="4" width="210" height="24" rx="12" fill="#119949" />
+                <text x="420" y="20" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700">Par EPR Fim a Fim (B.4)</text>
+
+                <!-- Nós -->
+                <circle cx="75" cy="90" r="30" fill="#FFFFFF" stroke="#1649C4" stroke-width="3.5" />
+                <text x="75" y="94" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="14" font-weight="800">Alice</text>
+
+                <!-- Enlace local 1 -->
+                <line x1="105" y1="90" x2="345" y2="90" stroke="#1649C4" stroke-width="3.5" />
+                <rect x="175" y="75" width="100" height="28" rx="8" fill="#C2D1F0" />
+                <text x="225" y="93" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">EPR (B.1)</text>
+
+                <!-- Repetidor R1 -->
+                <rect x="345" y="50" width="150" height="80" rx="12" fill="#1649C4" />
+                <text x="420" y="75" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="14" font-weight="800">Repetidor R1</text>
+                <text x="420" y="95" text-anchor="middle" fill="#C2D1F0" font-family="Poppins, sans-serif" font-size="11.5">Purificação (B.2)</text>
+                <text x="420" y="112" text-anchor="middle" fill="#4CE4EE" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700">Swapping Bell (B.3)</text>
+
+                <!-- Enlace local 2 -->
+                <line x1="495" y1="90" x2="725" y2="90" stroke="#1649C4" stroke-width="3.5" />
+                <rect x="560" y="75" width="100" height="28" rx="8" fill="#C2D1F0" />
+                <text x="610" y="93" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">EPR (B.1)</text>
+
+                <circle cx="755" cy="90" r="30" fill="#FFFFFF" stroke="#1649C4" stroke-width="3.5" />
+                <text x="755" y="94" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="14" font-weight="800">Bob</text>
+
+                <!-- Nota inferior -->
+                <text x="420" y="153" text-anchor="middle" fill="#475569" font-family="Poppins, sans-serif" font-size="12">
+                  Correlação projetada sem transmissão física direta de fótons entre Alice e Bob
+                </text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 4: JUSTIFICATIVA
+           ========================================================= -->
+      <section class="slide slide--white" data-stage="Justificativa">
+        <header class="slide-header">
+          <div class="slide-title-group">
+            <h1 class="slide-title">Justificativa</h1>
+            <p class="slide-subtitle">
+              Comparativo entre simuladores consolidados e lacunas que fundamentam o QuantumNet
+            </p>
+          </div>
+          <span class="stage-pill">4 / 6 · Justificativa</span>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-asymmetric" style="grid-template-columns: 1.32fr 1fr; align-items: start;">
+            <div>
+              <table class="sim-table">
+                <thead>
+                  <tr>
+                    <th>Simulador</th>
+                    <th>Execução</th>
+                    <th>Arquitetura</th>
+                    <th>Foco Principal</th>
+                    <th>Aberto</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>NetSquid</strong></td>
+                    <td>Eventos Discretos</td>
+                    <td>Modular</td>
+                    <td>Modelagem física</td>
+                    <td><span class="badge-no">Não</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>SeQUeNCe</strong></td>
+                    <td>Eventos Discretos</td>
+                    <td>Modular</td>
+                    <td>Protocolos</td>
+                    <td><span class="badge-ok">Sim</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>QuISP</strong></td>
+                    <td>Eventos Discretos</td>
+                    <td>Componentes</td>
+                    <td>Protocolos e escala</td>
+                    <td><span class="badge-ok">Sim</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>QuNetSim</strong></td>
+                    <td>Tempo Real</td>
+                    <td>Modular</td>
+                    <td>Protocolos de rede</td>
+                    <td><span class="badge-ok">Sim</span></td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>QuantumNet</td>
+                    <td>Eventos Discretos</td>
+                    <td>5 Camadas</td>
+                    <td>Pilha de protocolos + GUI</td>
+                    <td><span class="badge-ok">Sim</span></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p style="margin-top: 10px; font-size: 13px; color: var(--ink-muted);">
+                Síntese comparativa baseada na literatura analisada na Seção de Trabalhos Relacionados.
+              </p>
+            </div>
+
+            <div class="gap-cards">
+              <div class="gap-item">
+                <h4>1. Lacuna de pilha explícita (QIRG)</h4>
+                <p>
+                  Ferramentas abertas existentes não organizam a simulação em cinco camadas explícitas da Física à Aplicação.
+                </p>
+              </div>
+              <div class="gap-item">
+                <h4>2. Fosso operacional entre abordagens</h4>
+                <p>
+                  Simuladores microscópicos têm alta complexidade de parametrização; ambientes em tempo real abdicam do determinismo temporal.
+                </p>
+              </div>
+              <div class="gap-item">
+                <h4>3. Usabilidade e reprodutibilidade</h4>
+                <p>
+                  Carência de ferramentas Python com interface gráfica integrada, configuração declarativa em YAML/JSON e empacotamento Docker.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 5: PROPOSTA (O SIMULADOR QUANTUMNET)
+           ========================================================= -->
+      <section class="slide slide--periwinkle" data-stage="Proposta">
+        <header class="slide-header">
+          <div class="slide-title-group">
+            <h1 class="slide-title">Proposta: QuantumNet</h1>
+            <p class="slide-subtitle">
+              Arquitetura explícita em cinco camadas sustentada por cinco módulos transversais e interface gráfica
+            </p>
+          </div>
+          <span class="stage-pill">5 / 6 · O Simulador</span>
+        </header>
+
+        <div class="slide-body">
+          <div class="arch-grid">
+            <!-- Esquerda: Pilha de 5 Camadas -->
+            <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+              <div class="panel-heading" style="margin-bottom: 2px;">Pilha de Protocolos (5 Camadas)</div>
+              <div class="stack-column">
+                <div class="layer-bar layer--app">
+                  <span class="layer-name">Aplicação</span>
+                  <span class="layer-desc">QKD, computação distribuída e consumo de recursos fim a fim</span>
+                </div>
+                <div class="layer-bar layer--trans">
+                  <span class="layer-name">Transporte</span>
+                  <span class="layer-desc">Reserva de pares EPR fim a fim e teletransporte quântico</span>
+                </div>
+                <div class="layer-bar layer--net">
+                  <span class="layer-name">Rede</span>
+                  <span class="layer-desc">Roteamento multissalto e orquestração de entanglement swapping</span>
+                </div>
+                <div class="layer-bar layer--link">
+                  <span class="layer-name">Enlace</span>
+                  <span class="layer-desc">Enlaces locais confiáveis (ECHP) e purificação de entrelaçamento</span>
+                </div>
+                <div class="layer-bar layer--phys">
+                  <span class="layer-name">Física</span>
+                  <span class="layer-desc">Qubits, pares EPR, fidelidade escalar e decoerência analítica</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Direita: 5 Módulos Transversais + Stack Tecnológica -->
+            <div class="modules-column">
+              <div>
+                <div class="panel-heading" style="margin-bottom: 10px;">Módulos Estruturais Transversais</div>
+                <div class="modules-list">
+                  <div class="module-chip mod--config">
+                    <strong>Configuração</strong>
+                    <span>Parâmetros de nós, canais e YAML/JSON</span>
+                  </div>
+                  <div class="module-chip mod--exec">
+                    <strong>Execução</strong>
+                    <span>Motor determinístico de eventos discretos</span>
+                  </div>
+                  <div class="module-chip mod--topo">
+                    <strong>Topologia</strong>
+                    <span>Grafos NetworkX e editor visual JSON</span>
+                  </div>
+                  <div class="module-chip mod--ctrl">
+                    <strong>Controle</strong>
+                    <span>Cálculo de rotas e métricas globais</span>
+                  </div>
+                  <div class="module-chip mod--quantum">
+                    <strong>Quântico</strong>
+                    <span>Estados, portas, erros e ciclo de vida</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tech-strip" aria-label="Tecnologias e reprodutibilidade">
+                <span class="tech-badge">Python 3.10</span>
+                <span class="tech-badge">Streamlit GUI</span>
+                <span class="tech-badge">NetworkX</span>
+                <span class="tech-badge">YAML / JSON</span>
+                <span class="tech-badge">Telemetria CSV</span>
+                <span class="tech-badge">Docker</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 6: RESULTADOS
+           ========================================================= -->
+      <section class="slide slide--light" data-stage="Resultados">
+        <header class="slide-header">
+          <div class="slide-title-group">
+            <h1 class="slide-title">Resultados</h1>
+            <p class="slide-subtitle">
+              Validação da pilha completa e dois casos de uso publicados no SBRC 2025
+            </p>
+          </div>
+          <span class="stage-pill">6 / 6 · Resultados</span>
+        </header>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <!-- Card 1: Prova de Conceito -->
+            <article class="result-card">
+              <div>
+                <div class="result-tag">Prova de Conceito</div>
+                <h3 class="result-title">Reserva Fim a Fim em Grade</h3>
+              </div>
+
+              <div class="result-viz">
+                <svg viewBox="0 0 280 180" width="100%" height="180" role="img" aria-label="Topologia em grade 3x4 para reserva fim a fim">
+                  <!-- Grade 3x4 -->
+                  <g stroke="#94A3B8" stroke-width="2">
+                    <line x1="45" y1="35" x2="108" y2="35" /><line x1="108" y1="35" x2="171" y2="35" /><line x1="171" y1="35" x2="234" y2="35" />
+                    <line x1="45" y1="90" x2="108" y2="90" /><line x1="108" y1="90" x2="171" y2="90" /><line x1="171" y1="90" x2="234" y2="90" />
+                    <line x1="45" y1="145" x2="108" y2="145" /><line x1="108" y1="145" x2="171" y2="145" /><line x1="171" y1="145" x2="234" y2="145" />
+                    <line x1="45" y1="35" x2="45" y2="145" /><line x1="108" y1="35" x2="108" y2="145" />
+                    <line x1="171" y1="35" x2="171" y2="145" /><line x1="234" y1="35" x2="234" y2="145" />
+                  </g>
+                  <!-- Rota destacada -->
+                  <polyline points="45,35 108,35 171,35 171,90 234,90 234,145" fill="none" stroke="#1649C4" stroke-width="4.5" />
+                  <!-- Nós -->
+                  <circle cx="45" cy="35" r="10" fill="#119949" />
+                  <circle cx="108" cy="35" r="8" fill="#1649C4" />
+                  <circle cx="171" cy="35" r="8" fill="#1649C4" />
+                  <circle cx="234" cy="35" r="7" fill="#FFFFFF" stroke="#64748B" stroke-width="2" />
+                  <circle cx="45" cy="90" r="7" fill="#FFFFFF" stroke="#64748B" stroke-width="2" />
+                  <circle cx="108" cy="90" r="7" fill="#FFFFFF" stroke="#64748B" stroke-width="2" />
+                  <circle cx="171" cy="90" r="8" fill="#1649C4" />
+                  <circle cx="234" cy="90" r="8" fill="#1649C4" />
+                  <circle cx="45" cy="145" r="7" fill="#FFFFFF" stroke="#64748B" stroke-width="2" />
+                  <circle cx="108" cy="145" r="7" fill="#FFFFFF" stroke="#64748B" stroke-width="2" />
+                  <circle cx="171" cy="145" r="7" fill="#FFFFFF" stroke="#64748B" stroke-width="2" />
+                  <circle cx="234" cy="145" r="10" fill="#119949" />
+                  <text x="45" y="18" text-anchor="middle" fill="#119949" font-family="Poppins, sans-serif" font-size="11" font-weight="800">Origem</text>
+                  <text x="234" y="170" text-anchor="middle" fill="#119949" font-family="Poppins, sans-serif" font-size="11" font-weight="800">Destino</text>
+                </svg>
+              </div>
+
+              <div class="metric-pair">
+                <div class="metric-box">
+                  <div class="val val--blue">5 camadas</div>
+                  <div class="lbl">Integração nominal</div>
+                </div>
+                <div class="metric-box">
+                  <div class="val val--blue">3 × 4</div>
+                  <div class="lbl">Grade multissalto</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Caso de Uso 1 - Black Hole -->
+            <article class="result-card">
+              <div>
+                <div class="result-tag">Caso de Uso 1 · SBRC 2025</div>
+                <h3 class="result-title">Ataque Black Hole em R2</h3>
+              </div>
+
+              <div class="result-viz">
+                <svg viewBox="0 0 280 180" width="100%" height="180" role="img" aria-label="Gráfico de comparação da taxa de sucesso sob ataque Black Hole">
+                  <line x1="36" y1="145" x2="260" y2="145" stroke="#94A3B8" stroke-width="1.5" />
+                  <line x1="36" y1="22" x2="36" y2="145" stroke="#94A3B8" stroke-width="1.5" />
+                  <!-- Barra Rede Integra: 100% -->
+                  <rect x="65" y="30" width="56" height="115" rx="6" fill="#119949" />
+                  <text x="93" y="23" text-anchor="middle" fill="#119949" font-family="Poppins, sans-serif" font-size="13" font-weight="800">100%</text>
+                  <text x="93" y="164" text-anchor="middle" fill="#334155" font-family="Poppins, sans-serif" font-size="11" font-weight="600">Íntegra</text>
+                  <!-- Barra R2 Malicioso: 59,5% -->
+                  <rect x="165" y="76.5" width="56" height="68.5" rx="6" fill="#C9181E" />
+                  <text x="193" y="69" text-anchor="middle" fill="#C9181E" font-family="Poppins, sans-serif" font-size="13" font-weight="800">59,5%</text>
+                  <text x="193" y="164" text-anchor="middle" fill="#334155" font-family="Poppins, sans-serif" font-size="11" font-weight="600">R2 (δ=0,4)</text>
+                </svg>
+              </div>
+
+              <div class="metric-pair">
+                <div class="metric-box">
+                  <div class="val val--danger">59,5%</div>
+                  <div class="lbl">Sucesso com δ=0,4</div>
+                </div>
+                <div class="metric-box">
+                  <div class="val val--danger">9,0%</div>
+                  <div class="lbl">Queda limite em δ=0,9</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3: Caso de Uso 2 - Purificação Híbrida -->
+            <article class="result-card">
+              <div>
+                <div class="result-tag">Caso de Uso 2 · SBRC 2025</div>
+                <h3 class="result-title">Purificação sob Ruído Werner</h3>
+              </div>
+
+              <div class="result-viz">
+                <svg viewBox="0 0 280 180" width="100%" height="180" role="img" aria-label="Comparação entre abordagem estática e agendador híbrido sob ruído de Werner">
+                  <!-- Linha Estática -->
+                  <rect x="16" y="24" width="248" height="58" rx="10" fill="#FFFFFF" stroke="#C9181E" stroke-width="2" />
+                  <text x="28" y="45" fill="#C9181E" font-family="Poppins, sans-serif" font-size="12.5" font-weight="800">Abordagem Estática</text>
+                  <text x="28" y="64" fill="#475569" font-family="Poppins, sans-serif" font-size="11.5">Falha na rodada 1 → 0 pares entregues</text>
+
+                  <!-- Linha Agendador Híbrido -->
+                  <rect x="16" y="98" width="248" height="62" rx="10" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.5" />
+                  <text x="28" y="120" fill="#1649C4" font-family="Poppins, sans-serif" font-size="12.5" font-weight="800">Agendador Híbrido + Reserva</text>
+                  <text x="28" y="139" fill="#0F172A" font-family="Poppins, sans-serif" font-size="11.5">Injeta 4 pares da reserva e conclui</text>
+                  <text x="28" y="153" fill="#119949" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Fidelidade final: 0,926</text>
+                </svg>
+              </div>
+
+              <div class="metric-pair">
+                <div class="metric-box">
+                  <div class="val val--ok">0,926</div>
+                  <div class="lbl">Fidelidade recuperada</div>
+                </div>
+                <div class="metric-box">
+                  <div class="val val--blue">6 pares</div>
+                  <div class="lbl">Pool de contingência</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           BARRA DE NAVEGAÇÃO INFERIOR
+           ========================================================= -->
+      <footer class="deck-footer" aria-label="Controles da apresentação">
+        <nav class="breadcrumb-nav" aria-label="Etapas da apresentação">
+          <button type="button" class="crumb-btn is-active">Contexto</button>
+          <button type="button" class="crumb-btn">Motivação</button>
+          <button type="button" class="crumb-btn">Fundamentos</button>
+          <button type="button" class="crumb-btn">Justificativa</button>
+          <button type="button" class="crumb-btn">Proposta</button>
+          <button type="button" class="crumb-btn">Resultados</button>
+        </nav>
+
+        <div class="deck-controls">
+          <button type="button" class="ctrl-btn" id="btn-prev" aria-label="Slide anterior">← Anterior</button>
+          <span class="slide-counter" id="slide-counter">1 / 6</span>
+          <button type="button" class="ctrl-btn" id="btn-next" aria-label="Próximo slide">Próximo →</button>
+          <button type="button" class="ctrl-btn" id="btn-fullscreen" title="Ativar tela cheia (tecla F)">Tela cheia (F)</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
