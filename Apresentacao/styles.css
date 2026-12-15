@@ -1221,6 +1221,222 @@ body {
   color: var(--ink);
 }
 
+/* Slide 5: Motivação - Parte 1 (Hardware vs Simuladores) */
+.motivacao-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 44px;
+  width: 100%;
+  align-items: center;
+}
+
+.motivacao-bullets {
+  gap: 18px;
+}
+
+.motivacao-bullets li {
+  font-size: 21px;
+  line-height: 1.42;
+}
+
+.motivacao-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 410px;
+  width: 100%;
+}
+
+.motivacao-step-panel {
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.motivacao-photo-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.motivacao-photo {
+  position: relative;
+  z-index: 2;
+  width: 350px;
+  height: 270px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 2px solid var(--cobalt);
+  background: var(--white);
+}
+
+.motivacao-photo--wide {
+  width: 470px;
+  height: 300px;
+}
+
+.motivacao-pop-icons {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.motivacao-pop-icon {
+  opacity: 0;
+  transform: translateX(-68px) scale(0.84);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.motivacao-pop-icon.is-step-visible {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* Janelinha de software (Passo 4: Simulador com topologia em malha de 6 nós) */
+.soft-window {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 14px;
+  border: 2px solid var(--cobalt);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.soft-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--navy-wave);
+  color: var(--white);
+}
+
+.soft-window-title {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.soft-window-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.soft-win-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+}
+
+.soft-win-btn--close {
+  background: rgba(201, 24, 30, 0.85);
+  border-color: rgba(201, 24, 30, 0.95);
+}
+
+.soft-window-body {
+  padding: 16px 20px;
+  background: var(--ice);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.motivacao-svg-scene {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+}
+
+/* Slide 6: Motivação - Parte 2 (QIRG textual sem diagrama) */
+.qirg-text-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 1060px;
+  width: 100%;
+}
+
+.qirg-bullets {
+  gap: 24px;
+}
+
+.qirg-bullets li {
+  font-size: 23px;
+  line-height: 1.45;
+  gap: 16px;
+}
+
+.qirg-bullets .list-dot {
+  width: 11px;
+  height: 11px;
+  margin-top: 10px;
+}
+
+.rfc-code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cobalt);
+}
+
+/* Animação de revelação progressiva por etapas (data-step e data-step-only) */
+.slide [data-step] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.slide [data-step].is-step-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.slide [data-step-only],
+.slide [data-step-range] {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.slide [data-step-only].is-step-visible,
+.slide [data-step-range].is-step-visible {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+  animation: stepOnlyIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stepOnlyIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Impressão / Exportação estática para PDF 16:9 */
 @media print {
   @page {
@@ -1270,5 +1486,17 @@ body {
 
   .deck-footer {
     display: none !important;
+  }
+
+  .slide [data-step] {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+
+  .slide [data-step-only]:last-of-type {
+    display: flex !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
