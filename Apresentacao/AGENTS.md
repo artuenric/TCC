@@ -1,0 +1,42 @@
+# Diretrizes da Apresentação do TCC (`Apresentacao/`)
+
+Este documento define as regras visuais e estruturais para a criação e evolução dos slides em HTML/CSS da defesa do TCC.
+
+---
+
+## 1. Identidade Visual, Paleta e Tipografia
+
+- **Formato:** `16:9` (`1280px × 720px`), com escala automática para tela cheia no navegador e suporte à exportação estática em PDF via `@media print`.
+- **Tipografia:** **Poppins** como fonte principal para títulos, subtítulos e corpo de texto. `JetBrains Mono` deve ser usada apenas para parâmetros técnicos, comandos e valores tabulares.
+- **Padrão Tipográfico (palco `1280px × 720px`):**
+  - Capa: marca `114px` (`900`), título `42px` (`600`), logo UFPA `156px`, logo QuantumNet `108px`
+  - Título de slide (`h1.slide-title`): `60px`, peso `800`
+  - Subtítulo de slide: `26px`, peso `500`
+  - Títulos de blocos, cards e camadas: `21px` a `24px`, peso `700`–`800`
+  - Corpo de texto, bullet points, parágrafos e descrições: `18px` a `22px`, peso `400`–`500`
+  - Conteúdos menores dentro de esquemas, diagramas e rótulos internos: até `19px` (ajustado ao espaço do elemento)
+  - Números de destaque em métricas: `25px`, peso `800`
+- **Paleta de cores:** Seguir a paleta extraída de `apresentacao-salao.pdf`:
+  - Azul cobalto principal: `#1649C4`
+  - Azul pervinca de destaque: `#4B72C4`
+  - Azul marinho das ondas: `#0F2647`
+  - Azul céu das ondas: `#7A9CE0`
+  - Fundo claro padrão: `#F2F4F8` e branco `#FFFFFF`
+  - Cores das 5 camadas e dos 5 módulos conforme definido em `styles.css`.
+- **Proibido texto cinza ou cores acinzentadas:** Todo texto normal (parágrafos, descrições, subtítulos, rótulos) deve ser preto puro (`#000000`) em fundos claros ou branco puro (`#FFFFFF`) em fundos escuros. A hierarquia visual entre títulos, subtítulos e texto normal deve ser feita por tamanho e peso tipográfico, nunca por desbotamento/cinza. Cores de destaque devem permanecer saturadas.
+
+---
+
+## 2. Restrições de Elementos Visuais e Navegação
+
+- **Proibido usar card ou badge com bolinha colorida dentro:** Não utilizar pílulas, selos ou cartões decorativos contendo um ponto colorido lateral (como o padrão `[ • Texto ]`). Para identificação institucional, usar logotipos reais (como `logo-ufpa.png`) ou texto direto bem alinhado.
+- **Proibido usar sombra atrás dos cards:** Não aplicar `box-shadow` em cards, painéis, tabelas ou blocos de conteúdo, salvo quando solicitado explicitamente.
+- **Numeração discreta no canto superior direito:** Exibir apenas o número simples da página (sem card, pílula ou rótulo de seção).
+- **Barra inferior por páginas e auto-ocultação em tela cheia:** A barra inferior exibe quadradinhos numerados (`1`, `2`, `3`, ...) com rolagem horizontal automática para decks extensos. No modo tela cheia, a barra permanece oculta e só aparece quando o mouse se aproxima da borda inferior.
+- **Priorizar conteúdo visual:** Sempre que possível, representar conceitos por meio de diagramas vetoriais (SVG), gráficos comparativos, fluxos e capturas reais do simulador, evitando slides puramente textuais.
+
+---
+
+## 3. Estilo de Texto
+
+- Respeitar as diretrizes do repositório: não usar travessões (`—` ou `--`) nem parênteses como aposto explicativo.

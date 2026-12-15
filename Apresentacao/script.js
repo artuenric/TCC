@@ -1,7 +1,9 @@
 (() => {
+  const viewport = document.querySelector(".deck-viewport");
   const stage = document.getElementById("deck-stage");
   const slides = Array.from(document.querySelectorAll(".slide"));
-  const crumbs = Array.from(document.querySelectorAll(".crumb-btn"));
+  const pageStrip = document.getElementById("page-strip");
+  const footer = document.getElementById("deck-footer");
   const prevBtn = document.getElementById("btn-prev");
   const nextBtn = document.getElementById("btn-next");
   const fsBtn = document.getElementById("btn-fullscreen");
@@ -9,13 +11,41 @@
 
   const SLIDE_W = 1280;
   const SLIDE_H = 720;
+  const BOTTOM_TRIGGER_PX = 84;
   let current = 0;
+
+  // Gera automaticamente um quadradinho numerado para cada slide
+  const pageButtons = slides.map((_, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "page-sq";
+    btn.textContent = String(idx + 1);
+    btn.setAttribute("aria-label", `Ir para página ${idx + 1}`);
+    btn.addEventListener("click", () => goTo(idx));
+    pageStrip.appendChild(btn);
+    return btn;
+  });
+
+  // Numera automaticamente os indicadores no canto superior direito
+  slides.forEach((slide, idx) => {
+    const numEl = slide.querySelector(".page-number");
+    if (numEl) {
+      numEl.textContent = String(idx + 1);
+    }
+  });
 
   function scaleStage() {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const scale = Math.min(vw / SLIDE_W, vh / SLIDE_H);
     stage.style.transform = `scale(${scale})`;
+  }
+
+  function centerActiveSquare(idx) {
+    const btn = pageButtons[idx];
+    if (!btn) return;
+    const targetLeft = btn.offsetLeft - pageStrip.clientWidth / 2 + btn.offsetWidth / 2;
+    pageStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
   }
 
   function goTo(index) {
@@ -26,13 +56,13 @@
       slide.classList.toggle("is-active", i === current);
     });
 
-    crumbs.forEach((crumb, i) => {
-      crumb.classList.toggle("is-active", i === current);
-      crumb.setAttribute("aria-current", i === current ? "step" : "false");
+    pageButtons.forEach((btn, i) => {
+      const active = i === current;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-current", active ? "page" : "false");
     });
 
-    const isDark = slides[current].classList.contains("slide--periwinkle");
-    stage.classList.toggle("is-dark-slide", isDark);
+    centerActiveSquare(current);
 
     counter.textContent = `${current + 1} / ${slides.length}`;
     prevBtn.disabled = current === 0;
@@ -47,13 +77,33 @@
     }
   }
 
+  function syncFullscreenState() {
+    const isFs = Boolean(document.fullscreenElement);
+    viewport.classList.toggle("is-fullscreen", isFs);
+    if (!isFs) {
+      viewport.classList.remove("show-footer");
+    }
+    fsBtn.textContent = isFs ? "Sair tela cheia (F)" : "Tela cheia (F)";
+  }
+
+  document.addEventListener("mousemove", (e) => {
+    if (!document.fullscreenElement) return;
+    const nearBottom = e.clientY >= window.innerHeight - BOTTOM_TRIGGER_PX;
+    const overFooter = footer.matches(":hover");
+    viewport.classList.toggle("show-footer", nearBottom || overFooter);
+  });
+
+  footer.addEventListener("mouseleave", () => {
+    if (document.fullscreenElement) {
+      viewport.classList.remove("show-footer");
+    }
+  });
+
+  document.addEventListener("fullscreenchange", syncFullscreenState);
+
   prevBtn.addEventListener("click", () => goTo(current - 1));
   nextBtn.addEventListener("click", () => goTo(current + 1));
   fsBtn.addEventListener("click", toggleFullscreen);
-
-  crumbs.forEach((btn, idx) => {
-    btn.addEventListener("click", () => goTo(idx));
-  });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
@@ -76,5 +126,6 @@
 
   window.addEventListener("resize", scaleStage);
   scaleStage();
+  syncFullscreenState();
   goTo(0);
 })();
