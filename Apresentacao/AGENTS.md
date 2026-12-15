@@ -31,9 +31,11 @@ Este documento define as regras visuais e estruturais para a criação e evoluç
 
 - **Proibido usar card ou badge com bolinha colorida dentro:** Não utilizar pílulas, selos ou cartões decorativos contendo um ponto colorido lateral (como o padrão `[ • Texto ]`). Para identificação institucional, usar logotipos reais (como `logo-ufpa.png`) ou texto direto bem alinhado.
 - **Proibido usar sombra atrás dos cards:** Não aplicar `box-shadow` em cards, painéis, tabelas ou blocos de conteúdo, salvo quando solicitado explicitamente.
+- **Evitar cards como padrão de layout:** Não utilizar cards para estruturar conteúdo, a menos que o usuário peça explicitamente. O padrão dos slides deve priorizar texto direto em bullet points à esquerda acompanhado de uma representação gráfica limpa à direita (como um ícone, ilustração minimalista ou diagrama), ou uma representação visual ocupando toda a área do slide quando apropriado.
 - **Numeração discreta no canto superior direito:** Exibir apenas o número simples da página (sem card, pílula ou rótulo de seção).
 - **Barra inferior por páginas e auto-ocultação em tela cheia:** A barra inferior exibe quadradinhos numerados (`1`, `2`, `3`, ...) com rolagem horizontal automática para decks extensos. No modo tela cheia, a barra permanece oculta e só aparece quando o mouse se aproxima da borda inferior.
 - **Priorizar conteúdo visual:** Sempre que possível, representar conceitos por meio de diagramas vetoriais (SVG), gráficos comparativos, fluxos e capturas reais do simulador, evitando slides puramente textuais.
+- **Reaproveitamento de imagens da versão estendida:** Quando o usuário solicitar a inclusão ou criação de uma imagem ou diagrama que já exista na versão estendida do TCC, consultar e reaproveitar os arquivos HTML e capturas disponíveis em `LaTeX/Estendida/imgs/` (como `arquitetura_quantumnet.html`, `fluxo_camadas.html`, `ataque_blackhole.html`, `agendamento_purificacao.html`, `telemetria_metrics.html`, entre outros), adaptando-os ao padrão visual dos slides.
 
 ---
 
