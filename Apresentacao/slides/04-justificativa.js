@@ -72,9 +72,9 @@ window.DECK_SECTIONS.push(`
       </section>
 
       <!-- =========================================================
-           SLIDE 11: JUSTIFICATIVA (LACUNA E POSICIONAMENTO)
+           SLIDE 11: JUSTIFICATIVA (ENGENHARIA, USABILIDADE E REPRODUTIBILIDADE)
            ========================================================= -->
-      <section class="slide slide--light" data-stage="Lacuna">
+      <section class="slide slide--white" data-stage="Engenharia">
         <svg class="wave-decor" viewBox="0 0 440 220" fill="none" aria-hidden="true">
           <path d="M90 220C140 150 205 125 270 145C335 165 375 95 440 70V220H90Z" fill="#7A9CE0" fill-opacity="0.35" />
           <path d="M165 220C215 168 275 155 330 170C380 183 410 135 440 115V220H165Z" fill="#1649C4" fill-opacity="0.88" />
@@ -83,9 +83,86 @@ window.DECK_SECTIONS.push(`
 
         <header class="slide-header">
           <div class="slide-title-group">
-            <h1 class="slide-title">Lacuna e Posicionamento</h1>
+            <h1 class="slide-title">Justificativa</h1>
           </div>
           <span class="page-number">11</span>
+        </header>
+
+        <div class="slide-body">
+          <div class="just-table-wrap">
+            <table class="just-table just-table--dense" aria-label="Comparativo de engenharia de software, usabilidade e reprodutibilidade entre os simuladores">
+              <thead>
+                <tr>
+                  <th>Simulador</th>
+                  <th data-step="1">Linguagem e Dependências</th>
+                  <th data-step="2">Licença e Acesso</th>
+                  <th data-step="3">Manutenção</th>
+                  <th data-step="4">Interface Gráfica e Configuração</th>
+                  <th data-step="5">Telemetria e Reprodutibilidade</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>NetSquid</td>
+                  <td data-step="1">Python e Cython sobre PyDynAA em C++</td>
+                  <td data-step="2">Proprietária restrita via PyPI privado</td>
+                  <td data-step="3">Ativa em ciclo fechado</td>
+                  <td data-step="4">Sem interface nativa; scripts ou plataforma externa QNE</td>
+                  <td data-step="5">Coletor de eventos e estatísticas em memória</td>
+                </tr>
+                <tr>
+                  <td>SeQUeNCe</td>
+                  <td data-step="1">Python puro com suporte paralelo</td>
+                  <td data-step="2">Código aberto em repositório público</td>
+                  <td data-step="3">Ativa e contínua</td>
+                  <td data-step="4">Scripts e JSON; interface separada em <code>sequence-gui</code></td>
+                  <td data-step="5">Coleta programática via linha do tempo e JSON</td>
+                </tr>
+                <tr>
+                  <td>QuISP</td>
+                  <td data-step="1">C++, NED e INI sobre OMNeT++</td>
+                  <td data-step="2">Código aberto em repositório público</td>
+                  <td data-step="3">Ativa e contínua</td>
+                  <td data-step="4">Ambiente gráfico desktop do OMNeT++ com NED e INI</td>
+                  <td data-step="5">Vetores e escalares nativos do OMNeT++</td>
+                </tr>
+                <tr>
+                  <td>QuNetSim</td>
+                  <td data-step="1">Python puro com motores externos</td>
+                  <td data-step="2">Código aberto em repositório público</td>
+                  <td data-step="3">Estagnada sem atualizações</td>
+                  <td data-step="4">Sem interface nativa; configuração via scripts Python</td>
+                  <td data-step="5">Logs textuais passo a passo</td>
+                </tr>
+                <tr class="just-row-qnet" data-step="6">
+                  <td>QuantumNet</td>
+                  <td>Python puro e NetworkX</td>
+                  <td>Código aberto em repositório público</td>
+                  <td>Ativa e contínua</td>
+                  <td>Interface web Streamlit integrada com YAML e JSON</td>
+                  <td>Fluxo contínuo CSV e empacotamento Docker</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 12: LACUNAS E TRADE-OFFS
+           ========================================================= -->
+      <section class="slide slide--light" data-stage="Lacunas">
+        <svg class="wave-decor" viewBox="0 0 440 220" fill="none" aria-hidden="true">
+          <path d="M90 220C140 150 205 125 270 145C335 165 375 95 440 70V220H90Z" fill="#7A9CE0" fill-opacity="0.35" />
+          <path d="M165 220C215 168 275 155 330 170C380 183 410 135 440 115V220H165Z" fill="#1649C4" fill-opacity="0.88" />
+          <path d="M250 220C295 188 345 185 385 194C415 200 430 175 440 165V220H250Z" fill="#0F2647" />
+        </svg>
+
+        <header class="slide-header">
+          <div class="slide-title-group">
+            <h1 class="slide-title">Lacunas e Trade-offs</h1>
+          </div>
+          <span class="page-number">12</span>
         </header>
 
         <div class="slide-body">
@@ -100,18 +177,24 @@ window.DECK_SECTIONS.push(`
               <li data-step="2">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  Falta um simulador com separação explícita em cinco camadas, inspirado nas <span class="rfc-code">RFCs 9340</span> e <span class="rfc-code">9583</span> do <strong>QIRG</strong> e com interface acessível.
+                  Entre os simuladores abertos analisados, não se observa separação explícita em cinco camadas inspirada nas <span class="rfc-code">RFCs 9340</span> e <span class="rfc-code">9583</span> do <strong>QIRG</strong> com interface acessível.
                 </span>
               </li>
               <li data-step="3">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  O <strong>QuantumNet</strong> preenche essa lacuna ao unir arquitetura em cinco camadas, inspiração nas RFCs do QIRG e interface gráfica nativa.
+                  <strong>Trade-off deliberado:</strong> o simulador não abrange física microscópica de dispositivos nem correção de erros em larga escala, concentrando-se na experimentação de protocolos.
+                </span>
+              </li>
+              <li data-step="4">
+                <span class="list-dot" aria-hidden="true"></span>
+                <span>
+                  O <strong>QuantumNet</strong> une arquitetura em cinco camadas, inspiração nas RFCs do QIRG e interface gráfica nativa.
                 </span>
               </li>
             </ul>
 
-            <div class="lacuna-visual" data-step="3">
+            <div class="lacuna-visual" data-step="4">
               <svg class="lacuna-svg" viewBox="0 0 440 340" fill="none" role="img" aria-label="Três pilares do QuantumNet: separação em cinco camadas, inspiração nas RFCs do QIRG e interface gráfica">
                 <!-- Pilar 1: Separação em 5 camadas -->
                 <g transform="translate(28, 34)">
