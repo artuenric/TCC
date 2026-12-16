@@ -1209,9 +1209,9 @@ window.DECK_SECTIONS.push(`
       </section>
 
       <!-- =========================================================
-           SLIDE 22: COLETOR DE MÉTRICAS E FLUXO EXPERIMENTAL
+           SLIDE 21: COLETOR DE MÉTRICAS E FLUXO EXPERIMENTAL
            ========================================================= -->
-      <section class="slide slide--light" data-stage="Metricas">
+      <section class="slide slide--white" data-stage="Metricas">
         <svg class="wave-decor" viewBox="0 0 440 220" fill="none" aria-hidden="true">
           <path d="M90 220C140 150 205 125 270 145C335 165 375 95 440 70V220H90Z" fill="#7A9CE0" fill-opacity="0.35" />
           <path d="M165 220C215 168 275 155 330 170C380 183 410 135 440 115V220H165Z" fill="#1649C4" fill-opacity="0.88" />
@@ -1222,72 +1222,130 @@ window.DECK_SECTIONS.push(`
           <div class="slide-title-group">
             <h1 class="slide-title">Coletor de Métricas</h1>
           </div>
-          <span class="page-number">22</span>
+          <span class="page-number">21</span>
         </header>
 
         <div class="slide-body">
-          <div class="prop-layout">
-            <ul class="clean-list prop-bullets">
+          <div class="metrics-stage">
+            <ul class="clean-list metrics-bullets">
               <li data-step="1">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  <strong>Escuta síncrona:</strong> o coletor <code>MetricsCollector</code> inscreve-se no relógio via <code>listen_all</code> e captura eventos emitidos por qualquer camada no ciclo exato.
+                  <strong>Escuta síncrona:</strong> captura eventos das camadas e módulos diretamente pelo relógio via <code>emit</code>.
                 </span>
               </li>
               <li data-step="2">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  <strong>Sanitização escalar:</strong> extrai apenas tipos primitivos e descarta referências a objetos complexos antes de gravar em disco.
+                  <strong>Sanitização escalar:</strong> retém apenas tipos primitivos e descarta referências complexas.
                 </span>
               </li>
               <li data-step="3">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  <strong>Fluxo contínuo em CSV e Docker:</strong> registra ciclo, evento, origem, destino, valor e carga JSON, fechando a esteira reprodutível com contêineres em Python 3.10.
+                  <strong>Saída em planilha (CSV):</strong> grava continuamente ciclo, evento, origem, destino, valor e detalhes.
                 </span>
               </li>
             </ul>
 
-            <div class="prop-visual">
-              <svg class="prop-svg" viewBox="0 0 520 400" fill="none" role="img" aria-label="Pipeline do MetricsCollector em três etapas e esteira experimental completa">
-                <!-- Subsistema MetricsCollector -->
-                <text x="20" y="24" fill="#0F2647" font-family="Poppins, sans-serif" font-size="16" font-weight="800">Pipeline do MetricsCollector</text>
+            <svg class="metrics-svg" viewBox="0 0 960 280" fill="none" role="img" aria-label="Fluxo do Coletor de Métricas: escuta síncrona, conversão para tipos básicos e saída em planilha CSV">
+              <defs>
+                <marker id="metricsArrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#1649C4" />
+                </marker>
+              </defs>
 
-                <g data-step="1">
-                  <rect x="20" y="38" width="480" height="72" rx="10" fill="#FFFFFF" stroke="#C9181E" stroke-width="2.4" />
-                  <text x="40" y="68" fill="#C9181E" font-family="Poppins, sans-serif" font-size="16" font-weight="800">1. Escuta Síncrona no Clock</text>
-                  <text x="40" y="94" fill="#000000" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">camadas.emit()  →  Clock.listen_all()</text>
-                </g>
+              <!-- Etapa 1: Escuta síncrona -->
+              <g data-step="1">
+                <circle cx="28" cy="24" r="13" fill="#1649C4" />
+                <text x="28" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="14" font-weight="800">1</text>
+                <text x="50" y="29.5" fill="#000000" font-family="Poppins, sans-serif" font-size="17" font-weight="800">Escuta síncrona</text>
 
-                <g data-step="2">
-                  <rect x="20" y="128" width="480" height="72" rx="10" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.4" />
-                  <text x="40" y="158" fill="#1649C4" font-family="Poppins, sans-serif" font-size="16" font-weight="800">2. Sanitização Escalar</text>
-                  <text x="40" y="184" fill="#000000" font-family="Poppins, sans-serif" font-size="14" font-weight="500">Filtra tipos primitivos e descarta referências complexas</text>
-                </g>
+                <rect x="16" y="54" width="214" height="72" rx="9" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.4" />
+                <text x="123" y="84" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="14.5" font-weight="800">Pilha de protocolos</text>
+                <text x="123" y="106" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="12.5" font-weight="600">Física à Aplicação</text>
 
-                <g data-step="3">
-                  <rect x="20" y="218" width="480" height="76" rx="10" fill="#1649C4" />
-                  <text x="40" y="248" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="16" font-weight="800">3. Gravação Contínua em Disco</text>
-                  <text x="40" y="274" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">CSV: ciclo · evento · origem · destino · valor · JSON</text>
-                </g>
+                <rect x="16" y="144" width="214" height="72" rx="9" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.4" />
+                <text x="123" y="174" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="14.5" font-weight="800">Módulos estruturais</text>
+                <text x="123" y="196" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="12" font-weight="600">Relógio, Topologia e Quântico</text>
 
-                <!-- Esteira de 4 etapas -->
-                <g data-step="3">
-                  <text x="20" y="324" fill="#0F2647" font-family="Poppins, sans-serif" font-size="15.5" font-weight="800">Esteira Experimental Reprodutível</text>
-                  <rect x="20" y="338" width="108" height="44" rx="8" fill="#F47A1F" />
-                  <text x="74" y="365" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">1. YAML</text>
+                <path d="M 230,90 L 252,90 L 252,180 L 230,180" fill="none" stroke="#1649C4" stroke-width="2.4" />
+                <path d="M 252,135 L 282,135" fill="none" stroke="#1649C4" stroke-width="2.6" marker-end="url(#metricsArrow)" />
 
-                  <rect x="144" y="338" width="108" height="44" rx="8" fill="#782C9B" />
-                  <text x="198" y="365" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">2. JSON</text>
+                <text x="123" y="246" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="13.5" font-weight="600">Captura no ciclo exato</text>
+              </g>
 
-                  <rect x="268" y="338" width="108" height="44" rx="8" fill="#C9181E" />
-                  <text x="322" y="365" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">3. Clock</text>
+              <!-- Etapa 2: Sanitização -->
+              <g data-step="2">
+                <circle cx="302" cy="24" r="13" fill="#1649C4" />
+                <text x="302" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="14" font-weight="800">2</text>
+                <text x="324" y="29.5" fill="#000000" font-family="Poppins, sans-serif" font-size="17" font-weight="800">Sanitização</text>
 
-                  <rect x="392" y="338" width="108" height="44" rx="8" fill="#119949" />
-                  <text x="446" y="365" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">4. CSV</text>
-                </g>
-              </svg>
-            </div>
+                <rect x="290" y="54" width="240" height="162" rx="9" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.4" />
+                <text x="410" y="86" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="16" font-weight="800">Coletor de Métricas</text>
+                <line x1="308" y1="100" x2="512" y2="100" stroke="#C2D1F0" stroke-width="1.6" />
+
+                <path d="M 308,131 L 314,137 L 324,124" fill="none" stroke="#119949" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="334" y="132" fill="#000000" font-family="Poppins, sans-serif" font-size="13.5" font-weight="700">Converte para</text>
+                <text x="334" y="149" fill="#000000" font-family="Poppins, sans-serif" font-size="13.5" font-weight="700">tipos básicos</text>
+
+                <path d="M 309,176 L 321,188 M 321,176 L 309,188" fill="none" stroke="#C9181E" stroke-width="2.5" stroke-linecap="round" />
+                <text x="334" y="187" fill="#000000" font-family="Poppins, sans-serif" font-size="13.5" font-weight="700">Descarta os objetos</text>
+
+                <path d="M 530,135 L 578,135" fill="none" stroke="#1649C4" stroke-width="2.6" marker-end="url(#metricsArrow)" />
+              </g>
+
+              <!-- Etapa 3: Planilha CSV -->
+              <g data-step="3">
+                <circle cx="598" cy="24" r="13" fill="#119949" />
+                <text x="598" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="14" font-weight="800">3</text>
+                <text x="620" y="29.5" fill="#000000" font-family="Poppins, sans-serif" font-size="17" font-weight="800">Planilha CSV</text>
+
+                <!-- Grade de planilha -->
+                <rect x="586" y="54" width="354" height="162" rx="9" fill="#FFFFFF" stroke="#119949" stroke-width="2.4" />
+                <!-- Barra verde superior da planilha -->
+                <path d="M 586,63 A 9,9 0 0,1 595,54 L 931,54 A 9,9 0 0,1 940,63 L 940,88 L 586,88 Z" fill="#119949" />
+                <text x="602" y="76" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="800">metricas.csv</text>
+                <text x="924" y="76" text-anchor="end" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700">Planilha</text>
+
+                <!-- Cabeçalho da tabela -->
+                <rect x="586" y="88" width="354" height="30" fill="#F2F4F8" />
+                <line x1="586" y1="118" x2="940" y2="118" stroke="#94A3B8" stroke-width="1.4" />
+                <!-- Linhas horizontais das células -->
+                <line x1="586" y1="150" x2="940" y2="150" stroke="#CBD5E1" stroke-width="1.2" />
+                <line x1="586" y1="182" x2="940" y2="182" stroke="#CBD5E1" stroke-width="1.2" />
+                <!-- Divisórias verticais das colunas -->
+                <line x1="654" y1="88" x2="654" y2="216" stroke="#CBD5E1" stroke-width="1.2" />
+                <line x1="782" y1="88" x2="782" y2="216" stroke="#CBD5E1" stroke-width="1.2" />
+                <line x1="864" y1="88" x2="864" y2="216" stroke="#CBD5E1" stroke-width="1.2" />
+
+                <!-- Títulos das colunas -->
+                <text x="620" y="108" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="12.5" font-weight="800">ciclo</text>
+                <text x="718" y="108" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="12.5" font-weight="800">evento</text>
+                <text x="823" y="108" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="12.5" font-weight="800">nós</text>
+                <text x="902" y="108" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="12.5" font-weight="800">valor</text>
+
+                <!-- Linha 1 -->
+                <text x="620" y="139" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">0</text>
+                <text x="718" y="139" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">par_epr</text>
+                <text x="823" y="139" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">0 → 1</text>
+                <text x="902" y="139" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">0.95</text>
+
+                <!-- Linha 2 -->
+                <text x="620" y="171" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">1</text>
+                <text x="718" y="171" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">swapping</text>
+                <text x="823" y="171" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">1 → 2</text>
+                <text x="902" y="171" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">0.90</text>
+
+                <!-- Linha 3 -->
+                <text x="620" y="203" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">2</text>
+                <text x="718" y="203" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">teletransp</text>
+                <text x="823" y="203" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">0 → 3</text>
+                <text x="902" y="203" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">0.88</text>
+
+                <text x="763" y="246" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="13.5" font-weight="600">Gravação contínua para análise</text>
+              </g>
+            </svg>
           </div>
         </div>
       </section>
