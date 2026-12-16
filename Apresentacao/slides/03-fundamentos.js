@@ -79,7 +79,6 @@ window.DECK_SECTIONS.push(`
                   <!-- Lado Quântico (Esfera de Bloch) -->
                   <text x="374" y="34" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="20" font-weight="800">Qubit</text>
 
-                  <circle class="q-pulse-ring" cx="374" cy="140" r="62" stroke="#7A9CE0" stroke-width="2" fill="none" />
                   <circle cx="374" cy="140" r="54" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.6" />
                   <ellipse cx="374" cy="140" rx="54" ry="16" stroke="#4B72C4" stroke-width="1.6" stroke-dasharray="4 3" fill="none" />
                   <line x1="374" y1="86" x2="374" y2="194" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 3" />
@@ -106,7 +105,6 @@ window.DECK_SECTIONS.push(`
                   <text x="250" y="34" text-anchor="middle" fill="#C9181E" font-family="Poppins, sans-serif" font-size="20" font-weight="800">Proibição de Cópia Direta</text>
 
                   <!-- Esfera de Bloch -->
-                  <circle class="q-pulse-ring" cx="128" cy="142" r="58" stroke="#7A9CE0" stroke-width="2" fill="none" />
                   <circle cx="128" cy="142" r="50" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.6" />
                   <ellipse cx="128" cy="142" rx="50" ry="15" stroke="#4B72C4" stroke-width="1.6" stroke-dasharray="4 3" fill="none" />
                   <line x1="128" y1="92" x2="128" y2="192" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 3" />
@@ -146,53 +144,74 @@ window.DECK_SECTIONS.push(`
 
               <!-- Passo 3: Decoerência e Ruído -->
               <div class="fund-step-panel" data-step-only="3">
-                <svg class="fund-svg" viewBox="0 0 500 280" fill="none" role="img" aria-label="Degradação progressiva de um qubit por decoerência e ruído ao longo do tempo">
+                <svg class="fund-svg" viewBox="0 0 500 280" fill="none" role="img" aria-label="Animação sutil de um qubit na esfera de Bloch sofrendo decoerência e ruído ao longo do tempo">
                   <text x="250" y="34" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="20" font-weight="800">Decaimento de Fidelidade</text>
 
-                  <!-- Estágio 1: Qubit íntegro -->
-                  <circle class="q-pulse-ring" cx="92" cy="126" r="42" stroke="#7A9CE0" stroke-width="1.8" fill="none" />
-                  <circle cx="92" cy="126" r="34" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.8" />
-                  <ellipse cx="92" cy="126" rx="34" ry="10" stroke="#4B72C4" stroke-width="1.5" stroke-dasharray="3 3" fill="none" />
-                  <circle cx="92" cy="126" r="3" fill="#0F2647" />
-                  <line x1="92" y1="126" x2="112" y2="105" stroke="#1649C4" stroke-width="2.8" stroke-linecap="round" />
-                  <polygon points="116,101 106,104 113,111" fill="#1649C4" />
-                  <text x="92" y="184" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800">F = 1.0</text>
-                  <text x="92" y="204" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="13" font-weight="600">Íntegro</text>
+                  <!-- Esfera de Bloch centralizada à esquerda (r = 78, base em y = 232) -->
+                  <g transform="translate(168, 154)">
+                    <!-- Esfera com transição gradual de cor -->
+                    <circle class="decoh-stroke" cx="0" cy="0" r="78" fill="#FFFFFF" stroke="#1649C4" stroke-width="3" />
+                    <ellipse class="decoh-stroke" cx="0" cy="0" rx="78" ry="22" stroke="#1649C4" stroke-width="1.8" stroke-dasharray="5 4" fill="none" />
+                    <line class="decoh-stroke" x1="0" y1="-78" x2="0" y2="78" stroke="#1649C4" stroke-width="1.6" stroke-dasharray="4 4" />
+                    <circle class="decoh-fill" cx="0" cy="-78" r="3.8" fill="#1649C4" />
+                    <text x="0" y="-88" text-anchor="middle" fill="#0F2647" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">|0⟩</text>
+                    <circle class="decoh-fill" cx="0" cy="78" r="3.8" fill="#1649C4" />
+                    <text x="0" y="96" text-anchor="middle" fill="#0F2647" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">|1⟩</text>
 
-                  <!-- Seta 1 -> 2 -->
-                  <line x1="142" y1="126" x2="196" y2="126" stroke="#000000" stroke-width="2.4" stroke-linecap="round" />
-                  <path d="M 188 120 L 198 126 L 188 132" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                    <!-- Centro e vetor apontando inicialmente para o topo -->
+                    <circle cx="0" cy="0" r="4.5" fill="#0F2647" />
+                    <g class="decoh-vector">
+                      <line class="decoh-stroke" x1="0" y1="0" x2="0" y2="-69" stroke="#1649C4" stroke-width="3.6" stroke-linecap="round" />
+                      <polygon class="decoh-fill" points="0,-78 -7,-65 7,-65" fill="#1649C4" />
+                    </g>
 
-                  <!-- Estágio 2: Qubit sofrendo ruído -->
-                  <circle cx="250" cy="126" r="34" fill="#FFFFFF" stroke="#F47A1F" stroke-width="2.6" stroke-dasharray="10 4" />
-                  <ellipse cx="250" cy="126" rx="33" ry="11" stroke="#F47A1F" stroke-width="1.5" stroke-dasharray="4 4" fill="none" transform="rotate(14 250 126)" />
-                  <circle cx="250" cy="126" r="3" fill="#F47A1F" />
-                  <line x1="250" y1="126" x2="269" y2="118" stroke="#F47A1F" stroke-width="2.5" stroke-linecap="round" />
-                  <!-- Raios de ruído -->
-                  <path d="M 214 84 L 222 94 L 216 98 L 226 108" stroke="#F47A1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M 284 156 L 276 146 L 282 142 L 272 132" stroke="#F47A1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                  <text x="250" y="184" text-anchor="middle" fill="#F47A1F" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800">F ↓</text>
-                  <text x="250" y="204" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="13" font-weight="600">Ruído</text>
+                    <!-- Xizinhos aparecendo e sumindo ao redor e por dentro da esfera -->
+                    <g class="decoh-x-1">
+                      <path d="M -88 32 L -78 42 M -78 32 L -88 42" stroke="#C9181E" stroke-width="2.6" stroke-linecap="round" />
+                    </g>
+                    <g class="decoh-x-2">
+                      <path d="M 76 -54 L 86 -44 M 86 -54 L 76 -44" stroke="#C9181E" stroke-width="2.6" stroke-linecap="round" />
+                    </g>
+                    <g class="decoh-x-3">
+                      <path d="M -38 -28 L -28 -18 M -28 -28 L -38 -18" stroke="#C9181E" stroke-width="2.4" stroke-linecap="round" />
+                    </g>
+                    <g class="decoh-x-4">
+                      <path d="M 28 24 L 38 34 M 38 24 L 28 34" stroke="#C9181E" stroke-width="2.4" stroke-linecap="round" />
+                    </g>
+                    <g class="decoh-x-5">
+                      <path d="M 38 -88 L 47 -79 M 47 -88 L 38 -79" stroke="#C9181E" stroke-width="2.4" stroke-linecap="round" />
+                    </g>
+                  </g>
 
-                  <!-- Seta 2 -> 3 -->
-                  <line x1="302" y1="126" x2="356" y2="126" stroke="#000000" stroke-width="2.4" stroke-linecap="round" />
-                  <path d="M 348 120 L 358 126 L 348 132" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- Reloginho no canto inferior direito do qubit, alinhado pela base (y = 232) -->
+                  <g transform="translate(272, 212)">
+                    <circle cx="0" cy="0" r="20" fill="#FFFFFF" stroke="#0F2647" stroke-width="2.4" />
+                    <line x1="0" y1="-16" x2="0" y2="-13" stroke="#0F2647" stroke-width="2" stroke-linecap="round" />
+                    <line x1="16" y1="0" x2="13" y2="0" stroke="#0F2647" stroke-width="2" stroke-linecap="round" />
+                    <line x1="0" y1="16" x2="0" y2="13" stroke="#0F2647" stroke-width="2" stroke-linecap="round" />
+                    <line x1="-16" y1="0" x2="-13" y2="0" stroke="#0F2647" stroke-width="2" stroke-linecap="round" />
+                    <line class="decoh-clock-hand" x1="0" y1="0" x2="0" y2="-12" stroke="#1649C4" stroke-width="2.6" stroke-linecap="round" />
+                    <circle cx="0" cy="0" r="2.5" fill="#0F2647" />
+                  </g>
 
-                  <!-- Estágio 3: Qubit degradado -->
-                  <circle cx="408" cy="126" r="34" fill="#FFFFFF" stroke="#C9181E" stroke-width="2.6" stroke-dasharray="5 5" />
-                  <path d="M 382 114 Q 395 134, 408 122 T 434 138" stroke="#C9181E" stroke-width="2" fill="none" />
-                  <path d="M 388 142 L 424 108" stroke="#C9181E" stroke-width="2" stroke-dasharray="3 3" />
-                  <!-- Glitch / interferência -->
-                  <path d="M 374 88 L 382 96 M 382 88 L 374 96" stroke="#C9181E" stroke-width="2.2" stroke-linecap="round" />
-                  <path d="M 436 148 L 444 156 M 444 148 L 436 156" stroke="#C9181E" stroke-width="2.2" stroke-linecap="round" />
-                  <path d="M 438 86 L 430 96 L 438 100 L 428 110" stroke="#C9181E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                  <text x="408" y="184" text-anchor="middle" fill="#C9181E" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800">F degrada</text>
-                  <text x="408" y="204" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="13" font-weight="600">Decoerência</text>
+                  <!-- Bullet points à direita surgindo conforme o estado muda -->
+                  <g class="decoh-label-1">
+                    <circle cx="328" cy="100" r="5" fill="#1649C4" />
+                    <text x="342" y="105" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="16" font-weight="800">F = 1.0</text>
+                    <text x="342" y="125" fill="#000000" font-family="Poppins, sans-serif" font-size="14" font-weight="600">Estado íntegro</text>
+                  </g>
 
-                  <!-- Linha do tempo inferior -->
-                  <line x1="60" y1="234" x2="440" y2="234" stroke="#000000" stroke-width="2.2" stroke-linecap="round" />
-                  <path d="M 430 228 L 442 234 L 430 240" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                  <text x="250" y="258" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="15" font-weight="600">Tempo / Ruído ambiental</text>
+                  <g class="decoh-label-2">
+                    <circle cx="328" cy="156" r="5" fill="#F47A1F" />
+                    <text x="342" y="161" fill="#F47A1F" font-family="JetBrains Mono, monospace" font-size="16" font-weight="800">F ↓</text>
+                    <text x="342" y="181" fill="#000000" font-family="Poppins, sans-serif" font-size="14" font-weight="600">Ruído ambiental</text>
+                  </g>
+
+                  <g class="decoh-label-3">
+                    <circle cx="328" cy="212" r="5" fill="#C9181E" />
+                    <text x="342" y="217" fill="#C9181E" font-family="JetBrains Mono, monospace" font-size="16" font-weight="800">F degradada</text>
+                    <text x="342" y="237" fill="#000000" font-family="Poppins, sans-serif" font-size="14" font-weight="600">Decoerência</text>
+                  </g>
                 </svg>
               </div>
             </div>
