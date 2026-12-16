@@ -23,47 +23,47 @@ window.DECK_SECTIONS.push(`
               <thead>
                 <tr>
                   <th>Simulador</th>
-                  <th>Motor Temporal</th>
-                  <th>Organização Arquitetural</th>
-                  <th>Alinhamento QIRG</th>
-                  <th>Interface Gráfica</th>
+                  <th data-step="1">Motor Temporal</th>
+                  <th data-step="2">Organização Arquitetural</th>
+                  <th data-step="3">Relação com o QIRG</th>
+                  <th data-step="4">Interface Gráfica</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>NetSquid</td>
-                  <td><span class="just-mark-ok">✓</span> Eventos discretos (PyDynAA)</td>
-                  <td><span class="just-mark-no">✕</span> Componentes físicos sem pilha fixa</td>
-                  <td><span class="just-mark-no">✕</span> Não explicitado</td>
-                  <td><span class="just-mark-no">✕</span> Externa (QNE) / licença restrita</td>
+                  <td data-step="1">Eventos discretos via PyDynAA</td>
+                  <td data-step="2">Componentes físicos sem pilha fixa</td>
+                  <td data-step="3">Não explicitada</td>
+                  <td data-step="4">Sem interface nativa; scripts ou QNE</td>
                 </tr>
                 <tr>
                   <td>SeQUeNCe</td>
-                  <td><span class="just-mark-ok">✓</span> Eventos discretos (picossegundos)</td>
-                  <td><span class="just-mark-no">✕</span> Módulos com comunicação cruzada</td>
-                  <td><span class="just-mark-no">✕</span> Sem separação em planos</td>
-                  <td><span class="just-mark-no">✕</span> Repositório separado de hardware</td>
+                  <td data-step="1">Eventos discretos em picossegundos</td>
+                  <td data-step="2">Cinco módulos com comunicação cruzada</td>
+                  <td data-step="3">Sem separação explícita em planos</td>
+                  <td data-step="4">Scripts e JSON; GUI separada</td>
                 </tr>
                 <tr>
                   <td>QuISP</td>
-                  <td><span class="just-mark-ok">✓</span> Eventos discretos (OMNeT++)</td>
-                  <td><span class="just-mark-no">✕</span> Conjuntos distribuídos de regras</td>
-                  <td><span class="just-mark-no">✕</span> Arquitetura própria em regras</td>
-                  <td><span class="just-mark-no">✕</span> IDE OMNeT++ acoplada a C++</td>
+                  <td data-step="1">Eventos discretos via OMNeT++</td>
+                  <td data-step="2">Conjuntos distribuídos de regras</td>
+                  <td data-step="3">Arquitetura própria em regras</td>
+                  <td data-step="4">IDE desktop do OMNeT++ com NED e INI</td>
                 </tr>
                 <tr>
                   <td>QuNetSim</td>
-                  <td><span class="just-mark-no">✕</span> Tempo real por threads</td>
-                  <td><span class="just-mark-no">✕</span> Pilha parcial de três camadas</td>
-                  <td><span class="just-mark-no">✕</span> Divergente em controle e enlace</td>
-                  <td><span class="just-mark-no">✕</span> Não possui</td>
+                  <td data-step="1">Tempo real por linhas de execução</td>
+                  <td data-step="2">Pilha parcial de três camadas</td>
+                  <td data-step="3">Divergente em controle e enlace</td>
+                  <td data-step="4">Sem interface nativa; scripts Python</td>
                 </tr>
-                <tr class="just-row-qnet" data-step="1">
+                <tr class="just-row-qnet" data-step="5">
                   <td>QuantumNet</td>
-                  <td><span class="just-mark-ok">✓</span> Eventos discretos por ciclos</td>
-                  <td><span class="just-mark-ok">✓</span> Pilha explícita em cinco camadas</td>
-                  <td><span class="just-mark-ok">✓</span> RFCs 9340 e 9583</td>
-                  <td><span class="just-mark-ok">✓</span> Nativa em Streamlit</td>
+                  <td>Eventos discretos por ciclos virtuais</td>
+                  <td>Pilha explícita em cinco camadas</td>
+                  <td>Planos e RFCs 9340 e 9583 do QIRG</td>
+                  <td>Interface web nativa em Streamlit</td>
                 </tr>
               </tbody>
             </table>
@@ -94,54 +94,62 @@ window.DECK_SECTIONS.push(`
               <li data-step="1">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  As ferramentas existentes priorizam física microscópica de alto custo ou simplificam a dimensão temporal e arquitetural.
+                  As ferramentas existentes priorizam física microscópica de alto custo ou adotam arquiteturas sem uma pilha completa de protocolos.
                 </span>
               </li>
               <li data-step="2">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  Falta um simulador alinhado às <span class="rfc-code">RFCs 9340</span> e <span class="rfc-code">9583</span> e aos <em>drafts</em> multiplano do <strong>QIRG</strong> com execução a eventos discretos e pilha em cinco camadas.
+                  Falta um simulador com separação explícita em cinco camadas, inspirado nas <span class="rfc-code">RFCs 9340</span> e <span class="rfc-code">9583</span> do <strong>QIRG</strong> e com interface acessível.
                 </span>
               </li>
               <li data-step="3">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  O <strong>QuantumNet</strong> preenche essa lacuna ao unir simulação a eventos discretos, arquitetura em cinco camadas e interface gráfica acessível.
+                  O <strong>QuantumNet</strong> preenche essa lacuna ao unir arquitetura em cinco camadas, inspiração nas RFCs do QIRG e interface gráfica nativa.
                 </span>
               </li>
             </ul>
 
             <div class="lacuna-visual" data-step="3">
-              <svg class="lacuna-svg" viewBox="0 0 460 360" fill="none" role="img" aria-label="Convergência de eventos discretos, alinhamento QIRG e interface gráfica no QuantumNet">
-                <!-- Três pilares convergindo para o QuantumNet -->
-                <line x1="120" y1="84" x2="230" y2="210" stroke="#C2D1F0" stroke-width="4.5" />
-                <line x1="340" y1="84" x2="230" y2="210" stroke="#C2D1F0" stroke-width="4.5" />
-                <line x1="230" y1="316" x2="230" y2="210" stroke="#C2D1F0" stroke-width="4.5" />
+              <svg class="lacuna-svg" viewBox="0 0 440 340" fill="none" role="img" aria-label="Três pilares do QuantumNet: separação em cinco camadas, inspiração nas RFCs do QIRG e interface gráfica">
+                <!-- Pilar 1: Separação em 5 camadas -->
+                <g transform="translate(28, 34)">
+                  <rect x="6" y="10" width="44" height="7" rx="3" fill="#1649C4" />
+                  <rect x="6" y="21" width="44" height="7" rx="3" fill="#4B72C4" />
+                  <rect x="6" y="32" width="44" height="7" rx="3" fill="#1649C4" />
+                  <rect x="6" y="43" width="44" height="7" rx="3" fill="#0F2647" />
+                  <rect x="6" y="54" width="44" height="7" rx="3" fill="#7A9CE0" />
+                  <text x="74" y="32" fill="#1649C4" font-family="Poppins, sans-serif" font-size="20" font-weight="800">Separação em 5 Camadas</text>
+                  <text x="74" y="56" fill="#000000" font-family="Poppins, sans-serif" font-size="16" font-weight="500">Da camada física até a aplicação</text>
+                </g>
 
-                <line class="q-link-flow" x1="120" y1="84" x2="230" y2="210" stroke="#1649C4" stroke-width="3.5" />
-                <line class="q-link-flow" x1="340" y1="84" x2="230" y2="210" stroke="#1649C4" stroke-width="3.5" />
-                <line class="q-link-flow" x1="230" y1="316" x2="230" y2="210" stroke="#1649C4" stroke-width="3.5" />
+                <line x1="28" y1="124" x2="412" y2="124" stroke="#7A9CE0" stroke-width="1.4" stroke-dasharray="5 5" />
 
-                <!-- Pilar 1 -->
-                <rect x="26" y="28" width="188" height="64" rx="12" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.8" />
-                <text x="120" y="56" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="15.5" font-weight="800">Eventos Discretos</text>
-                <text x="120" y="76" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="13.5" font-weight="600">Tempo e decoerência</text>
+                <!-- Pilar 2: Inspiração nas RFCs do QIRG -->
+                <g transform="translate(28, 146)">
+                  <rect x="10" y="8" width="36" height="46" rx="5" fill="#FFFFFF" stroke="#0F2647" stroke-width="2.8" />
+                  <line x1="18" y1="22" x2="38" y2="22" stroke="#1649C4" stroke-width="2.6" stroke-linecap="round" />
+                  <line x1="18" y1="32" x2="38" y2="32" stroke="#1649C4" stroke-width="2.6" stroke-linecap="round" />
+                  <line x1="18" y1="42" x2="30" y2="42" stroke="#4B72C4" stroke-width="2.6" stroke-linecap="round" />
+                  <text x="74" y="28" fill="#0F2647" font-family="Poppins, sans-serif" font-size="20" font-weight="800">Inspiração no QIRG</text>
+                  <text x="74" y="52" fill="#000000" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="700">RFC 9340 · RFC 9583</text>
+                </g>
 
-                <!-- Pilar 2 -->
-                <rect x="246" y="28" width="188" height="64" rx="12" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.8" />
-                <text x="340" y="56" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="15.5" font-weight="800">Padrões do QIRG</text>
-                <text x="340" y="76" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">RFC 9340 · RFC 9583</text>
+                <line x1="28" y1="228" x2="412" y2="228" stroke="#7A9CE0" stroke-width="1.4" stroke-dasharray="5 5" />
 
-                <!-- Pilar 3 -->
-                <rect x="130" y="278" width="200" height="64" rx="12" fill="#FFFFFF" stroke="#0F2647" stroke-width="2.8" />
-                <text x="230" y="306" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="15.5" font-weight="800">Interface Gráfica</text>
-                <text x="230" y="326" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="13.5" font-weight="600">Experimentação acessível</text>
-
-                <!-- Núcleo QuantumNet -->
-                <circle class="q-pulse-ring" cx="230" cy="196" r="68" stroke="#4B72C4" stroke-width="2.2" fill="none" />
-                <circle cx="230" cy="196" r="56" fill="#1649C4" />
-                <text x="230" y="192" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="18" font-weight="800">QuantumNet</text>
-                <text x="230" y="214" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="13" font-weight="600">5 Camadas</text>
+                <!-- Pilar 3: Interface Gráfica -->
+                <g transform="translate(28, 250)">
+                  <rect x="6" y="10" width="44" height="38" rx="6" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.8" />
+                  <line x1="6" y1="21" x2="50" y2="21" stroke="#1649C4" stroke-width="2.2" />
+                  <circle cx="14" cy="15.5" r="2" fill="#1649C4" />
+                  <circle cx="21" cy="15.5" r="2" fill="#7A9CE0" />
+                  <rect x="14" y="28" width="12" height="12" rx="2" fill="#119949" />
+                  <line x1="31" y1="31" x2="43" y2="31" stroke="#0F2647" stroke-width="2.4" stroke-linecap="round" />
+                  <line x1="31" y1="38" x2="40" y2="38" stroke="#4B72C4" stroke-width="2.4" stroke-linecap="round" />
+                  <text x="74" y="28" fill="#1649C4" font-family="Poppins, sans-serif" font-size="20" font-weight="800">Interface Gráfica</text>
+                  <text x="74" y="52" fill="#000000" font-family="Poppins, sans-serif" font-size="16" font-weight="500">Experimentação web em Streamlit</text>
+                </g>
               </svg>
             </div>
           </div>

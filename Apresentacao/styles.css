@@ -1863,6 +1863,15 @@ body {
   font-weight: 800;
 }
 
+.just-table [data-step] {
+  transform: none;
+  transition: opacity 0.28s ease;
+}
+
+.just-table [data-step].is-step-visible {
+  transform: none;
+}
+
 .just-mark-ok {
   color: var(--success);
   font-weight: 800;
