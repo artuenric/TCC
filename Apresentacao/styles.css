@@ -2200,6 +2200,225 @@ body {
   }
 }
 
+/* Slide 15: Camada de Enlace — ECHP (piscada dos qubits + curva pontilhada externa) */
+.echp-qubit-blink-1 {
+  animation: echpQubitBlink1 5s ease-in-out infinite;
+}
+
+.echp-qubit-blink-2 {
+  animation: echpQubitBlink2 5s ease-in-out infinite;
+}
+
+.echp-qubit-aura-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: echpQubitAura1 5s ease-out infinite;
+}
+
+.echp-qubit-aura-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: echpQubitAura2 5s ease-out infinite;
+}
+
+.echp-arc-1 {
+  animation: echpArc1 5s ease-in-out infinite, physEprLineFlow 1.1s linear infinite;
+}
+
+.echp-arc-2 {
+  animation: echpArc2 5s ease-in-out infinite, physEprLineFlow 1.1s linear infinite;
+}
+
+@keyframes echpQubitBlink1 {
+  0%, 24%, 100% {
+    fill: #1649C4;
+  }
+  6%, 16% {
+    fill: #4CE4EE;
+  }
+  11% {
+    fill: #FFFFFF;
+  }
+}
+
+@keyframes echpQubitBlink2 {
+  0%, 46%, 72%, 100% {
+    fill: #1649C4;
+  }
+  52%, 62% {
+    fill: #4CE4EE;
+  }
+  57% {
+    fill: #FFFFFF;
+  }
+}
+
+@keyframes echpQubitAura1 {
+  0%, 24%, 100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  6% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  20% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes echpQubitAura2 {
+  0%, 46%, 72%, 100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  52% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  66% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes echpArc1 {
+  0%, 18% {
+    opacity: 0;
+  }
+  30%, 88% {
+    opacity: 1;
+  }
+  96%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes echpArc2 {
+  0%, 64% {
+    opacity: 0;
+  }
+  76%, 88% {
+    opacity: 1;
+  }
+  96%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Slide 15: Camada de Enlace — Purificação (2 pares fracos -> anel -> 1 par forte) */
+.link-purify-weak-top {
+  animation: linkPurifyWeakTop 5s ease-in-out infinite;
+}
+
+.link-purify-weak-bot {
+  animation: linkPurifyWeakBot 5s ease-in-out infinite;
+}
+
+.link-purify-strong {
+  animation: linkPurifyStrong 5s ease-in-out infinite;
+}
+
+.link-purify-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: linkPurifyRing 5s ease-in-out infinite;
+}
+
+@keyframes linkPurifyWeakTop {
+  0%, 15% {
+    opacity: 0.7;
+    transform: translateY(-7px);
+  }
+  40% {
+    opacity: 0.85;
+    transform: translateY(0px);
+  }
+  52%, 92% {
+    opacity: 0;
+    transform: translateY(0px);
+  }
+  100% {
+    opacity: 0.7;
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes linkPurifyWeakBot {
+  0%, 15% {
+    opacity: 0.7;
+    transform: translateY(7px);
+  }
+  40% {
+    opacity: 0.85;
+    transform: translateY(0px);
+  }
+  52%, 92% {
+    opacity: 0;
+    transform: translateY(0px);
+  }
+  100% {
+    opacity: 0.7;
+    transform: translateY(7px);
+  }
+}
+
+@keyframes linkPurifyStrong {
+  0%, 38% {
+    opacity: 0;
+  }
+  52%, 86% {
+    opacity: 1;
+  }
+  96%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes linkPurifyRing {
+  0%, 28% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  44% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  62% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  78% {
+    opacity: 0.35;
+    transform: scale(1.28);
+  }
+  92%, 100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+/* Slide 16: Camada de Rede — Barra de progresso do cálculo de rota */
+.net-route-progress {
+  animation: netRouteProgress 3s ease-in-out infinite;
+}
+
+@keyframes netRouteProgress {
+  0%, 10% {
+    stroke-dashoffset: 449;
+    opacity: 0.9;
+  }
+  70%, 88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
 /* Impressão / Exportação estática para PDF 16:9 */
 @media print {
   @page {

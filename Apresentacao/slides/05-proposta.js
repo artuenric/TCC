@@ -272,62 +272,181 @@ window.DECK_SECTIONS.push(`
               <li data-step="1">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  Estabelece <strong>enlaces locais confiáveis</strong> entre nós vizinhos sobre os qubits e canais da camada física.
+                  <strong>Enlaces confiáveis</strong> entre vizinhos consumindo qubits.
                 </span>
               </li>
               <li data-step="2">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  Aciona o protocolo de anúncio <strong>ECHP</strong> em geração probabilística ou modo de alta fidelidade com descarte abaixo do limiar mínimo.
+                  Aciona o protocolo <strong>ECHP</strong>.
                 </span>
               </li>
               <li data-step="3">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  Oferece serviços de <strong>purificação de entrelaçamento</strong> simétrica e por bombeamento, consumindo múltiplos pares imperfeitos para elevar a fidelidade.
+                  Oferece serviços de <strong>purificação</strong>.
                 </span>
               </li>
             </ul>
 
-            <div class="prop-visual" data-step="1">
-              <svg class="prop-svg" viewBox="0 0 520 360" fill="none" role="img" aria-label="Camada de Enlace na rede Alice, R1, R2 e Bob com ECHP e purificação salto a salto">
-                <rect x="16" y="16" width="488" height="328" rx="14" fill="#C2D1F0" stroke="#1649C4" stroke-width="2.4" />
-                <text x="36" y="48" fill="#1649C4" font-family="Poppins, sans-serif" font-size="17" font-weight="800">Camada de Enlace · Salto a Salto</text>
+            <div class="prop-visual">
+              <svg class="prop-svg" viewBox="0 0 540 360" fill="none" role="img" aria-label="Três dispositivos R1, R2 e R3 conectados por canal físico na Camada de Enlace com pareamento ECHP e purificação">
+                <!-- Canal físico em formato de tubo (duas linhas pretas com interior branco) presente em todos os passos -->
+                <g>
+                  <line x1="115" y1="248" x2="255" y2="112" stroke="#000000" stroke-width="13" stroke-linecap="round" />
+                  <line x1="115" y1="248" x2="255" y2="112" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
+                  <line x1="285" y1="112" x2="425" y2="248" stroke="#000000" stroke-width="13" stroke-linecap="round" />
+                  <line x1="285" y1="112" x2="425" y2="248" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
+                </g>
 
-                <!-- Enlaces confiáveis -->
-                <line x1="96" y1="184" x2="260" y2="96" stroke="#1649C4" stroke-width="4" />
-                <line x1="260" y1="96" x2="424" y2="184" stroke="#1649C4" stroke-width="4" />
-                <line x1="96" y1="184" x2="260" y2="272" stroke="#1649C4" stroke-width="4" />
-                <line x1="260" y1="272" x2="424" y2="184" stroke="#1649C4" stroke-width="4" />
+                <!-- Passo 1: Rótulos de canal físico -->
+                <g data-step-only="1">
+                  <text x="166" y="162" text-anchor="middle" fill="#0F2647" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" transform="rotate(-44 166 162)">Canal físico</text>
+                  <text x="374" y="162" text-anchor="middle" fill="#0F2647" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" transform="rotate(44 374 162)">Canal físico</text>
+                </g>
 
-                <!-- Rótulos ECHP e Purificação -->
-                <rect x="116" y="114" width="96" height="24" rx="5" fill="#FFFFFF" stroke="#1649C4" stroke-width="1.6" />
-                <text x="164" y="130" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">ECHP + Purif.</text>
+                <!-- Passo 2: ECHP (tags ECHP; curvas pontilhadas e piscada dos qubits ficam sobre os nós) -->
+                <g data-step-only="2">
+                  <rect x="126" y="168" width="60" height="22" rx="5" fill="#FFFFFF" stroke="#1649C4" stroke-width="1.8" />
+                  <text x="156" y="183" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800">ECHP</text>
+                  <rect x="354" y="168" width="60" height="22" rx="5" fill="#FFFFFF" stroke="#1649C4" stroke-width="1.8" />
+                  <text x="384" y="183" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800">ECHP</text>
+                </g>
 
-                <rect x="308" y="114" width="96" height="24" rx="5" fill="#FFFFFF" stroke="#1649C4" stroke-width="1.6" />
-                <text x="356" y="130" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">ECHP + Purif.</text>
+                <!-- Passo 3: Purificação (2 pares EPR pontilhados fracos convergem com anel brilhante em 1 par EPR pontilhado forte) -->
+                <g data-step-only="3">
+                  <!-- Par 1 e 2 fracos no enlace R1-R2 -->
+                  <line class="link-purify-weak-top" x1="115" y1="248" x2="255" y2="112" stroke="#4B72C4" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round" />
+                  <line class="link-purify-weak-bot" x1="115" y1="248" x2="255" y2="112" stroke="#4B72C4" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round" />
+                  <!-- Par forte purificado R1-R2 (pontilhado como par EPR) -->
+                  <g class="link-purify-strong">
+                    <line x1="115" y1="248" x2="255" y2="112" stroke="#4CE4EE" stroke-width="8" stroke-opacity="0.55" stroke-dasharray="6 5" stroke-linecap="round" />
+                    <line x1="115" y1="248" x2="255" y2="112" stroke="#1649C4" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round" />
+                  </g>
+                  <!-- Anel brilhante no meio de R1-R2 -->
+                  <g transform="translate(185, 180)">
+                    <circle class="link-purify-ring" cx="0" cy="0" r="18" fill="#FFFFFF" fill-opacity="0.45" stroke="#1649C4" stroke-width="3" />
+                  </g>
 
-                <rect x="116" y="226" width="96" height="24" rx="5" fill="#FFFFFF" stroke="#1649C4" stroke-width="1.6" />
-                <text x="164" y="242" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">ECHP + Purif.</text>
+                  <!-- Par 1 e 2 fracos no enlace R2-R3 -->
+                  <line class="link-purify-weak-top" x1="285" y1="112" x2="425" y2="248" stroke="#4B72C4" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round" />
+                  <line class="link-purify-weak-bot" x1="285" y1="112" x2="425" y2="248" stroke="#4B72C4" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round" />
+                  <!-- Par forte purificado R2-R3 (pontilhado como par EPR) -->
+                  <g class="link-purify-strong">
+                    <line x1="285" y1="112" x2="425" y2="248" stroke="#4CE4EE" stroke-width="8" stroke-opacity="0.55" stroke-dasharray="6 5" stroke-linecap="round" />
+                    <line x1="285" y1="112" x2="425" y2="248" stroke="#1649C4" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round" />
+                  </g>
+                  <!-- Anel brilhante no meio de R2-R3 -->
+                  <g transform="translate(355, 180)">
+                    <circle class="link-purify-ring" cx="0" cy="0" r="18" fill="#FFFFFF" fill-opacity="0.45" stroke="#1649C4" stroke-width="3" />
+                  </g>
+                </g>
 
-                <rect x="308" y="226" width="96" height="24" rx="5" fill="#FFFFFF" stroke="#1649C4" stroke-width="1.6" />
-                <text x="356" y="242" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">ECHP + Purif.</text>
+                <!-- Nó 3D 2: R2 (topo centro) -->
+                <g transform="translate(188, 36)">
+                  <text x="72" y="-21" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="15" font-weight="800">R2</text>
+                  <path d="M 3 3 L 15 -8 A 8 8 0 0 1 21 -10 L 143 -10 A 8 8 0 0 1 149 -8 L 137 3 Z" fill="#C2D1F0" stroke="#1649C4" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M 137 3 L 149 -8 A 8 8 0 0 1 151 -2 L 151 64 A 8 8 0 0 1 149 70 L 137 81 Z" fill="#4B72C4" stroke="#1649C4" stroke-width="2.2" stroke-linejoin="round" />
+                  <rect x="0" y="0" width="140" height="84" rx="9" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.6" />
+                  <line x1="0" y1="20" x2="140" y2="20" stroke="#C2D1F0" stroke-width="1.6" />
+                  <circle cx="13" cy="10" r="2.4" fill="#119949" />
+                  <circle cx="22" cy="10" r="2.4" fill="#1649C4" />
+                  <g transform="translate(122, 10)" stroke="#1649C4" stroke-width="1.1" fill="none">
+                    <ellipse cx="0" cy="0" rx="6" ry="2.3" />
+                    <ellipse cx="0" cy="0" rx="6" ry="2.3" transform="rotate(60)" />
+                    <ellipse cx="0" cy="0" rx="6" ry="2.3" transform="rotate(120)" />
+                    <circle cx="0" cy="0" r="1.2" fill="#1649C4" stroke="none" />
+                  </g>
+                  <circle cx="34" cy="45" r="13" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.8" stroke-dasharray="3 2" />
+                  <circle cx="70" cy="45" r="13" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.8" stroke-dasharray="3 2" />
+                  <circle cx="106" cy="45" r="13" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.8" stroke-dasharray="3 2" />
+                  <circle cx="34" cy="45" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                  <circle cx="70" cy="45" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                  <circle cx="106" cy="45" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                  <rect x="12" y="67" width="116" height="10" rx="2.5" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.4" />
+                  <rect x="18" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                  <rect x="28" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                  <rect x="38" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                  <rect x="48" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                  <rect x="58" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                </g>
 
-                <!-- Nós -->
-                <circle cx="96" cy="184" r="28" fill="#FFFFFF" stroke="#0F2647" stroke-width="3" />
-                <text x="96" y="189" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="15" font-weight="800">Alice</text>
+                <!-- Nó 3D 1: R1 (inferior esquerda) -->
+                <g transform="translate(22, 242)">
+                  <text x="70" y="106" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="15" font-weight="800">R1</text>
+                  <path d="M 3 3 L 15 -8 A 8 8 0 0 1 21 -10 L 143 -10 A 8 8 0 0 1 149 -8 L 137 3 Z" fill="#C2D1F0" stroke="#1649C4" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M 137 3 L 149 -8 A 8 8 0 0 1 151 -2 L 151 64 A 8 8 0 0 1 149 70 L 137 81 Z" fill="#4B72C4" stroke="#1649C4" stroke-width="2.2" stroke-linejoin="round" />
+                  <rect x="0" y="0" width="140" height="84" rx="9" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.6" />
+                  <line x1="0" y1="20" x2="140" y2="20" stroke="#C2D1F0" stroke-width="1.6" />
+                  <circle cx="13" cy="10" r="2.4" fill="#119949" />
+                  <circle cx="22" cy="10" r="2.4" fill="#1649C4" />
+                  <g transform="translate(122, 10)" stroke="#1649C4" stroke-width="1.1" fill="none">
+                    <ellipse cx="0" cy="0" rx="6" ry="2.3" />
+                    <ellipse cx="0" cy="0" rx="6" ry="2.3" transform="rotate(60)" />
+                    <ellipse cx="0" cy="0" rx="6" ry="2.3" transform="rotate(120)" />
+                    <circle cx="0" cy="0" r="1.2" fill="#1649C4" stroke="none" />
+                  </g>
+                  <circle cx="34" cy="45" r="13" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.8" stroke-dasharray="3 2" />
+                  <circle cx="70" cy="45" r="13" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.8" stroke-dasharray="3 2" />
+                  <circle cx="106" cy="45" r="13" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.8" stroke-dasharray="3 2" />
+                  <circle cx="34" cy="45" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                  <circle cx="70" cy="45" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                  <circle cx="106" cy="45" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                  <rect x="12" y="67" width="116" height="10" rx="2.5" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.4" />
+                  <rect x="18" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                  <rect x="28" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                  <rect x="38" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                  <rect x="48" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                  <rect x="58" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                </g>
 
-                <circle cx="260" cy="96" r="26" fill="#FFFFFF" stroke="#0F2647" stroke-width="3" />
-                <text x="260" y="101" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="15" font-weight="800">R1</text>
+                <!-- Nó 3D 3: R3 (inferior direita) -->
+                <g transform="translate(364, 242)">
+                  <text x="70" y="106" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="15" font-weight="800">R3</text>
+                  <path d="M 3 3 L 15 -8 A 8 8 0 0 1 21 -10 L 143 -10 A 8 8 0 0 1 149 -8 L 137 3 Z" fill="#C2D1F0" stroke="#1649C4" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M 137 3 L 149 -8 A 8 8 0 0 1 151 -2 L 151 64 A 8 8 0 0 1 149 70 L 137 81 Z" fill="#4B72C4" stroke="#1649C4" stroke-width="2.2" stroke-linejoin="round" />
+                  <rect x="0" y="0" width="140" height="84" rx="9" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.6" />
+                  <line x1="0" y1="20" x2="140" y2="20" stroke="#C2D1F0" stroke-width="1.6" />
+                  <circle cx="13" cy="10" r="2.4" fill="#119949" />
+                  <circle cx="22" cy="10" r="2.4" fill="#1649C4" />
+                  <g transform="translate(122, 10)" stroke="#1649C4" stroke-width="1.1" fill="none">
+                    <ellipse cx="0" cy="0" rx="6" ry="2.3" />
+                    <ellipse cx="0" cy="0" rx="6" ry="2.3" transform="rotate(60)" />
+                    <ellipse cx="0" cy="0" rx="6" ry="2.3" transform="rotate(120)" />
+                    <circle cx="0" cy="0" r="1.2" fill="#1649C4" stroke="none" />
+                  </g>
+                  <circle cx="34" cy="45" r="13" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.8" stroke-dasharray="3 2" />
+                  <circle cx="70" cy="45" r="13" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.8" stroke-dasharray="3 2" />
+                  <circle cx="106" cy="45" r="13" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.8" stroke-dasharray="3 2" />
+                  <circle cx="34" cy="45" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                  <circle cx="70" cy="45" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                  <circle cx="106" cy="45" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                  <rect x="12" y="67" width="116" height="10" rx="2.5" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.4" />
+                  <rect x="18" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                  <rect x="28" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                  <rect x="38" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                  <rect x="48" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                  <rect x="58" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                </g>
 
-                <circle cx="260" cy="272" r="26" fill="#FFFFFF" stroke="#0F2647" stroke-width="3" />
-                <text x="260" y="277" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="15" font-weight="800">R2</text>
+                <!-- Passo 2: Piscada dos qubits em azul e curvas pontilhadas externas (R1-R2 e R2-R3) -->
+                <g data-step-only="2">
+                  <!-- Curvas pontilhadas aparecendo após a piscada de cada par -->
+                  <path class="echp-arc-1 phys-epr-line-flow" d="M 56 287 Q 62 125, 222 81" fill="none" stroke="#1649C4" stroke-width="3.2" stroke-dasharray="6 5" stroke-linecap="round" />
+                  <path class="echp-arc-2 phys-epr-line-flow" d="M 294 81 Q 464 125, 470 287" fill="none" stroke="#1649C4" stroke-width="3.2" stroke-dasharray="6 5" stroke-linecap="round" />
 
-                <circle cx="424" cy="184" r="28" fill="#FFFFFF" stroke="#0F2647" stroke-width="3" />
-                <text x="424" y="189" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="15" font-weight="800">Bob</text>
+                  <!-- Primeiro qubit de R1 e primeiro qubit de R2 -->
+                  <circle class="echp-qubit-aura-1" cx="56" cy="287" r="13" stroke="#4CE4EE" stroke-width="2.4" fill="none" />
+                  <circle class="echp-qubit-blink-1" cx="56" cy="287" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                  <circle class="echp-qubit-aura-1" cx="222" cy="81" r="13" stroke="#4CE4EE" stroke-width="2.4" fill="none" />
+                  <circle class="echp-qubit-blink-1" cx="222" cy="81" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
 
-                <rect x="36" y="306" width="448" height="26" rx="6" fill="#1649C4" />
-                <text x="260" y="324" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700">Purificação simétrica e por bombeamento sob demanda</text>
+                  <!-- Terceiro qubit de R2 e terceiro qubit de R3 -->
+                  <circle class="echp-qubit-aura-2" cx="294" cy="81" r="13" stroke="#4CE4EE" stroke-width="2.4" fill="none" />
+                  <circle class="echp-qubit-blink-2" cx="294" cy="81" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                  <circle class="echp-qubit-aura-2" cx="470" cy="287" r="13" stroke="#4CE4EE" stroke-width="2.4" fill="none" />
+                  <circle class="echp-qubit-blink-2" cx="470" cy="287" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                </g>
               </svg>
             </div>
           </div>
@@ -374,38 +493,147 @@ window.DECK_SECTIONS.push(`
               </li>
             </ul>
 
-            <div class="prop-visual" data-step="1">
-              <svg class="prop-svg" viewBox="0 0 520 360" fill="none" role="img" aria-label="Camada de Rede com rota escolhida Alice, R1, Bob e entanglement swapping em R1">
-                <rect x="16" y="16" width="488" height="328" rx="14" fill="#6CE663" stroke="#0A361A" stroke-width="2.4" />
-                <text x="36" y="48" fill="#0A361A" font-family="Poppins, sans-serif" font-size="17" font-weight="800">Camada de Rede · Roteamento e Swapping</text>
+            <div class="prop-visual">
+              <svg class="prop-svg" viewBox="0 0 540 360" fill="none" role="img" aria-label="Camada de Rede com topologia em pentágono de cinco nós, cálculo de rota em barra de progresso, pares EPR locais, entanglement swapping em R1 e enlace fim a fim entre Alice e Bob">
+                <!-- Canais físicos abertos (tubos com duas bordas pretas e interior branco) da rede de 5 nós -->
+                <g>
+                  <!-- Arestas secundárias do grafo (malha / pentágono) -->
+                  <line x1="76" y1="175" x2="152" y2="294" stroke="#000000" stroke-width="10" stroke-linecap="round" />
+                  <line x1="76" y1="175" x2="152" y2="294" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                  <line x1="152" y1="294" x2="388" y2="294" stroke="#000000" stroke-width="10" stroke-linecap="round" />
+                  <line x1="152" y1="294" x2="388" y2="294" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                  <line x1="388" y1="294" x2="464" y2="175" stroke="#000000" stroke-width="10" stroke-linecap="round" />
+                  <line x1="388" y1="294" x2="464" y2="175" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                  <line x1="270" y1="62" x2="152" y2="294" stroke="#000000" stroke-width="10" stroke-linecap="round" />
+                  <line x1="270" y1="62" x2="152" y2="294" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                  <line x1="270" y1="62" x2="388" y2="294" stroke="#000000" stroke-width="10" stroke-linecap="round" />
+                  <line x1="270" y1="62" x2="388" y2="294" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
 
-                <!-- Rota alternativa via R2 -->
-                <line x1="96" y1="184" x2="260" y2="272" stroke="#0A361A" stroke-width="2" stroke-dasharray="6 5" />
-                <line x1="260" y1="272" x2="424" y2="184" stroke="#0A361A" stroke-width="2" stroke-dasharray="6 5" />
-                <text x="260" y="236" text-anchor="middle" fill="#0A361A" font-family="Poppins, sans-serif" font-size="12" font-weight="700">Rota alternativa: Alice → R2 → Bob</text>
+                  <!-- Rota principal: Alice - R1 - Bob -->
+                  <line x1="76" y1="175" x2="270" y2="62" stroke="#000000" stroke-width="10" stroke-linecap="round" />
+                  <line x1="76" y1="175" x2="270" y2="62" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                  <line x1="270" y1="62" x2="464" y2="175" stroke="#000000" stroke-width="10" stroke-linecap="round" />
+                  <line x1="270" y1="62" x2="464" y2="175" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                </g>
 
-                <!-- Rota escolhida via R1 -->
-                <line x1="96" y1="184" x2="260" y2="96" stroke="#0A361A" stroke-width="4.5" />
-                <line x1="260" y1="96" x2="424" y2="184" stroke="#0A361A" stroke-width="4.5" />
-                <text x="158" y="122" text-anchor="middle" fill="#0A361A" font-family="Poppins, sans-serif" font-size="13" font-weight="800">Salto 1</text>
-                <text x="362" y="122" text-anchor="middle" fill="#0A361A" font-family="Poppins, sans-serif" font-size="13" font-weight="800">Salto 2</text>
+                <!-- Passo 1: Cálculo da rota (barra de progresso percorrendo Alice -> R1 -> Bob) -->
+                <g data-step-only="1">
+                  <path class="net-route-progress" d="M 76 175 L 270 62 L 464 175" fill="none" stroke="#1649C4" stroke-width="4.2" stroke-dasharray="449" stroke-dashoffset="449" stroke-linecap="butt" stroke-linejoin="round" />
+                  <rect x="150" y="176" width="240" height="26" rx="6" fill="#FFFFFF" fill-opacity="0.92" />
+                  <text x="270" y="194" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="13.5" font-weight="800">Cálculo da rota: Alice → R1 → Bob</text>
+                </g>
 
-                <!-- Nós -->
-                <circle cx="96" cy="184" r="28" fill="#FFFFFF" stroke="#0A361A" stroke-width="3" />
-                <text x="96" y="189" text-anchor="middle" fill="#0A361A" font-family="Poppins, sans-serif" font-size="15" font-weight="800">Alice</text>
+                <!-- Passo 2: Pares EPR locais nos saltos escolhidos -->
+                <g data-step-only="2">
+                  <line class="phys-epr-line-flow" x1="76" y1="175" x2="270" y2="62" stroke="#1649C4" stroke-width="2.8" stroke-dasharray="6 5" stroke-linecap="round" />
+                  <line class="phys-epr-line-flow" x1="270" y1="62" x2="464" y2="175" stroke="#1649C4" stroke-width="2.8" stroke-dasharray="6 5" stroke-linecap="round" />
+                  <text x="156" y="106" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800" transform="rotate(-30 156 106)">Par EPR</text>
+                  <text x="384" y="106" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800" transform="rotate(30 384 106)">Par EPR</text>
+                </g>
 
-                <rect x="204" y="68" width="112" height="54" rx="10" fill="#FFFFFF" stroke="#0A361A" stroke-width="3" />
-                <text x="260" y="92" text-anchor="middle" fill="#0A361A" font-family="Poppins, sans-serif" font-size="15" font-weight="800">R1</text>
-                <text x="260" y="111" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">Swapping</text>
+                <!-- Nó 3D: Alice (esquerda) -->
+                <g transform="translate(32, 147)">
+                  <text x="44" y="-16" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="13.5" font-weight="800">Alice</text>
+                  <path d="M 2 2 L 10 -6 A 6 6 0 0 1 15 -8 L 91 -8 A 6 6 0 0 1 95 -6 L 86 2 Z" fill="#C2D1F0" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M 86 2 L 95 -6 A 6 6 0 0 1 97 -1 L 97 41 A 6 6 0 0 1 95 46 L 86 54 Z" fill="#4B72C4" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <rect x="0" y="0" width="88" height="56" rx="7" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.2" />
+                  <line x1="0" y1="14" x2="88" y2="14" stroke="#C2D1F0" stroke-width="1.4" />
+                  <circle cx="10" cy="7" r="1.8" fill="#119949" />
+                  <circle cx="17" cy="7" r="1.8" fill="#1649C4" />
+                  <circle cx="44" cy="30" r="10.5" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="44" cy="30" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+                  <rect x="10" y="45" width="68" height="7" rx="2" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.2" />
+                  <rect x="15" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                  <rect x="23" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                </g>
 
-                <circle cx="260" cy="272" r="24" fill="#FFFFFF" stroke="#0A361A" stroke-width="2.2" />
-                <text x="260" y="277" text-anchor="middle" fill="#0A361A" font-family="Poppins, sans-serif" font-size="14" font-weight="800">R2</text>
+                <!-- Nó 3D: R1 (topo centro) -->
+                <g transform="translate(226, 34)">
+                  <text x="44" y="-16" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="13.5" font-weight="800">R1</text>
+                  <path d="M 2 2 L 10 -6 A 6 6 0 0 1 15 -8 L 91 -8 A 6 6 0 0 1 95 -6 L 86 2 Z" fill="#C2D1F0" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M 86 2 L 95 -6 A 6 6 0 0 1 97 -1 L 97 41 A 6 6 0 0 1 95 46 L 86 54 Z" fill="#4B72C4" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <rect x="0" y="0" width="88" height="56" rx="7" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.2" />
+                  <line x1="0" y1="14" x2="88" y2="14" stroke="#C2D1F0" stroke-width="1.4" />
+                  <circle cx="10" cy="7" r="1.8" fill="#119949" />
+                  <circle cx="17" cy="7" r="1.8" fill="#1649C4" />
+                  <circle cx="28" cy="30" r="10.5" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="60" cy="30" r="10.5" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="28" cy="30" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+                  <circle cx="60" cy="30" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+                  <rect x="10" y="45" width="68" height="7" rx="2" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.2" />
+                  <rect x="15" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                  <rect x="23" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                </g>
 
-                <circle cx="424" cy="184" r="28" fill="#FFFFFF" stroke="#0A361A" stroke-width="3" />
-                <text x="424" y="189" text-anchor="middle" fill="#0A361A" font-family="Poppins, sans-serif" font-size="15" font-weight="800">Bob</text>
+                <!-- Nó 3D: Bob (direita) -->
+                <g transform="translate(420, 147)">
+                  <text x="44" y="-16" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="13.5" font-weight="800">Bob</text>
+                  <path d="M 2 2 L 10 -6 A 6 6 0 0 1 15 -8 L 91 -8 A 6 6 0 0 1 95 -6 L 86 2 Z" fill="#C2D1F0" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M 86 2 L 95 -6 A 6 6 0 0 1 97 -1 L 97 41 A 6 6 0 0 1 95 46 L 86 54 Z" fill="#4B72C4" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <rect x="0" y="0" width="88" height="56" rx="7" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.2" />
+                  <line x1="0" y1="14" x2="88" y2="14" stroke="#C2D1F0" stroke-width="1.4" />
+                  <circle cx="10" cy="7" r="1.8" fill="#119949" />
+                  <circle cx="17" cy="7" r="1.8" fill="#1649C4" />
+                  <circle cx="44" cy="30" r="10.5" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="44" cy="30" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+                  <rect x="10" y="45" width="68" height="7" rx="2" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.2" />
+                  <rect x="15" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                  <rect x="23" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                </g>
 
-                <rect x="36" y="306" width="448" height="26" rx="6" fill="#0A361A" />
-                <text x="260" y="324" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">F_fim ≈ F_1 · F_2 · Caminho mínimo no grafo</text>
+                <!-- Nó 3D: R2 (inferior esquerda) -->
+                <g transform="translate(108, 266)">
+                  <text x="44" y="74" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="13.5" font-weight="800">R2</text>
+                  <path d="M 2 2 L 10 -6 A 6 6 0 0 1 15 -8 L 91 -8 A 6 6 0 0 1 95 -6 L 86 2 Z" fill="#C2D1F0" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M 86 2 L 95 -6 A 6 6 0 0 1 97 -1 L 97 41 A 6 6 0 0 1 95 46 L 86 54 Z" fill="#4B72C4" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <rect x="0" y="0" width="88" height="56" rx="7" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.2" />
+                  <line x1="0" y1="14" x2="88" y2="14" stroke="#C2D1F0" stroke-width="1.4" />
+                  <circle cx="10" cy="7" r="1.8" fill="#119949" />
+                  <circle cx="17" cy="7" r="1.8" fill="#1649C4" />
+                  <circle cx="28" cy="30" r="10.5" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="60" cy="30" r="10.5" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="28" cy="30" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+                  <circle cx="60" cy="30" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+                  <rect x="10" y="45" width="68" height="7" rx="2" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.2" />
+                  <rect x="15" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                  <rect x="23" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                </g>
+
+                <!-- Nó 3D: R3 (inferior direita) -->
+                <g transform="translate(344, 266)">
+                  <text x="44" y="74" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="13.5" font-weight="800">R3</text>
+                  <path d="M 2 2 L 10 -6 A 6 6 0 0 1 15 -8 L 91 -8 A 6 6 0 0 1 95 -6 L 86 2 Z" fill="#C2D1F0" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M 86 2 L 95 -6 A 6 6 0 0 1 97 -1 L 97 41 A 6 6 0 0 1 95 46 L 86 54 Z" fill="#4B72C4" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <rect x="0" y="0" width="88" height="56" rx="7" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.2" />
+                  <line x1="0" y1="14" x2="88" y2="14" stroke="#C2D1F0" stroke-width="1.4" />
+                  <circle cx="10" cy="7" r="1.8" fill="#119949" />
+                  <circle cx="17" cy="7" r="1.8" fill="#1649C4" />
+                  <circle cx="28" cy="30" r="10.5" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="60" cy="30" r="10.5" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="28" cy="30" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+                  <circle cx="60" cy="30" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+                  <rect x="10" y="45" width="68" height="7" rx="2" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.2" />
+                  <rect x="15" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                  <rect x="23" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                </g>
+
+                <!-- Passo 2 (sobre R1): Entanglement Swapping -->
+                <g data-step-only="2">
+                  <line x1="262" y1="64" x2="278" y2="64" stroke="#F47A1F" stroke-width="3" stroke-linecap="round" />
+                  <circle class="q-pulse-ring" cx="270" cy="64" r="20" stroke="#F47A1F" stroke-width="2" fill="none" />
+                  <rect x="174" y="176" width="192" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.92" />
+                  <text x="270" y="193" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="13.5" font-weight="800">Entanglement Swapping</text>
+                </g>
+
+                <!-- Passo 3: Qubits de R1 consumidos e enlace EPR fim a fim entre Alice e Bob -->
+                <g data-step-only="3">
+                  <circle cx="254" cy="64" r="7.5" fill="#CBD5E1" stroke="#475569" stroke-width="1.4" />
+                  <circle cx="286" cy="64" r="7.5" fill="#CBD5E1" stroke="#475569" stroke-width="1.4" />
+                  <path class="phys-epr-line-flow" d="M 76 186 C 155 246, 385 246, 464 186" fill="none" stroke="#119949" stroke-width="3.6" stroke-dasharray="7 6" stroke-linecap="round" />
+                  <rect x="182" y="176" width="176" height="40" rx="6" fill="#FFFFFF" fill-opacity="0.92" />
+                  <text x="270" y="193" text-anchor="middle" fill="#119949" font-family="Poppins, sans-serif" font-size="13.5" font-weight="800">Enlace EPR fim a fim</text>
+                  <text x="270" y="211" text-anchor="middle" fill="#0F2647" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">F_fim ≈ F_1 · F_2</text>
+                </g>
               </svg>
             </div>
           </div>
