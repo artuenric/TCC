@@ -312,27 +312,41 @@ window.DECK_SECTIONS.push(`
 
                   <!-- Dispositivo de Rede Quântico: Alice -->
                   <text x="87" y="72" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="16" font-weight="800">Alice</text>
-                  <rect x="24" y="84" width="126" height="84" rx="10" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.6" />
-                  <!-- Botões, LEDs e porta óptica -->
-                  <circle cx="38" cy="96" r="2.8" fill="#119949" />
-                  <circle cx="47" cy="96" r="2.8" fill="#1649C4" />
-                  <rect x="112" y="93" width="12" height="6" rx="1.5" fill="#0F2647" />
-                  <rect x="128" y="93" width="12" height="6" rx="1.5" fill="#7A9CE0" />
+                  <rect x="24" y="84" width="126" height="90" rx="10" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.6" />
+                  <circle cx="38" cy="95" r="2.6" fill="#119949" />
+                  <circle cx="47" cy="95" r="2.6" fill="#1649C4" />
+                  <rect x="112" y="92" width="12" height="5.5" rx="1.5" fill="#0F2647" />
+                  <rect x="128" y="92" width="12" height="5.5" rx="1.5" fill="#7A9CE0" />
                   <rect x="148" y="119" width="6" height="14" rx="2" fill="#0F2647" />
                   <!-- Espaço de memória -->
-                  <circle cx="87" cy="128" r="21" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="2" stroke-dasharray="4 3" />
+                  <circle cx="87" cy="118" r="20" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="2" stroke-dasharray="4 3" />
+                  <!-- Interface de rede na base -->
+                  <rect x="34" y="148" width="106" height="17" rx="3.5" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.6" />
+                  <rect x="40" y="152" width="9" height="9" rx="1.5" fill="#0F2647" />
+                  <rect x="53" y="152" width="9" height="9" rx="1.5" fill="#0F2647" />
+                  <rect x="66" y="152" width="9" height="9" rx="1.5" fill="#0F2647" />
+                  <rect x="79" y="152" width="9" height="9" rx="1.5" fill="#0F2647" />
+                  <circle cx="118" cy="156.5" r="2.8" fill="#119949" />
+                  <circle cx="129" cy="156.5" r="2.8" fill="#1649C4" />
 
                   <!-- Dispositivo de Rede Quântico: Bob -->
                   <text x="413" y="72" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="16" font-weight="800">Bob</text>
-                  <rect x="350" y="84" width="126" height="84" rx="10" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.6" />
-                  <!-- Botões, LEDs e porta óptica -->
-                  <circle cx="462" cy="96" r="2.8" fill="#119949" />
-                  <circle cx="453" cy="96" r="2.8" fill="#1649C4" />
-                  <rect x="360" y="93" width="12" height="6" rx="1.5" fill="#7A9CE0" />
-                  <rect x="376" y="93" width="12" height="6" rx="1.5" fill="#0F2647" />
+                  <rect x="350" y="84" width="126" height="90" rx="10" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.6" />
+                  <circle cx="462" cy="95" r="2.6" fill="#119949" />
+                  <circle cx="453" cy="95" r="2.6" fill="#1649C4" />
+                  <rect x="360" y="92" width="12" height="5.5" rx="1.5" fill="#7A9CE0" />
+                  <rect x="376" y="92" width="12" height="5.5" rx="1.5" fill="#0F2647" />
                   <rect x="346" y="119" width="6" height="14" rx="2" fill="#0F2647" />
                   <!-- Espaço de memória -->
-                  <circle cx="413" cy="128" r="21" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="2" stroke-dasharray="4 3" />
+                  <circle cx="413" cy="118" r="20" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="2" stroke-dasharray="4 3" />
+                  <!-- Interface de rede na base -->
+                  <rect x="360" y="148" width="106" height="17" rx="3.5" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.6" />
+                  <rect x="366" y="152" width="9" height="9" rx="1.5" fill="#0F2647" />
+                  <rect x="379" y="152" width="9" height="9" rx="1.5" fill="#0F2647" />
+                  <rect x="392" y="152" width="9" height="9" rx="1.5" fill="#0F2647" />
+                  <rect x="405" y="152" width="9" height="9" rx="1.5" fill="#0F2647" />
+                  <circle cx="444" cy="156.5" r="2.8" fill="#119949" />
+                  <circle cx="455" cy="156.5" r="2.8" fill="#1649C4" />
 
                   <!-- Fonte EPR central (achatada estilo rack) -->
                   <text x="250" y="90" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="15" font-weight="800">Fonte EPR</text>
@@ -343,7 +357,7 @@ window.DECK_SECTIONS.push(`
                   <circle cx="250" cy="126" r="4" fill="#FFFFFF" />
 
                   <!-- Bolinhas (par EPR) viajando da Fonte para Alice e Bob -->
-                  <g transform="translate(250, 126)">
+                  <g transform="translate(250, 118)">
                     <circle class="epr-dist-left" cx="0" cy="0" r="14" fill="#1649C4" stroke="#0F2647" stroke-width="2.2" />
                     <circle class="epr-dist-right" cx="0" cy="0" r="14" fill="#1649C4" stroke="#0F2647" stroke-width="2.2" />
                   </g>
@@ -390,9 +404,9 @@ window.DECK_SECTIONS.push(`
       </section>
 
       <!-- =========================================================
-           SLIDE 9: FUNDAMENTOS (COMPARATIVO ANIMADO CLÁSSICO VS QUÂNTICO)
+           SLIDE 9: FUNDAMENTOS (REDES QUÂNTICAS / TROCA DE ENTRELAÇAMENTO)
            ========================================================= -->
-      <section class="slide slide--light" data-stage="Clássico vs Quântico">
+      <section class="slide slide--light" data-stage="Redes Quânticas">
         <svg class="wave-decor" viewBox="0 0 440 220" fill="none" aria-hidden="true">
           <path d="M90 220C140 150 205 125 270 145C335 165 375 95 440 70V220H90Z" fill="#7A9CE0" fill-opacity="0.35" />
           <path d="M165 220C215 168 275 155 330 170C380 183 410 135 440 115V220H165Z" fill="#1649C4" fill-opacity="0.88" />
@@ -401,139 +415,179 @@ window.DECK_SECTIONS.push(`
 
         <header class="slide-header">
           <div class="slide-title-group">
-            <h1 class="slide-title">Clássico vs. Quântico</h1>
+            <h1 class="slide-title">Redes Quânticas</h1>
           </div>
           <span class="page-number">9</span>
         </header>
 
         <div class="slide-body">
           <div class="cvq-stage">
-            <svg class="cvq-svg" viewBox="0 0 960 555" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparação animada entre amplificação clássica e repetição quântica com purificação e entanglement swapping">
+            <svg class="cvq-svg" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparação progressiva entre amplificação clássica e troca de entrelaçamento em redes quânticas">
               <defs>
-                <g id="cvq-classic-rack">
-                  <rect x="0" y="0" width="130" height="50" rx="5" fill="#FFFFFF" stroke="#000000" stroke-width="2" />
-                  <rect x="52" y="28" width="13" height="12" rx="1.5" fill="#000000" />
-                  <rect x="70" y="28" width="13" height="12" rx="1.5" fill="#000000" />
-                  <circle cx="98" cy="34" r="2.5" fill="#000000" />
-                  <circle cx="108" cy="34" r="2.5" fill="#000000" />
+                <!-- Dispositivo de rede clássico -->
+                <g id="cvq-classic-node">
+                  <rect x="0" y="0" width="130" height="66" rx="9" fill="#FFFFFF" stroke="#000000" stroke-width="2.4" />
+                  <circle cx="14" cy="11" r="2.5" fill="#119949" />
+                  <circle cx="23" cy="11" r="2.5" fill="#000000" />
+                  <rect x="94" y="8.5" width="12" height="5" rx="1.5" fill="#000000" />
+                  <rect x="110" y="8.5" width="12" height="5" rx="1.5" fill="#94A3B8" />
+                  <rect x="10" y="42" width="110" height="16" rx="3" fill="#F2F4F8" stroke="#000000" stroke-width="1.6" />
+                  <rect x="16" y="46" width="9" height="8" rx="1.5" fill="#000000" />
+                  <rect x="29" y="46" width="9" height="8" rx="1.5" fill="#000000" />
+                  <rect x="42" y="46" width="9" height="8" rx="1.5" fill="#000000" />
+                  <rect x="55" y="46" width="9" height="8" rx="1.5" fill="#000000" />
+                  <circle cx="98" cy="50" r="2.6" fill="#119949" />
+                  <circle cx="109" cy="50" r="2.6" fill="#000000" />
                 </g>
 
-                <g id="cvq-quantum-rack">
-                  <rect x="0" y="0" width="130" height="50" rx="5" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.2" />
-                  <circle cx="65" cy="25" r="18" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.5" />
-                  <circle cx="65" cy="25" r="3" fill="#1649C4" />
-                  <ellipse cx="65" cy="25" rx="13" ry="4.8" fill="none" stroke="#1649C4" stroke-width="1.2" />
-                  <ellipse cx="65" cy="25" rx="13" ry="4.8" fill="none" stroke="#1649C4" stroke-width="1.2" transform="rotate(60 65 25)" />
-                  <ellipse cx="65" cy="25" rx="13" ry="4.8" fill="none" stroke="#1649C4" stroke-width="1.2" transform="rotate(-60 65 25)" />
+                <!-- Dispositivo de rede quântico (1 memória) -->
+                <g id="cvq-quantum-node">
+                  <rect x="0" y="0" width="130" height="78" rx="10" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.5" />
+                  <circle cx="14" cy="11" r="2.5" fill="#119949" />
+                  <circle cx="23" cy="11" r="2.5" fill="#1649C4" />
+                  <rect x="94" y="8.5" width="12" height="5" rx="1.5" fill="#0F2647" />
+                  <rect x="110" y="8.5" width="12" height="5" rx="1.5" fill="#7A9CE0" />
+                  <circle cx="65" cy="29" r="17" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.8" stroke-dasharray="4 3" />
+                  <rect x="10" y="54" width="110" height="16" rx="3" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.6" />
+                  <rect x="16" y="58" width="9" height="8" rx="1.5" fill="#0F2647" />
+                  <rect x="29" y="58" width="9" height="8" rx="1.5" fill="#0F2647" />
+                  <rect x="42" y="58" width="9" height="8" rx="1.5" fill="#0F2647" />
+                  <rect x="55" y="58" width="9" height="8" rx="1.5" fill="#0F2647" />
+                  <circle cx="98" cy="62" r="2.6" fill="#119949" />
+                  <circle cx="109" cy="62" r="2.6" fill="#1649C4" />
                 </g>
               </defs>
 
-              <!-- (A) COMUNICAÇÃO CLÁSSICA -->
+              <!-- =======================================================
+                   COMUNICAÇÃO CLÁSSICA
+                   ======================================================= -->
               <g data-step="1">
-                <text x="40" y="24" fill="#000000" font-family="Poppins, sans-serif" font-size="17" font-weight="800">(A) Comunicação Clássica</text>
+                <text x="40" y="26" fill="#000000" font-family="Poppins, sans-serif" font-size="18" font-weight="800">Comunicação Clássica</text>
 
-                <circle cx="50" cy="48" r="10" fill="#000000" />
-                <text x="50" y="52" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">A.1</text>
-                <text x="68" y="53" fill="#000000" font-family="Poppins, sans-serif" font-size="14.5" font-weight="700">Transmissor A</text>
-                <g transform="translate(45, 62)">
-                  <use href="#cvq-classic-rack" />
+                <!-- Alice (Transmissor) -->
+                <text x="45" y="54" fill="#000000" font-family="Poppins, sans-serif" font-size="15.5" font-weight="800">Alice</text>
+                <g transform="translate(45, 64)">
+                  <use href="#cvq-classic-node" />
+                  <rect x="128" y="26" width="6" height="14" rx="2" fill="#000000" />
                 </g>
 
-                <!-- Onda atenuando -->
-                <path d="M 175 87 C 185 74, 195 74, 205 87 C 215 100, 225 100, 235 87 C 245 76, 255 76, 265 87 C 275 98, 285 98, 295 87 C 305 78, 315 78, 325 87 C 335 96, 345 96, 355 87 C 365 81, 375 81, 385 87 C 395 93, 405 93, 415 87"
-                      fill="none" stroke="#000000" stroke-width="1.6" />
-                <text x="295" y="66" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="14" font-weight="700">Atenuação de sinal</text>
-
-                <circle cx="420" cy="48" r="10" fill="#000000" />
-                <text x="420" y="52" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">A.2</text>
-                <text x="438" y="53" fill="#000000" font-family="Poppins, sans-serif" font-size="14.5" font-weight="700">Amplificador Óptico</text>
-                <g transform="translate(415, 62)">
-                  <rect x="0" y="0" width="130" height="50" rx="5" fill="#FFFFFF" stroke="#000000" stroke-width="2" />
-                  <polygon points="44,11 44,39 88,25" fill="#F2F4F8" stroke="#000000" stroke-width="2" />
+                <!-- Bob (Receptor) -->
+                <text x="780" y="54" fill="#000000" font-family="Poppins, sans-serif" font-size="15.5" font-weight="800">Bob</text>
+                <g transform="translate(780, 64)">
+                  <use href="#cvq-classic-node" />
+                  <rect x="-4" y="26" width="6" height="14" rx="2" fill="#000000" />
                 </g>
 
-                <!-- Onda amplificada animada -->
-                <path class="q-link-flow" d="M 545 87 C 555 68, 565 68, 575 87 C 585 106, 595 106, 605 87 C 615 68, 625 68, 635 87 C 645 106, 655 106, 665 87 C 675 68, 685 68, 695 87 C 705 106, 715 106, 725 87 C 735 68, 745 68, 755 87 C 765 106, 775 106, 780 87"
-                      fill="none" stroke="#000000" stroke-width="3.6" />
-                <text x="662" y="58" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="14" font-weight="700">Sinal amplificado</text>
-
-                <circle cx="785" cy="48" r="10" fill="#000000" />
-                <text x="785" y="52" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">A.3</text>
-                <text x="803" y="53" fill="#000000" font-family="Poppins, sans-serif" font-size="14.5" font-weight="700">Receptor B</text>
-                <g transform="translate(780, 62)">
-                  <use href="#cvq-classic-rack" />
+                <!-- Passo 1: Sinal enfraquecendo e parando no meio -->
+                <g data-step-only="1">
+                  <line x1="179" y1="95" x2="776" y2="95" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="6 6" />
+                  <path d="M 180 95 C 192 73, 204 73, 216 95 C 228 117, 240 117, 252 95 C 264 77, 276 77, 288 95 C 300 111, 312 111, 324 95 C 336 83, 348 83, 360 95 C 372 104, 384 104, 396 95 C 408 89, 420 89, 432 95 C 444 99, 456 99, 468 95"
+                        fill="none" stroke="#000000" stroke-width="2.8" stroke-linecap="round" />
+                  <line x1="468" y1="84" x2="484" y2="106" stroke="#C9181E" stroke-width="3.2" stroke-linecap="round" />
+                  <line x1="484" y1="84" x2="468" y2="106" stroke="#C9181E" stroke-width="3.2" stroke-linecap="round" />
+                  <text x="478" y="64" text-anchor="middle" fill="#C9181E" font-family="Poppins, sans-serif" font-size="14.5" font-weight="700">Sinal atenua e não chega a Bob</text>
                 </g>
               </g>
 
-              <line x1="40" y1="132" x2="920" y2="132" stroke="#4B72C4" stroke-width="1.4" stroke-dasharray="6 6" />
-
-              <!-- (B) COMUNICAÇÃO QUÂNTICA - ETAPA 1 -->
+              <!-- Passo 2: Amplificador Óptico permite chegar em Bob -->
               <g data-step="2">
-                <text x="40" y="156" fill="#1649C4" font-family="Poppins, sans-serif" font-size="17" font-weight="800">(B) Comunicação Quântica</text>
-                <text x="40" y="178" fill="#000000" font-family="Poppins, sans-serif" font-size="14" font-weight="700">Etapa 1: Distribuição de pares EPR locais e purificação contra ruído</text>
+                <!-- Onda atenuada até o amplificador -->
+                <path d="M 180 95 C 190 77, 200 77, 210 95 C 220 113, 230 113, 240 95 C 250 81, 260 81, 270 95 C 280 108, 290 108, 300 95 C 310 85, 320 85, 330 95 C 340 103, 350 103, 360 95 C 370 89, 380 89, 390 95 C 400 99, 408 99, 415 95"
+                      fill="none" stroke="#000000" stroke-width="2" />
+                <text x="295" y="70" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="14" font-weight="700">Atenuação</text>
 
-                <circle cx="50" cy="206" r="10" fill="#1649C4" />
-                <text x="50" y="210" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">B.1</text>
-                <text x="68" y="211" fill="#000000" font-family="Poppins, sans-serif" font-size="14.5" font-weight="700">Alice</text>
-                <g transform="translate(45, 222)">
-                  <use href="#cvq-quantum-rack" />
+                <!-- Amplificador Óptico -->
+                <text x="415" y="54" fill="#000000" font-family="Poppins, sans-serif" font-size="15" font-weight="700">Amplificador</text>
+                <g transform="translate(415, 64)">
+                  <rect x="0" y="0" width="130" height="66" rx="9" fill="#FFFFFF" stroke="#000000" stroke-width="2.4" />
+                  <circle cx="14" cy="12" r="2.6" fill="#119949" />
+                  <polygon points="48,18 48,48 86,33" fill="#F2F4F8" stroke="#000000" stroke-width="2.2" stroke-linejoin="round" />
+                  <rect x="-4" y="26" width="6" height="14" rx="2" fill="#000000" />
+                  <rect x="128" y="26" width="6" height="14" rx="2" fill="#000000" />
                 </g>
 
-                <line x1="175" y1="247" x2="415" y2="247" stroke="#0F2647" stroke-width="2.4" />
-                <text x="295" y="266" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="13.5" font-weight="700">Canal físico</text>
-                <path class="q-link-flow" d="M 175 230 C 220 196, 370 196, 415 230" fill="none" stroke="#1649C4" stroke-width="3" />
-                <text x="295" y="196" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="14" font-weight="800">Par EPR + Purificação</text>
+                <!-- Onda amplificada chegando a Bob -->
+                <path class="q-link-flow" d="M 549 95 C 559 73, 569 73, 579 95 C 589 117, 599 117, 609 95 C 619 73, 629 73, 639 95 C 649 117, 659 117, 669 95 C 679 73, 689 73, 699 95 C 709 117, 719 117, 729 95 C 739 73, 749 73, 759 95 C 767 112, 773 112, 778 95"
+                      fill="none" stroke="#000000" stroke-width="3.4" />
+                <text x="662" y="70" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="14" font-weight="700">Sinal amplificado</text>
+              </g>
 
-                <circle cx="420" cy="206" r="10" fill="#1649C4" />
-                <text x="420" y="210" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">B.2</text>
-                <text x="438" y="211" fill="#000000" font-family="Poppins, sans-serif" font-size="14.5" font-weight="700">Repetidor R1</text>
-                <g transform="translate(415, 222)">
-                  <use href="#cvq-quantum-rack" />
+              <line x1="40" y1="168" x2="920" y2="168" stroke="#4B72C4" stroke-width="1.5" stroke-dasharray="6 6" />
+
+              <!-- =======================================================
+                   COMUNICAÇÃO QUÂNTICA
+                   ======================================================= -->
+              <g data-step="3">
+                <text x="40" y="202" fill="#1649C4" font-family="Poppins, sans-serif" font-size="18" font-weight="800">Comunicação Quântica</text>
+
+                <!-- Canais físicos estáticos -->
+                <line x1="179" y1="293" x2="411" y2="293" stroke="#94A3B8" stroke-width="3.5" />
+                <line x1="549" y1="293" x2="776" y2="293" stroke="#94A3B8" stroke-width="3.5" />
+
+                <!-- Alice -->
+                <text x="45" y="254" fill="#1649C4" font-family="Poppins, sans-serif" font-size="15.5" font-weight="800">Alice</text>
+                <g transform="translate(45, 264)">
+                  <use href="#cvq-quantum-node" />
+                  <rect x="128" y="34" width="6" height="14" rx="2" fill="#0F2647" />
                 </g>
 
-                <line x1="545" y1="247" x2="780" y2="247" stroke="#0F2647" stroke-width="2.4" />
-                <text x="662" y="266" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="13.5" font-weight="700">Canal físico</text>
-                <path class="q-link-flow" d="M 545 230 C 590 196, 735 196, 780 230" fill="none" stroke="#1649C4" stroke-width="3" />
-                <text x="662" y="196" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="14" font-weight="800">Par EPR + Purificação</text>
+                <!-- Repetidor R1 (2 memórias + interface de rede) -->
+                <text x="415" y="254" fill="#1649C4" font-family="Poppins, sans-serif" font-size="15.5" font-weight="800">Repetidor R1</text>
+                <g transform="translate(415, 264)">
+                  <rect x="0" y="0" width="130" height="78" rx="10" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.5" />
+                  <circle cx="14" cy="11" r="2.5" fill="#119949" />
+                  <circle cx="23" cy="11" r="2.5" fill="#1649C4" />
+                  <rect x="94" y="8.5" width="12" height="5" rx="1.5" fill="#0F2647" />
+                  <rect x="110" y="8.5" width="12" height="5" rx="1.5" fill="#7A9CE0" />
+                  <rect x="-4" y="34" width="6" height="14" rx="2" fill="#0F2647" />
+                  <rect x="128" y="34" width="6" height="14" rx="2" fill="#0F2647" />
+                  <!-- 2 soquetes de memória em R1 -->
+                  <circle cx="37" cy="29" r="16" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.8" stroke-dasharray="4 3" />
+                  <circle cx="93" cy="29" r="16" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.8" stroke-dasharray="4 3" />
+                  <!-- Interface de rede na base -->
+                  <rect x="10" y="54" width="110" height="16" rx="3" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.6" />
+                  <rect x="16" y="58" width="9" height="8" rx="1.5" fill="#0F2647" />
+                  <rect x="29" y="58" width="9" height="8" rx="1.5" fill="#0F2647" />
+                  <rect x="42" y="58" width="9" height="8" rx="1.5" fill="#0F2647" />
+                  <rect x="55" y="58" width="9" height="8" rx="1.5" fill="#0F2647" />
+                  <circle cx="98" cy="62" r="2.6" fill="#119949" />
+                  <circle cx="109" cy="62" r="2.6" fill="#1649C4" />
+                </g>
 
-                <text x="795" y="211" fill="#000000" font-family="Poppins, sans-serif" font-size="14.5" font-weight="700">Bob</text>
-                <g transform="translate(780, 222)">
-                  <use href="#cvq-quantum-rack" />
+                <!-- Bob -->
+                <text x="780" y="254" fill="#1649C4" font-family="Poppins, sans-serif" font-size="15.5" font-weight="800">Bob</text>
+                <g transform="translate(780, 264)">
+                  <use href="#cvq-quantum-node" />
+                  <rect x="-4" y="34" width="6" height="14" rx="2" fill="#0F2647" />
+                </g>
+
+                <!-- Qubits (bolinhas) nas memórias de Alice e Bob -->
+                <circle cx="110" cy="293" r="11.5" fill="#1649C4" stroke="#0F2647" stroke-width="2" />
+                <circle cx="845" cy="293" r="11.5" fill="#1649C4" stroke="#0F2647" stroke-width="2" />
+
+                <!-- Passo 3: Pares EPR locais (bolinhas de R1 ativas em azul + cordinhas) -->
+                <g data-step-only="3">
+                  <circle cx="452" cy="293" r="11.5" fill="#1649C4" stroke="#0F2647" stroke-width="2" />
+                  <circle cx="508" cy="293" r="11.5" fill="#1649C4" stroke="#0F2647" stroke-width="2" />
+                  <path class="q-link-flow" d="M 122 286 C 190 220, 372 220, 440 286" fill="none" stroke="#1649C4" stroke-width="3.2" />
+                  <path class="q-link-flow" d="M 520 286 C 588 220, 765 220, 833 286" fill="none" stroke="#1649C4" stroke-width="3.2" />
+                  <text x="281" y="226" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="14.5" font-weight="800">Par EPR + Purificação</text>
+                  <text x="676" y="226" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="14.5" font-weight="800">Par EPR + Purificação</text>
                 </g>
               </g>
 
-              <!-- (B) COMUNICAÇÃO QUÂNTICA - ETAPA 2 -->
-              <g data-step="3">
-                <line x1="40" y1="288" x2="920" y2="288" stroke="#7A9CE0" stroke-width="1.2" stroke-dasharray="5 5" />
-                <text x="40" y="312" fill="#000000" font-family="Poppins, sans-serif" font-size="14" font-weight="700">Etapa 2: Troca de entrelaçamento (swapping) e enlace EPR fim a fim</text>
+              <!-- Passo 4: Interação em R1 (Swapping) consome os qubits de R1 (cinza) e gera o enlace fim a fim -->
+              <g data-step="4">
+                <!-- Interação entre as duas bolinhas dentro de R1 (agora consumidas em cinza) -->
+                <line x1="464" y1="293" x2="496" y2="293" stroke="#F47A1F" stroke-width="3.6" stroke-linecap="round" />
+                <circle class="q-pulse-ring" cx="480" cy="293" r="28" stroke="#F47A1F" stroke-width="2.2" fill="none" />
+                <circle cx="452" cy="293" r="11.5" fill="#CBD5E1" stroke="#475569" stroke-width="2" />
+                <circle cx="508" cy="293" r="11.5" fill="#CBD5E1" stroke="#475569" stroke-width="2" />
+                <text x="480" y="366" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="15" font-weight="800">Entanglement Swapping</text>
 
-                <text x="68" y="340" fill="#000000" font-family="Poppins, sans-serif" font-size="14.5" font-weight="700">Alice</text>
-                <g transform="translate(45, 352)">
-                  <use href="#cvq-quantum-rack" />
-                </g>
-
-                <line x1="175" y1="377" x2="415" y2="377" stroke="#0F2647" stroke-width="2.2" />
-
-                <circle cx="420" cy="336" r="10" fill="#1649C4" />
-                <text x="420" y="340" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">B.3</text>
-                <text x="438" y="341" fill="#000000" font-family="Poppins, sans-serif" font-size="14.5" font-weight="700">Repetidor R1</text>
-                <g transform="translate(415, 352)">
-                  <use href="#cvq-quantum-rack" />
-                </g>
-                <text x="480" y="424" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="14" font-weight="800">Entanglement Swapping</text>
-
-                <line x1="545" y1="377" x2="780" y2="377" stroke="#0F2647" stroke-width="2.2" />
-
-                <text x="795" y="340" fill="#000000" font-family="Poppins, sans-serif" font-size="14.5" font-weight="700">Bob</text>
-                <g transform="translate(780, 352)">
-                  <use href="#cvq-quantum-rack" />
-                </g>
-
-                <!-- Enlace EPR fim a fim animado -->
-                <path class="q-link-flow" d="M 110 404 C 110 498, 845 498, 845 404" fill="none" stroke="#119949" stroke-width="3.8" />
-                <circle cx="290" cy="524" r="10" fill="#119949" />
-                <text x="290" y="528" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">B.4</text>
-                <text x="308" y="529" fill="#119949" font-family="Poppins, sans-serif" font-size="15.5" font-weight="800">Enlace EPR fim a fim estabelecido entre Alice e Bob</text>
+                <!-- Grande enlace EPR fim a fim entre a bolinha de Alice e a bolinha de Bob -->
+                <path class="q-link-flow" d="M 110 307 C 110 472, 845 472, 845 307" fill="none" stroke="#119949" stroke-width="4" />
+                <text x="480" y="468" text-anchor="middle" fill="#119949" font-family="Poppins, sans-serif" font-size="16" font-weight="800">Enlace EPR fim a fim estabelecido entre Alice e Bob</text>
               </g>
             </svg>
           </div>

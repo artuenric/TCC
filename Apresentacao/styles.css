@@ -1945,6 +1945,31 @@ body {
   }
 }
 
+/* No diagrama de Redes Quânticas (Slide 9), trocar etapas apenas com fade-in sem deslocamento vertical */
+.cvq-svg [data-step] {
+  transform: none;
+  transition: opacity 0.28s ease;
+}
+
+.cvq-svg [data-step].is-step-visible {
+  transform: none;
+}
+
+.cvq-svg [data-step-only] {
+  transform: none;
+}
+
+.cvq-svg [data-step-only].is-step-visible {
+  display: inline;
+  transform: none;
+  animation: cvqFadeIn 0.28s ease forwards;
+}
+
+@keyframes cvqFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* Impressão / Exportação estática para PDF 16:9 */
 @media print {
   @page {
