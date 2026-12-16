@@ -131,9 +131,9 @@ window.DECK_SECTIONS.push(`
             </ul>
 
             <div class="prop-visual">
-              <svg class="prop-svg" viewBox="0 0 540 300" fill="none" role="img" aria-label="Nó de rede quântico com cinco espaços de memória, alocação de qubits, enlace EPR pontilhado com perda de opacidade e decoerência até descarte por TTL">
+              <svg class="prop-svg" viewBox="0 0 540 300" fill="none" role="img" aria-label="Nó de rede quântico com cinco espaços de memória, alocação de qubits, enlace EPR animado em q5 e decoerência até descarte por TTL">
                 <defs>
-                  <linearGradient id="physEprFadeGrad" x1="322" y1="150" x2="532" y2="150" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="physEprFadeGrad" x1="394" y1="150" x2="532" y2="150" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#1649C4" stop-opacity="1" />
                     <stop offset="55%" stop-color="#1649C4" stop-opacity="0.7" />
                     <stop offset="100%" stop-color="#1649C4" stop-opacity="0" />
@@ -145,62 +145,99 @@ window.DECK_SECTIONS.push(`
 
                 <!-- Chassi do hardware inventado com 5 espaços de memória -->
                 <rect x="28" y="72" width="408" height="170" rx="14" fill="#FFFFFF" stroke="#1649C4" stroke-width="3" />
-                <circle cx="48" cy="90" r="3.4" fill="#119949" />
-                <circle cx="62" cy="90" r="3.4" fill="#1649C4" />
-                <rect x="378" y="86" width="18" height="7" rx="2" fill="#0F2647" />
-                <rect x="402" y="86" width="18" height="7" rx="2" fill="#7A9CE0" />
+                <!-- Linha transversal superior -->
+                <line x1="28" y1="106" x2="436" y2="106" stroke="#C2D1F0" stroke-width="2" />
+                <!-- Botão superior + LEDs -->
+                <rect x="44" y="82" width="22" height="14" rx="4" fill="#0F2647" />
+                <circle cx="55" cy="89" r="3.2" fill="#FFFFFF" />
+                <circle cx="78" cy="89" r="3.4" fill="#119949" />
+                <circle cx="91" cy="89" r="3.4" fill="#1649C4" />
+                <!-- Selo quântico no topo direito -->
+                <g transform="translate(362, 89)" stroke="#1649C4" stroke-width="1.4" fill="none">
+                  <ellipse cx="0" cy="0" rx="10" ry="3.8" />
+                  <ellipse cx="0" cy="0" rx="10" ry="3.8" transform="rotate(60)" />
+                  <ellipse cx="0" cy="0" rx="10" ry="3.8" transform="rotate(120)" />
+                  <circle cx="0" cy="0" r="1.8" fill="#1649C4" stroke="none" />
+                </g>
+                <rect x="382" y="85.5" width="16" height="7" rx="2" fill="#0F2647" />
+                <rect x="403" y="85.5" width="16" height="7" rx="2" fill="#7A9CE0" />
                 <!-- Porta de enlace à direita -->
                 <rect x="434" y="138" width="8" height="24" rx="2.5" fill="#0F2647" />
 
                 <!-- 5 espaços vazios de memória quântica -->
-                <circle cx="88" cy="150" r="24" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="2.2" stroke-dasharray="4 3" />
-                <circle cx="160" cy="150" r="24" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="2.2" stroke-dasharray="4 3" />
-                <circle cx="232" cy="150" r="24" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="2.2" stroke-dasharray="4 3" />
-                <circle cx="304" cy="150" r="24" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="2.2" stroke-dasharray="4 3" />
-                <circle cx="376" cy="150" r="24" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="2.2" stroke-dasharray="4 3" />
+                <circle cx="88" cy="154" r="24" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="2.2" stroke-dasharray="4 3" />
+                <circle cx="160" cy="154" r="24" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="2.2" stroke-dasharray="4 3" />
+                <circle cx="232" cy="154" r="24" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="2.2" stroke-dasharray="4 3" />
+                <circle cx="304" cy="154" r="24" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="2.2" stroke-dasharray="4 3" />
+                <circle cx="376" cy="154" r="24" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="2.2" stroke-dasharray="4 3" />
 
-                <!-- Interface de rede na base -->
+                <!-- Interface de rede na base com mais entradas de cabos -->
                 <rect x="46" y="206" width="372" height="22" rx="4.5" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.8" />
-                <rect x="56" y="212" width="12" height="10" rx="2" fill="#0F2647" />
-                <rect x="74" y="212" width="12" height="10" rx="2" fill="#0F2647" />
-                <rect x="92" y="212" width="12" height="10" rx="2" fill="#0F2647" />
-                <rect x="110" y="212" width="12" height="10" rx="2" fill="#0F2647" />
+                <rect x="56" y="212" width="11" height="10" rx="2" fill="#0F2647" />
+                <rect x="73" y="212" width="11" height="10" rx="2" fill="#0F2647" />
+                <rect x="90" y="212" width="11" height="10" rx="2" fill="#0F2647" />
+                <rect x="107" y="212" width="11" height="10" rx="2" fill="#0F2647" />
+                <rect x="124" y="212" width="11" height="10" rx="2" fill="#0F2647" />
+                <rect x="141" y="212" width="11" height="10" rx="2" fill="#0F2647" />
+                <rect x="158" y="212" width="11" height="10" rx="2" fill="#0F2647" />
+                <rect x="175" y="212" width="11" height="10" rx="2" fill="#0F2647" />
+                <rect x="192" y="212" width="11" height="10" rx="2" fill="#0F2647" />
+                <rect x="209" y="212" width="11" height="10" rx="2" fill="#0F2647" />
                 <circle cx="386" cy="217" r="3.4" fill="#119949" />
                 <circle cx="401" cy="217" r="3.4" fill="#1649C4" />
 
-                <!-- Passo 1 e 2: 4 qubits alocados nos espaços 1 a 4 -->
-                <g data-step-range="1-2">
+                <!-- Passo 1: 5 qubits alocados nos espaços 1 a 5 -->
+                <g data-step-only="1">
                   <g class="phys-qubit-pop phys-qubit-pop--1">
-                    <circle cx="88" cy="150" r="18" fill="#1649C4" stroke="#0F2647" stroke-width="2.2" />
-                    <text x="88" y="155" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">q1</text>
+                    <circle cx="88" cy="154" r="18" fill="#1649C4" stroke="#0F2647" stroke-width="2.2" />
+                    <text x="88" y="159" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">q1</text>
                   </g>
                   <g class="phys-qubit-pop phys-qubit-pop--2">
-                    <circle cx="160" cy="150" r="18" fill="#1649C4" stroke="#0F2647" stroke-width="2.2" />
-                    <text x="160" y="155" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">q2</text>
+                    <circle cx="160" cy="154" r="18" fill="#1649C4" stroke="#0F2647" stroke-width="2.2" />
+                    <text x="160" y="159" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">q2</text>
                   </g>
                   <g class="phys-qubit-pop phys-qubit-pop--3">
-                    <circle cx="232" cy="150" r="18" fill="#1649C4" stroke="#0F2647" stroke-width="2.2" />
-                    <text x="232" y="155" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">q3</text>
+                    <circle cx="232" cy="154" r="18" fill="#1649C4" stroke="#0F2647" stroke-width="2.2" />
+                    <text x="232" y="159" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">q3</text>
                   </g>
                   <g class="phys-qubit-pop phys-qubit-pop--4">
-                    <circle cx="304" cy="150" r="18" fill="#1649C4" stroke="#0F2647" stroke-width="2.2" />
-                    <text x="304" y="155" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">q4</text>
+                    <circle cx="304" cy="154" r="18" fill="#1649C4" stroke="#0F2647" stroke-width="2.2" />
+                    <text x="304" y="159" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">q4</text>
+                  </g>
+                  <g class="phys-qubit-pop phys-qubit-pop--5">
+                    <circle cx="376" cy="154" r="18" fill="#1649C4" stroke="#0F2647" stroke-width="2.2" />
+                    <text x="376" y="159" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">q5</text>
                   </g>
                 </g>
 
-                <!-- Passo 2: Linha pontilhada do par EPR saindo do último qubit e perdendo opacidade -->
+                <!-- Passo 2: q5 emaranhado com campo de força pulsante e linha EPR animada -->
                 <g data-step-only="2">
-                  <line x1="322" y1="150" x2="532" y2="150" stroke="url(#physEprFadeGrad)" stroke-width="3.6" stroke-dasharray="7 6" stroke-linecap="round" />
-                  <text x="486" y="134" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800">EPR</text>
+                  <circle cx="88" cy="154" r="18" fill="#1649C4" stroke="#0F2647" stroke-width="2.2" />
+                  <text x="88" y="159" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">q1</text>
+                  <circle cx="160" cy="154" r="18" fill="#1649C4" stroke="#0F2647" stroke-width="2.2" />
+                  <text x="160" y="159" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">q2</text>
+                  <circle cx="232" cy="154" r="18" fill="#1649C4" stroke="#0F2647" stroke-width="2.2" />
+                  <text x="232" y="159" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">q3</text>
+                  <circle cx="304" cy="154" r="18" fill="#1649C4" stroke="#0F2647" stroke-width="2.2" />
+                  <text x="304" y="159" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">q4</text>
+
+                  <!-- Linha pontilhada animada saindo de q5 e perdendo opacidade -->
+                  <line class="phys-epr-line-flow" x1="394" y1="154" x2="532" y2="154" stroke="url(#physEprFadeGrad)" stroke-width="3.6" stroke-dasharray="7 6" stroke-linecap="round" />
+                  <text x="486" y="136" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800">EPR</text>
+
+                  <!-- Campo de força pulsante em volta de q5 -->
+                  <circle class="phys-epr-aura" cx="376" cy="154" r="24" stroke="#4B72C4" stroke-width="2.6" fill="none" />
+                  <circle class="phys-qubit-epr-blink" cx="376" cy="154" r="18" fill="#1649C4" stroke="#0F2647" stroke-width="2.4" />
+                  <text x="376" y="159" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800">q5</text>
                 </g>
 
-                <!-- Passo 3: Decoerência (azul -> amarelo -> vermelho -> cinza -> some) e TTL -->
+                <!-- Passo 3: Decoerência (azul -> amarelo -> vermelho -> cinza -> some) sem linha EPR -->
                 <g data-step-only="3">
-                  <line class="phys-epr-fade-ttl" x1="322" y1="150" x2="532" y2="150" stroke="url(#physEprFadeGrad)" stroke-width="3.6" stroke-dasharray="7 6" stroke-linecap="round" />
-                  <circle class="phys-qubit-decoh" cx="88" cy="150" r="18" stroke-width="2.2" />
-                  <circle class="phys-qubit-decoh phys-qubit-decoh--2" cx="160" cy="150" r="18" stroke-width="2.2" />
-                  <circle class="phys-qubit-decoh phys-qubit-decoh--3" cx="232" cy="150" r="18" stroke-width="2.2" />
-                  <circle class="phys-qubit-decoh phys-qubit-decoh--4" cx="304" cy="150" r="18" stroke-width="2.2" />
+                  <circle class="phys-qubit-decoh" cx="88" cy="154" r="18" stroke-width="2.2" />
+                  <circle class="phys-qubit-decoh phys-qubit-decoh--2" cx="160" cy="154" r="18" stroke-width="2.2" />
+                  <circle class="phys-qubit-decoh phys-qubit-decoh--3" cx="232" cy="154" r="18" stroke-width="2.2" />
+                  <circle class="phys-qubit-decoh phys-qubit-decoh--4" cx="304" cy="154" r="18" stroke-width="2.2" />
+                  <circle class="phys-qubit-decoh phys-qubit-decoh--5" cx="376" cy="154" r="18" stroke-width="2.2" />
                 </g>
               </svg>
             </div>

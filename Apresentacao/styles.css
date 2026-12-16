@@ -2095,9 +2095,10 @@ body {
 }
 
 .phys-qubit-pop--1 { animation-delay: 0.05s; }
-.phys-qubit-pop--2 { animation-delay: 0.22s; }
-.phys-qubit-pop--3 { animation-delay: 0.39s; }
-.phys-qubit-pop--4 { animation-delay: 0.56s; }
+.phys-qubit-pop--2 { animation-delay: 0.2s; }
+.phys-qubit-pop--3 { animation-delay: 0.35s; }
+.phys-qubit-pop--4 { animation-delay: 0.5s; }
+.phys-qubit-pop--5 { animation-delay: 0.65s; }
 
 @keyframes physQubitPop {
   from {
@@ -2110,15 +2111,55 @@ body {
   }
 }
 
+.phys-epr-line-flow {
+  animation: physEprLineFlow 1.1s linear infinite;
+}
+
+@keyframes physEprLineFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -26; }
+}
+
+.phys-epr-aura {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: physEprAura 1.8s ease-out infinite;
+}
+
+@keyframes physEprAura {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.85);
+  }
+  70% {
+    opacity: 0.25;
+    transform: scale(1.38);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.48);
+  }
+}
+
+.phys-qubit-epr-blink {
+  animation: physEprBlink 1.8s ease-in-out infinite;
+}
+
+@keyframes physEprBlink {
+  0%, 100% { fill: #1649C4; }
+  50% { fill: #4B72C4; }
+}
+
 .phys-qubit-decoh {
   transform-box: fill-box;
   transform-origin: center;
   animation: physDecohTTL 5.5s ease-in-out infinite;
 }
 
-.phys-qubit-decoh--2 { animation-delay: 0.35s; }
-.phys-qubit-decoh--3 { animation-delay: 0.7s; }
-.phys-qubit-decoh--4 { animation-delay: 1.05s; }
+.phys-qubit-decoh--2 { animation-delay: 0.3s; }
+.phys-qubit-decoh--3 { animation-delay: 0.6s; }
+.phys-qubit-decoh--4 { animation-delay: 0.9s; }
+.phys-qubit-decoh--5 { animation-delay: 1.2s; }
 
 @keyframes physDecohTTL {
   0%, 15% {
@@ -2157,17 +2198,6 @@ body {
     opacity: 1;
     transform: scale(1);
   }
-}
-
-.phys-epr-fade-ttl {
-  animation: physEprFadeTTL 5.5s ease-in-out infinite;
-  animation-delay: 1.05s;
-}
-
-@keyframes physEprFadeTTL {
-  0%, 55% { opacity: 1; }
-  75%, 94% { opacity: 0; }
-  100% { opacity: 1; }
 }
 
 /* Impressão / Exportação estática para PDF 16:9 */
