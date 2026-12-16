@@ -260,30 +260,56 @@ window.DECK_SECTIONS.push(`
             </ul>
 
             <div class="fund-visual">
-              <!-- Passo 1: Dois qubits entrelaçados -->
+              <!-- Passo 1: Dois qubits entrelaçados (pulso, correlação e colapso na medição) -->
               <div class="fund-step-panel" data-step-only="1">
-                <svg class="fund-svg" viewBox="0 0 480 270" fill="none" role="img" aria-label="Dois qubits entrelaçados mantendo correlação quântica à distância">
-                  <rect x="24" y="34" width="432" height="202" rx="16" fill="#F2F4F8" stroke="#1649C4" stroke-width="2.5" />
-                  <line x1="138" y1="135" x2="342" y2="135" stroke="#C2D1F0" stroke-width="5" />
-                  <line class="q-link-flow" x1="138" y1="135" x2="342" y2="135" stroke="#1649C4" stroke-width="4" />
+                <svg class="fund-svg" viewBox="0 0 500 280" fill="none" role="img" aria-label="Animação de dois qubits recebendo pulso de entrelaçamento, oscilando em correlação e colapsando simultaneamente para |1⟩ ao serem medidos">
+                  <text x="250" y="36" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="20" font-weight="800">Correlação Quântica</text>
 
-                  <circle class="q-pulse-ring" cx="138" cy="135" r="42" stroke="#4B72C4" stroke-width="2" fill="none" />
-                  <circle cx="138" cy="135" r="32" fill="#1649C4" />
-                  <text x="138" y="142" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">qA</text>
+                  <!-- Pulso / onda que cresce a partir do centro (250, 138) -->
+                  <g transform="translate(250, 138)">
+                    <circle class="epr-center-ring" cx="0" cy="0" r="24" stroke="#1649C4" stroke-width="2.6" fill="none" />
+                    <g class="epr-wave-wrap">
+                      <path class="epr-wave-path" d="M -122 0 Q -102 -18, -82 0 T -41 0 T 0 0 T 41 0 T 82 0 T 122 0" stroke="#1649C4" stroke-width="3.6" stroke-linecap="round" fill="none" />
+                    </g>
+                  </g>
 
-                  <circle class="q-pulse-ring" cx="342" cy="135" r="42" stroke="#4B72C4" stroke-width="2" fill="none" />
-                  <circle cx="342" cy="135" r="32" fill="#1649C4" />
-                  <text x="342" y="142" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">qB</text>
+                  <!-- Qubits sincronizados (movem juntos de forma simétrica) -->
+                  <g class="epr-qubits-sync">
+                    <!-- Qubit A (esquerda) -->
+                    <g transform="translate(128, 138)">
+                      <circle class="epr-pulse-ring" cx="0" cy="0" r="42" stroke="#4B72C4" stroke-width="2.2" fill="none" />
+                    </g>
+                    <circle class="epr-qubit-circle" cx="128" cy="138" r="34" fill="#CBD5E1" stroke="#475569" stroke-width="2.8" />
+                    <text class="epr-qubit-label-init" x="128" y="145" text-anchor="middle" fill="#0F2647" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">qA</text>
+                    <text class="epr-qubit-label-blue" x="128" y="145" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">qA</text>
+                    <text class="epr-qubit-label-collapsed" x="128" y="146" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800">|1⟩</text>
 
-                  <text x="240" y="114" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="15" font-weight="800">Correlação Quântica</text>
-                  <text x="240" y="212" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="15" font-weight="600">Medir um qubit define instantaneamente o estado do outro</text>
+                    <!-- Qubit B (direita) -->
+                    <g transform="translate(372, 138)">
+                      <circle class="epr-pulse-ring" cx="0" cy="0" r="42" stroke="#4B72C4" stroke-width="2.2" fill="none" />
+                    </g>
+                    <circle class="epr-qubit-circle" cx="372" cy="138" r="34" fill="#CBD5E1" stroke="#475569" stroke-width="2.8" />
+                    <text class="epr-qubit-label-init" x="372" y="145" text-anchor="middle" fill="#0F2647" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">qB</text>
+                    <text class="epr-qubit-label-blue" x="372" y="145" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">qB</text>
+                    <text class="epr-qubit-label-collapsed" x="372" y="146" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800">|1⟩</text>
+                  </g>
+
+                  <!-- Lupa sobre o qubit da esquerda (medição) -->
+                  <g transform="translate(150, 114)">
+                    <g class="epr-magnifier">
+                      <circle cx="0" cy="0" r="19" fill="#FFFFFF" fill-opacity="0.35" stroke="#0F2647" stroke-width="3.4" />
+                      <path d="M -9 -9 A 12 12 0 0 1 5 -11" stroke="#1649C4" stroke-width="2.2" stroke-linecap="round" fill="none" />
+                      <line x1="14" y1="14" x2="29" y2="29" stroke="#0F2647" stroke-width="5" stroke-linecap="round" />
+                    </g>
+                  </g>
+
+                  <text x="250" y="246" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="15.5" font-weight="600">Medir um qubit define instantaneamente o estado do outro</text>
                 </svg>
               </div>
 
               <!-- Passo 2: Par EPR distribuído entre Alice e Bob -->
               <div class="fund-step-panel" data-step-only="2">
                 <svg class="fund-svg" viewBox="0 0 480 270" fill="none" role="img" aria-label="Fonte distribuindo par EPR entre Alice e Bob">
-                  <rect x="24" y="34" width="432" height="202" rx="16" fill="#F2F4F8" stroke="#0F2647" stroke-width="2.5" />
                   <line x1="112" y1="142" x2="240" y2="96" stroke="#C2D1F0" stroke-width="4" />
                   <line x1="368" y1="142" x2="240" y2="96" stroke="#C2D1F0" stroke-width="4" />
                   <line class="q-link-flow" x1="240" y1="96" x2="112" y2="142" stroke="#1649C4" stroke-width="3.5" />
@@ -299,15 +325,13 @@ window.DECK_SECTIONS.push(`
                   <circle cx="368" cy="154" r="30" fill="#FFFFFF" stroke="#1649C4" stroke-width="3" />
                   <text x="368" y="160" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="16" font-weight="800">Bob</text>
 
-                  <text x="240" y="214" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">|Φ+⟩ = (|00⟩ + |11⟩) / √2</text>
+                  <text x="240" y="224" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">|Φ+⟩ = (|00⟩ + |11⟩) / √2</text>
                 </svg>
               </div>
 
               <!-- Passo 3: Natureza probabilística -->
               <div class="fund-step-panel" data-step-only="3">
                 <svg class="fund-svg" viewBox="0 0 480 270" fill="none" role="img" aria-label="Operações quânticas com resultado probabilístico entre sucesso e nova tentativa">
-                  <rect x="24" y="34" width="432" height="202" rx="16" fill="#F2F4F8" stroke="#1649C4" stroke-width="2.5" />
-
                   <!-- Bloco Operação -->
                   <rect x="50" y="102" width="136" height="66" rx="12" fill="#1649C4" />
                   <text x="118" y="132" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="15" font-weight="700">Operação EPR</text>
