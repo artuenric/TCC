@@ -1442,6 +1442,41 @@ body {
   98%, 100% { opacity: 0; transform: translate(16px, -16px) scale(0.85); }
 }
 
+/* Distribuição de par EPR entre Alice e Bob (Slide 8 - Passo 2, ciclo 6.5s) */
+.epr-dist-left {
+  animation: eprDistLeft 6.5s ease-in-out infinite;
+}
+
+.epr-dist-right {
+  animation: eprDistRight 6.5s ease-in-out infinite;
+}
+
+@keyframes eprDistLeft {
+  0% { transform: translateX(0px) scale(0.6); opacity: 0; fill: #1649C4; stroke: #0F2647; }
+  8% { transform: translateX(0px) scale(1); opacity: 1; fill: #1649C4; stroke: #0F2647; }
+  32% { transform: translateX(-163px) scale(1); opacity: 1; fill: #1649C4; stroke: #0F2647; }
+  40% { transform: translateX(-159px) scale(1); opacity: 1; fill: #1649C4; stroke: #0F2647; }
+  48% { transform: translateX(-167px) scale(1); opacity: 1; fill: #1649C4; stroke: #0F2647; }
+  56% { transform: translateX(-160px) scale(1); opacity: 1; fill: #1649C4; stroke: #0F2647; }
+  64% { transform: translateX(-166px) scale(1); opacity: 1; fill: #1649C4; stroke: #0F2647; }
+  72% { transform: translateX(-163px) scale(1); opacity: 1; fill: #1649C4; stroke: #0F2647; }
+  78%, 92% { transform: translateX(-163px) scale(1); opacity: 1; fill: #CBD5E1; stroke: #475569; }
+  97%, 100% { transform: translateX(-163px) scale(0.8); opacity: 0; fill: #CBD5E1; stroke: #475569; }
+}
+
+@keyframes eprDistRight {
+  0% { transform: translateX(0px) scale(0.6); opacity: 0; fill: #1649C4; stroke: #0F2647; }
+  8% { transform: translateX(0px) scale(1); opacity: 1; fill: #1649C4; stroke: #0F2647; }
+  32% { transform: translateX(163px) scale(1); opacity: 1; fill: #1649C4; stroke: #0F2647; }
+  40% { transform: translateX(167px) scale(1); opacity: 1; fill: #1649C4; stroke: #0F2647; }
+  48% { transform: translateX(159px) scale(1); opacity: 1; fill: #1649C4; stroke: #0F2647; }
+  56% { transform: translateX(166px) scale(1); opacity: 1; fill: #1649C4; stroke: #0F2647; }
+  64% { transform: translateX(160px) scale(1); opacity: 1; fill: #1649C4; stroke: #0F2647; }
+  72% { transform: translateX(163px) scale(1); opacity: 1; fill: #1649C4; stroke: #0F2647; }
+  78%, 92% { transform: translateX(163px) scale(1); opacity: 1; fill: #CBD5E1; stroke: #475569; }
+  97%, 100% { transform: translateX(163px) scale(0.8); opacity: 0; fill: #CBD5E1; stroke: #475569; }
+}
+
 /* Slide 4: Principais Aplicações (grade 2x2 limpa sem cards/sombras) */
 .apps-grid {
   display: grid;

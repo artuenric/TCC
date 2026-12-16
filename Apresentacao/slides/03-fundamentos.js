@@ -260,13 +260,11 @@ window.DECK_SECTIONS.push(`
             </ul>
 
             <div class="fund-visual">
-              <!-- Passo 1: Dois qubits entrelaçados (pulso, correlação e colapso na medição) -->
+              <!-- Passo 1: Dois qubits entrelaçados (pulso chicote, correlação e colapso na medição) -->
               <div class="fund-step-panel" data-step-only="1">
                 <svg class="fund-svg" viewBox="0 0 500 280" fill="none" role="img" aria-label="Animação de dois qubits recebendo pulso de entrelaçamento, oscilando em correlação e colapsando simultaneamente para |1⟩ ao serem medidos">
-                  <text x="250" y="36" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="20" font-weight="800">Correlação Quântica</text>
-
-                  <!-- Pulso / onda que cresce a partir do centro (250, 138) -->
-                  <g transform="translate(250, 138)">
+                  <!-- Pulso / onda que cresce a partir do centro (250, 140) -->
+                  <g transform="translate(250, 140)">
                     <circle class="epr-center-ring" cx="0" cy="0" r="24" stroke="#1649C4" stroke-width="2.6" fill="none" />
                     <g class="epr-wave-wrap">
                       <path class="epr-wave-path" d="M -122 0 Q -102 -18, -82 0 T -41 0 T 0 0 T 41 0 T 82 0 T 122 0" stroke="#1649C4" stroke-width="3.6" stroke-linecap="round" fill="none" />
@@ -276,56 +274,81 @@ window.DECK_SECTIONS.push(`
                   <!-- Qubits sincronizados (movem juntos de forma simétrica) -->
                   <g class="epr-qubits-sync">
                     <!-- Qubit A (esquerda) -->
-                    <g transform="translate(128, 138)">
-                      <circle class="epr-pulse-ring" cx="0" cy="0" r="42" stroke="#4B72C4" stroke-width="2.2" fill="none" />
+                    <g transform="translate(128, 140)">
+                      <circle class="epr-pulse-ring" cx="0" cy="0" r="60" stroke="#4B72C4" stroke-width="2.4" fill="none" />
                     </g>
-                    <circle class="epr-qubit-circle" cx="128" cy="138" r="34" fill="#CBD5E1" stroke="#475569" stroke-width="2.8" />
-                    <text class="epr-qubit-label-init" x="128" y="145" text-anchor="middle" fill="#0F2647" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">qA</text>
-                    <text class="epr-qubit-label-blue" x="128" y="145" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">qA</text>
-                    <text class="epr-qubit-label-collapsed" x="128" y="146" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800">|1⟩</text>
+                    <circle class="epr-qubit-circle" cx="128" cy="140" r="50" fill="#CBD5E1" stroke="#475569" stroke-width="3" />
+                    <text class="epr-qubit-label-init" x="128" y="149" text-anchor="middle" fill="#0F2647" font-family="JetBrains Mono, monospace" font-size="24" font-weight="800">qA</text>
+                    <text class="epr-qubit-label-blue" x="128" y="149" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="24" font-weight="800">qA</text>
+                    <text class="epr-qubit-label-collapsed" x="128" y="150" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">|1⟩</text>
 
                     <!-- Qubit B (direita) -->
-                    <g transform="translate(372, 138)">
-                      <circle class="epr-pulse-ring" cx="0" cy="0" r="42" stroke="#4B72C4" stroke-width="2.2" fill="none" />
+                    <g transform="translate(372, 140)">
+                      <circle class="epr-pulse-ring" cx="0" cy="0" r="60" stroke="#4B72C4" stroke-width="2.4" fill="none" />
                     </g>
-                    <circle class="epr-qubit-circle" cx="372" cy="138" r="34" fill="#CBD5E1" stroke="#475569" stroke-width="2.8" />
-                    <text class="epr-qubit-label-init" x="372" y="145" text-anchor="middle" fill="#0F2647" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">qB</text>
-                    <text class="epr-qubit-label-blue" x="372" y="145" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">qB</text>
-                    <text class="epr-qubit-label-collapsed" x="372" y="146" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800">|1⟩</text>
+                    <circle class="epr-qubit-circle" cx="372" cy="140" r="50" fill="#CBD5E1" stroke="#475569" stroke-width="3" />
+                    <text class="epr-qubit-label-init" x="372" y="149" text-anchor="middle" fill="#0F2647" font-family="JetBrains Mono, monospace" font-size="24" font-weight="800">qB</text>
+                    <text class="epr-qubit-label-blue" x="372" y="149" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="24" font-weight="800">qB</text>
+                    <text class="epr-qubit-label-collapsed" x="372" y="150" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="28" font-weight="800">|1⟩</text>
                   </g>
 
                   <!-- Lupa sobre o qubit da esquerda (medição) -->
-                  <g transform="translate(150, 114)">
+                  <g transform="translate(160, 106)">
                     <g class="epr-magnifier">
-                      <circle cx="0" cy="0" r="19" fill="#FFFFFF" fill-opacity="0.35" stroke="#0F2647" stroke-width="3.4" />
-                      <path d="M -9 -9 A 12 12 0 0 1 5 -11" stroke="#1649C4" stroke-width="2.2" stroke-linecap="round" fill="none" />
-                      <line x1="14" y1="14" x2="29" y2="29" stroke="#0F2647" stroke-width="5" stroke-linecap="round" />
+                      <circle cx="0" cy="0" r="24" fill="#FFFFFF" fill-opacity="0.35" stroke="#0F2647" stroke-width="3.8" />
+                      <path d="M -11 -11 A 15 15 0 0 1 6 -14" stroke="#1649C4" stroke-width="2.6" stroke-linecap="round" fill="none" />
+                      <line x1="17" y1="17" x2="36" y2="36" stroke="#0F2647" stroke-width="5.8" stroke-linecap="round" />
                     </g>
                   </g>
-
-                  <text x="250" y="246" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="15.5" font-weight="600">Medir um qubit define instantaneamente o estado do outro</text>
                 </svg>
               </div>
 
               <!-- Passo 2: Par EPR distribuído entre Alice e Bob -->
               <div class="fund-step-panel" data-step-only="2">
-                <svg class="fund-svg" viewBox="0 0 480 270" fill="none" role="img" aria-label="Fonte distribuindo par EPR entre Alice e Bob">
-                  <line x1="112" y1="142" x2="240" y2="96" stroke="#C2D1F0" stroke-width="4" />
-                  <line x1="368" y1="142" x2="240" y2="96" stroke="#C2D1F0" stroke-width="4" />
-                  <line class="q-link-flow" x1="240" y1="96" x2="112" y2="142" stroke="#1649C4" stroke-width="3.5" />
-                  <line class="q-link-flow" x1="240" y1="96" x2="368" y2="142" stroke="#1649C4" stroke-width="3.5" />
+                <svg class="fund-svg" viewBox="0 0 500 270" fill="none" role="img" aria-label="Fonte EPR enviando pares de fótons pelo canal quântico para os dispositivos de rede de Alice e Bob">
+                  <!-- Canais quânticos estáticos -->
+                  <line x1="150" y1="126" x2="206" y2="126" stroke="#94A3B8" stroke-width="3.5" />
+                  <line x1="294" y1="126" x2="350" y2="126" stroke="#94A3B8" stroke-width="3.5" />
 
-                  <!-- Fonte EPR -->
-                  <rect x="190" y="68" width="100" height="44" rx="10" fill="#0F2647" />
-                  <text x="240" y="95" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">Par EPR</text>
+                  <!-- Dispositivo de Rede Quântico: Alice -->
+                  <text x="87" y="72" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="16" font-weight="800">Alice</text>
+                  <rect x="24" y="84" width="126" height="84" rx="10" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.6" />
+                  <!-- Botões, LEDs e porta óptica -->
+                  <circle cx="38" cy="96" r="2.8" fill="#119949" />
+                  <circle cx="47" cy="96" r="2.8" fill="#1649C4" />
+                  <rect x="112" y="93" width="12" height="6" rx="1.5" fill="#0F2647" />
+                  <rect x="128" y="93" width="12" height="6" rx="1.5" fill="#7A9CE0" />
+                  <rect x="148" y="119" width="6" height="14" rx="2" fill="#0F2647" />
+                  <!-- Espaço de memória -->
+                  <circle cx="87" cy="128" r="21" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="2" stroke-dasharray="4 3" />
 
-                  <!-- Alice e Bob -->
-                  <circle cx="112" cy="154" r="30" fill="#FFFFFF" stroke="#1649C4" stroke-width="3" />
-                  <text x="112" y="160" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="16" font-weight="800">Alice</text>
-                  <circle cx="368" cy="154" r="30" fill="#FFFFFF" stroke="#1649C4" stroke-width="3" />
-                  <text x="368" y="160" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="16" font-weight="800">Bob</text>
+                  <!-- Dispositivo de Rede Quântico: Bob -->
+                  <text x="413" y="72" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="16" font-weight="800">Bob</text>
+                  <rect x="350" y="84" width="126" height="84" rx="10" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.6" />
+                  <!-- Botões, LEDs e porta óptica -->
+                  <circle cx="462" cy="96" r="2.8" fill="#119949" />
+                  <circle cx="453" cy="96" r="2.8" fill="#1649C4" />
+                  <rect x="360" y="93" width="12" height="6" rx="1.5" fill="#7A9CE0" />
+                  <rect x="376" y="93" width="12" height="6" rx="1.5" fill="#0F2647" />
+                  <rect x="346" y="119" width="6" height="14" rx="2" fill="#0F2647" />
+                  <!-- Espaço de memória -->
+                  <circle cx="413" cy="128" r="21" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="2" stroke-dasharray="4 3" />
 
-                  <text x="240" y="224" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">|Φ+⟩ = (|00⟩ + |11⟩) / √2</text>
+                  <!-- Fonte EPR central (achatada estilo rack) -->
+                  <text x="250" y="90" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="15" font-weight="800">Fonte EPR</text>
+                  <rect x="206" y="102" width="88" height="48" rx="9" fill="#0F2647" />
+                  <circle cx="218" cy="113" r="2.3" fill="#119949" />
+                  <circle cx="225" cy="113" r="2.3" fill="#7A9CE0" />
+                  <polygon points="250,111 266,126 250,141 234,126" fill="none" stroke="#7A9CE0" stroke-width="2" />
+                  <circle cx="250" cy="126" r="4" fill="#FFFFFF" />
+
+                  <!-- Bolinhas (par EPR) viajando da Fonte para Alice e Bob -->
+                  <g transform="translate(250, 126)">
+                    <circle class="epr-dist-left" cx="0" cy="0" r="14" fill="#1649C4" stroke="#0F2647" stroke-width="2.2" />
+                    <circle class="epr-dist-right" cx="0" cy="0" r="14" fill="#1649C4" stroke="#0F2647" stroke-width="2.2" />
+                  </g>
+
+                  <text x="250" y="226" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">|Φ+⟩ = (|00⟩ + |11⟩) / √2</text>
                 </svg>
               </div>
 
