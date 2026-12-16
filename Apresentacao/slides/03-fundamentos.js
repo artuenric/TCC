@@ -41,78 +41,145 @@ window.DECK_SECTIONS.push(`
             </ul>
 
             <div class="fund-visual">
-              <!-- Passo 1: Bit clássico (0/1) vs Qubit (superposição) -->
+              <!-- Passo 1: Bit clássico (lâmpada apagada/acesa) vs Qubit (Esfera de Bloch) -->
               <div class="fund-step-panel" data-step-only="1">
-                <svg class="fund-svg" viewBox="0 0 480 300" fill="none" role="img" aria-label="Comparação entre bit clássico discreto e qubit em superposição">
+                <svg class="fund-svg" viewBox="0 0 500 300" fill="none" role="img" aria-label="Comparação entre bit clássico representado por lâmpada apagada ou acesa e qubit na esfera de Bloch">
                   <!-- Lado Clássico -->
-                  <rect x="20" y="34" width="188" height="224" rx="14" fill="#FFFFFF" stroke="#000000" stroke-width="2.5" />
-                  <text x="114" y="70" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="18" font-weight="800">Bit Clássico</text>
-                  <rect x="52" y="102" width="52" height="52" rx="10" fill="#000000" />
-                  <text x="78" y="136" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700">0</text>
-                  <rect x="124" y="102" width="52" height="52" rx="10" fill="#FFFFFF" stroke="#000000" stroke-width="2.5" />
-                  <text x="150" y="136" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700">1</text>
-                  <text x="114" y="204" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="15" font-weight="600">Estado exclusivo</text>
-                  <text x="114" y="226" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">0 ou 1</text>
+                  <text x="120" y="34" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="20" font-weight="800">Bit Clássico</text>
 
-                  <!-- Lado Quântico -->
-                  <rect x="252" y="34" width="208" height="224" rx="14" fill="#FFFFFF" stroke="#1649C4" stroke-width="3" />
-                  <text x="356" y="70" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="18" font-weight="800">Qubit</text>
-                  <!-- Esfera simplificada -->
-                  <circle class="q-pulse-ring" cx="356" cy="136" r="46" stroke="#7A9CE0" stroke-width="2" fill="none" />
-                  <circle cx="356" cy="136" r="38" fill="#F2F4F8" stroke="#1649C4" stroke-width="2.4" />
-                  <ellipse cx="356" cy="136" rx="38" ry="12" stroke="#4B72C4" stroke-width="1.6" stroke-dasharray="4 3" fill="none" />
-                  <line x1="356" y1="98" x2="380" y2="114" stroke="#1649C4" stroke-width="2.8" stroke-linecap="round" />
-                  <circle cx="380" cy="114" r="4" fill="#1649C4" />
-                  <text x="356" y="204" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="15" font-weight="600">Superposição</text>
-                  <text x="356" y="228" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">|ψ⟩ = α|0⟩ + β|1⟩</text>
+                  <!-- Lâmpada Apagada (0) -->
+                  <path d="M 68 88 C 52 88, 42 100, 42 114 C 42 124, 48 131, 53 137 C 56 140, 58 144, 58 148 L 78 148 C 78 144, 80 140, 83 137 C 88 131, 94 124, 94 114 C 94 100, 84 88, 68 88 Z" fill="#FFFFFF" stroke="#000000" stroke-width="2.6" stroke-linejoin="round" />
+                  <path d="M 60 124 L 64 110 L 68 118 L 72 110 L 76 124" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="58" y="151" width="20" height="6" rx="2" fill="#000000" />
+                  <rect x="61" y="159" width="14" height="5" rx="2" fill="#000000" />
+                  <text x="68" y="190" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800">0</text>
+
+                  <text x="120" y="132" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="14" font-weight="700">ou</text>
+
+                  <!-- Lâmpada Acesa (1) -->
+                  <circle cx="172" cy="114" r="32" fill="#FDE047" fill-opacity="0.38" />
+                  <line x1="172" y1="68" x2="172" y2="78" stroke="#F47A1F" stroke-width="2.6" stroke-linecap="round" />
+                  <line x1="138" y1="82" x2="145" y2="89" stroke="#F47A1F" stroke-width="2.6" stroke-linecap="round" />
+                  <line x1="126" y1="114" x2="135" y2="114" stroke="#F47A1F" stroke-width="2.6" stroke-linecap="round" />
+                  <line x1="206" y1="82" x2="199" y2="89" stroke="#F47A1F" stroke-width="2.6" stroke-linecap="round" />
+                  <line x1="218" y1="114" x2="209" y2="114" stroke="#F47A1F" stroke-width="2.6" stroke-linecap="round" />
+
+                  <path d="M 172 88 C 156 88, 146 100, 146 114 C 146 124, 152 131, 157 137 C 160 140, 162 144, 162 148 L 182 148 C 182 144, 184 140, 187 137 C 192 131, 198 124, 198 114 C 198 100, 188 88, 172 88 Z" fill="#FDE047" stroke="#000000" stroke-width="2.6" stroke-linejoin="round" />
+                  <path d="M 164 124 L 168 110 L 172 118 L 176 110 L 180 124" stroke="#F47A1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="162" y="151" width="20" height="6" rx="2" fill="#000000" />
+                  <rect x="165" y="159" width="14" height="5" rx="2" fill="#000000" />
+                  <text x="172" y="190" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800">1</text>
+
+                  <text x="120" y="236" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="16" font-weight="600">Estado exclusivo</text>
+                  <text x="120" y="260" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">0 ou 1</text>
+
+                  <!-- Divisor sutil -->
+                  <line x1="246" y1="44" x2="246" y2="268" stroke="#7A9CE0" stroke-width="1.6" stroke-dasharray="5 5" />
+
+                  <!-- Lado Quântico (Esfera de Bloch) -->
+                  <text x="374" y="34" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="20" font-weight="800">Qubit</text>
+
+                  <circle class="q-pulse-ring" cx="374" cy="140" r="62" stroke="#7A9CE0" stroke-width="2" fill="none" />
+                  <circle cx="374" cy="140" r="54" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.6" />
+                  <ellipse cx="374" cy="140" rx="54" ry="16" stroke="#4B72C4" stroke-width="1.6" stroke-dasharray="4 3" fill="none" />
+                  <line x1="374" y1="86" x2="374" y2="194" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 3" />
+
+                  <circle cx="374" cy="86" r="3" fill="#4B72C4" />
+                  <text x="374" y="74" text-anchor="middle" fill="#0F2647" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">|0⟩</text>
+                  <circle cx="374" cy="194" r="3" fill="#4B72C4" />
+                  <text x="374" y="212" text-anchor="middle" fill="#0F2647" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">|1⟩</text>
+
+                  <!-- Vetor saindo do centro até a superfície -->
+                  <circle cx="374" cy="140" r="4" fill="#0F2647" />
+                  <line x1="374" y1="140" x2="407" y2="107" stroke="#1649C4" stroke-width="3.2" stroke-linecap="round" />
+                  <polygon points="412,102 400,105 409,114" fill="#1649C4" />
+                  <text x="424" y="96" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800">|ψ⟩</text>
+
+                  <text x="374" y="236" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="16" font-weight="600">Superposição</text>
+                  <text x="374" y="260" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">|ψ⟩ = α|0⟩ + β|1⟩</text>
                 </svg>
               </div>
 
               <!-- Passo 2: Teorema da Não Clonagem -->
               <div class="fund-step-panel" data-step-only="2">
-                <svg class="fund-svg" viewBox="0 0 480 280" fill="none" role="img" aria-label="Ilustração do Teorema da Não Clonagem impedindo cópia de estado quântico">
-                  <rect x="24" y="34" width="432" height="212" rx="16" fill="#FFFFFF" stroke="#C9181E" stroke-width="2.5" />
-                  <text x="240" y="72" text-anchor="middle" fill="#C9181E" font-family="Poppins, sans-serif" font-size="18" font-weight="800">Proibição de Cópia Direta</text>
+                <svg class="fund-svg" viewBox="0 0 500 280" fill="none" role="img" aria-label="Ilustração do Teorema da Não Clonagem proibindo a duplicação direta de um qubit">
+                  <text x="250" y="34" text-anchor="middle" fill="#C9181E" font-family="Poppins, sans-serif" font-size="20" font-weight="800">Proibição de Cópia Direta</text>
 
                   <!-- Estado original -->
-                  <circle cx="116" cy="144" r="36" fill="#1649C4" />
-                  <text x="116" y="151" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">|ψ⟩</text>
+                  <circle class="q-pulse-ring" cx="96" cy="140" r="46" stroke="#7A9CE0" stroke-width="2" fill="none" />
+                  <circle cx="96" cy="140" r="36" fill="#1649C4" />
+                  <text x="96" y="147" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">|ψ⟩</text>
+                  <text x="96" y="198" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="13" font-weight="600">Estado original</text>
 
-                  <!-- Seta -->
-                  <line x1="170" y1="144" x2="246" y2="144" stroke="#000000" stroke-width="3" stroke-linecap="round" />
-                  <path d="M236 136l10 8-10 8" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- Ramificação bloqueada -->
+                  <line x1="144" y1="140" x2="226" y2="140" stroke="#000000" stroke-width="2.8" stroke-linecap="round" />
+                  <path d="M 226 140 C 266 140, 272 92, 326 92" stroke="#C9181E" stroke-width="2.4" stroke-dasharray="6 5" fill="none" />
+                  <path d="M 226 140 C 266 140, 272 188, 326 188" stroke="#C9181E" stroke-width="2.4" stroke-dasharray="6 5" fill="none" />
 
-                  <!-- Tentativa bloqueada de cópia -->
-                  <circle cx="334" cy="144" r="40" fill="#F2F4F8" stroke="#C9181E" stroke-width="2.8" stroke-dasharray="5 4" />
-                  <text x="334" y="150" text-anchor="middle" fill="#C9181E" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">|ψ⟩⊗|ψ⟩</text>
-                  <line x1="304" y1="114" x2="364" y2="174" stroke="#C9181E" stroke-width="4.2" stroke-linecap="round" />
-                  <line x1="364" y1="114" x2="304" y2="174" stroke="#C9181E" stroke-width="4.2" stroke-linecap="round" />
+                  <!-- Sinal de proibição no ponto de cópia -->
+                  <circle cx="226" cy="140" r="20" fill="#FFFFFF" stroke="#C9181E" stroke-width="4" />
+                  <line x1="212" y1="154" x2="240" y2="126" stroke="#C9181E" stroke-width="4" stroke-linecap="round" />
 
-                  <text x="240" y="218" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="15" font-weight="600">Medir o qubit destrói a superposição</text>
+                  <!-- Cópias impossíveis -->
+                  <circle cx="368" cy="92" r="30" fill="#FFFFFF" fill-opacity="0.7" stroke="#C9181E" stroke-width="2.2" stroke-dasharray="5 4" />
+                  <text x="368" y="98" text-anchor="middle" fill="#C9181E" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">|ψ⟩?</text>
+
+                  <circle cx="368" cy="188" r="30" fill="#FFFFFF" fill-opacity="0.7" stroke="#C9181E" stroke-width="2.2" stroke-dasharray="5 4" />
+                  <text x="368" y="194" text-anchor="middle" fill="#C9181E" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">|ψ⟩?</text>
+
+                  <text x="250" y="254" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="16" font-weight="600">Medir o qubit destrói a superposição</text>
                 </svg>
               </div>
 
               <!-- Passo 3: Decoerência e Ruído -->
               <div class="fund-step-panel" data-step-only="3">
-                <svg class="fund-svg" viewBox="0 0 480 280" fill="none" role="img" aria-label="Gráfico esquemático da queda de fidelidade por decoerência e ruído">
-                  <rect x="24" y="30" width="432" height="220" rx="16" fill="#FFFFFF" stroke="#0F2647" stroke-width="2.5" />
-                  <text x="240" y="64" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="18" font-weight="800">Decaimento de Fidelidade</text>
+                <svg class="fund-svg" viewBox="0 0 500 280" fill="none" role="img" aria-label="Degradação progressiva de um qubit por decoerência e ruído ao longo do tempo">
+                  <text x="250" y="34" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="20" font-weight="800">Decaimento de Fidelidade</text>
 
-                  <!-- Eixos -->
-                  <line x1="84" y1="202" x2="404" y2="202" stroke="#000000" stroke-width="2" />
-                  <line x1="84" y1="88" x2="84" y2="202" stroke="#000000" stroke-width="2" />
-                  <text x="72" y="100" text-anchor="end" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">1.0</text>
-                  <text x="72" y="198" text-anchor="end" fill="#C9181E" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">0.5</text>
-                  <text x="404" y="226" text-anchor="end" fill="#000000" font-family="Poppins, sans-serif" font-size="14" font-weight="600">Tempo / Ruído ambiental</text>
+                  <!-- Estágio 1: Qubit íntegro -->
+                  <circle class="q-pulse-ring" cx="92" cy="126" r="42" stroke="#7A9CE0" stroke-width="1.8" fill="none" />
+                  <circle cx="92" cy="126" r="34" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.8" />
+                  <ellipse cx="92" cy="126" rx="34" ry="10" stroke="#4B72C4" stroke-width="1.5" stroke-dasharray="3 3" fill="none" />
+                  <circle cx="92" cy="126" r="3" fill="#0F2647" />
+                  <line x1="92" y1="126" x2="112" y2="105" stroke="#1649C4" stroke-width="2.8" stroke-linecap="round" />
+                  <polygon points="116,101 106,104 113,111" fill="#1649C4" />
+                  <text x="92" y="184" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800">F = 1.0</text>
+                  <text x="92" y="204" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="13" font-weight="600">Íntegro</text>
 
-                  <!-- Curva de decaimento -->
-                  <path d="M 88 96 Q 178 106, 246 144 T 396 190" fill="none" stroke="#C9181E" stroke-width="4" stroke-linecap="round" />
-                  <circle cx="88" cy="96" r="6" fill="#1649C4" />
-                  <circle cx="246" cy="144" r="6" fill="#F47A1F" />
-                  <circle cx="396" cy="190" r="6" fill="#C9181E" />
+                  <!-- Seta 1 -> 2 -->
+                  <line x1="142" y1="126" x2="196" y2="126" stroke="#000000" stroke-width="2.4" stroke-linecap="round" />
+                  <path d="M 188 120 L 198 126 L 188 132" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
 
-                  <text x="112" y="102" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">F = 1.0</text>
-                  <text x="348" y="174" fill="#C9181E" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">F degrada</text>
+                  <!-- Estágio 2: Qubit sofrendo ruído -->
+                  <circle cx="250" cy="126" r="34" fill="#FFFFFF" stroke="#F47A1F" stroke-width="2.6" stroke-dasharray="10 4" />
+                  <ellipse cx="250" cy="126" rx="33" ry="11" stroke="#F47A1F" stroke-width="1.5" stroke-dasharray="4 4" fill="none" transform="rotate(14 250 126)" />
+                  <circle cx="250" cy="126" r="3" fill="#F47A1F" />
+                  <line x1="250" y1="126" x2="269" y2="118" stroke="#F47A1F" stroke-width="2.5" stroke-linecap="round" />
+                  <!-- Raios de ruído -->
+                  <path d="M 214 84 L 222 94 L 216 98 L 226 108" stroke="#F47A1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M 284 156 L 276 146 L 282 142 L 272 132" stroke="#F47A1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="250" y="184" text-anchor="middle" fill="#F47A1F" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800">F ↓</text>
+                  <text x="250" y="204" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="13" font-weight="600">Ruído</text>
+
+                  <!-- Seta 2 -> 3 -->
+                  <line x1="302" y1="126" x2="356" y2="126" stroke="#000000" stroke-width="2.4" stroke-linecap="round" />
+                  <path d="M 348 120 L 358 126 L 348 132" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+                  <!-- Estágio 3: Qubit degradado -->
+                  <circle cx="408" cy="126" r="34" fill="#FFFFFF" stroke="#C9181E" stroke-width="2.6" stroke-dasharray="5 5" />
+                  <path d="M 382 114 Q 395 134, 408 122 T 434 138" stroke="#C9181E" stroke-width="2" fill="none" />
+                  <path d="M 388 142 L 424 108" stroke="#C9181E" stroke-width="2" stroke-dasharray="3 3" />
+                  <!-- Glitch / interferência -->
+                  <path d="M 374 88 L 382 96 M 382 88 L 374 96" stroke="#C9181E" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M 436 148 L 444 156 M 444 148 L 436 156" stroke="#C9181E" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M 438 86 L 430 96 L 438 100 L 428 110" stroke="#C9181E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="408" y="184" text-anchor="middle" fill="#C9181E" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800">F degrada</text>
+                  <text x="408" y="204" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="13" font-weight="600">Decoerência</text>
+
+                  <!-- Linha do tempo inferior -->
+                  <line x1="60" y1="234" x2="440" y2="234" stroke="#000000" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M 430 228 L 442 234 L 430 240" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <text x="250" y="258" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="15" font-weight="600">Tempo / Ruído ambiental</text>
                 </svg>
               </div>
             </div>
