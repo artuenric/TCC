@@ -2734,6 +2734,284 @@ body {
   display: block;
 }
 
+/* Slide 22: Prova de Conceito (Diagrama UML NEPR) */
+.poc-uml-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poc-uml-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 550px;
+  display: block;
+}
+
+.poc-uml-svg [data-step] {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.poc-uml-svg [data-step].is-step-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Slide 23: Prova de Conceito Opção B (Grade 3x4 + Ciclo Visual) */
+.poc-ab-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.poc-ab-topo {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poc-ab-svg {
+  width: 100%;
+  max-height: 495px;
+  display: block;
+}
+
+.poc-ab-svg [data-step] {
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.poc-ab-svg [data-step].is-step-visible {
+  opacity: 1;
+}
+
+.poc-ab-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.poc-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #F2F4F8;
+  border-radius: 10px;
+  border-left: 5px solid #0F2647;
+}
+
+.poc-step-num {
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #0F2647;
+  color: #FFFFFF;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poc-step-num--green {
+  background: #119949;
+}
+
+.poc-step-num--cobalt {
+  background: #1649C4;
+}
+
+.poc-step-num--red {
+  background: #C9181E;
+}
+
+.poc-step-text {
+  font-size: 18px;
+  line-height: 1.42;
+  color: #000000;
+  font-weight: 400;
+}
+
+/* Slide 24: Resultados da Prova de Conceito (Gráficos + Pontos) */
+.poc-charts-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.poc-chart-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.poc-chart-frame {
+  background: #FFFFFF;
+  border: 2px solid #C2D1F0;
+  border-radius: 10px;
+  padding: 10px;
+  height: 330px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poc-chart-frame img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.poc-chart-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.poc-chart-notes li {
+  font-size: 17px;
+  line-height: 1.4;
+  color: #000000;
+}
+
+/* Slide 25: Caso de Uso 1 — Ataque Black Hole */
+.uc-layout {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 26px;
+  align-items: center;
+}
+
+.uc-diagram-col {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.uc-svg {
+  width: 100%;
+  max-height: 495px;
+  display: block;
+}
+
+.uc-results-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.uc-result-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #F2F4F8;
+  border: 1.5px solid #C2D1F0;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.uc-img-box {
+  height: 185px;
+  background: #FFFFFF;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.uc-img-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.uc-caption {
+  font-size: 16px;
+  line-height: 1.35;
+  color: #000000;
+}
+
+/* Slide 26: Caso de Uso 2 — Agendamento de Purificação */
+.purif-layout {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+}
+
+.purif-svg {
+  width: 100%;
+  max-height: 360px;
+  display: block;
+}
+
+.purif-svg [data-step] {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.purif-svg [data-step].is-step-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.purif-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.purif-metric {
+  background: #FFFFFF;
+  border: 2px solid #1649C4;
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.purif-metric--fail {
+  border-color: #C9181E;
+}
+
+.purif-metric--ok {
+  border-color: #119949;
+}
+
+.purif-metric-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.purif-metric-val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 21px;
+  font-weight: 700;
+  color: #000000;
+}
+
 /* Impressão / Exportação estática para PDF 16:9 */
 @media print {
   @page {
