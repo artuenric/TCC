@@ -678,40 +678,140 @@ window.DECK_SECTIONS.push(`
               </li>
             </ul>
 
-            <div class="prop-visual" data-step="1">
-              <svg class="prop-svg" viewBox="0 0 520 360" fill="none" role="img" aria-label="Camada de Transporte com enlace EPR fim a fim entre Alice e Bob para teletransporte">
-                <rect x="16" y="16" width="488" height="328" rx="14" fill="#4CE4EE" stroke="#083344" stroke-width="2.4" />
-                <text x="36" y="48" fill="#083344" font-family="Poppins, sans-serif" font-size="17" font-weight="800">Camada de Transporte · Fim a Fim</text>
+            <div class="prop-visual">
+              <svg class="prop-svg" viewBox="0 0 540 360" fill="none" role="img" aria-label="Camada de Transporte sobre a topologia de cinco nós com enlace fim a fim, teletransporte simultâneo em Alice e Bob e múltiplos pares EPR">
+                <!-- Canais físicos da topologia em pentágono (igual à Camada de Rede) -->
+                <g>
+                  <line x1="76" y1="175" x2="152" y2="294" stroke="#000000" stroke-width="10" stroke-linecap="round" />
+                  <line x1="76" y1="175" x2="152" y2="294" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                  <line x1="152" y1="294" x2="388" y2="294" stroke="#000000" stroke-width="10" stroke-linecap="round" />
+                  <line x1="152" y1="294" x2="388" y2="294" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                  <line x1="388" y1="294" x2="464" y2="175" stroke="#000000" stroke-width="10" stroke-linecap="round" />
+                  <line x1="388" y1="294" x2="464" y2="175" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                  <line x1="270" y1="62" x2="152" y2="294" stroke="#000000" stroke-width="10" stroke-linecap="round" />
+                  <line x1="270" y1="62" x2="152" y2="294" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                  <line x1="270" y1="62" x2="388" y2="294" stroke="#000000" stroke-width="10" stroke-linecap="round" />
+                  <line x1="270" y1="62" x2="388" y2="294" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                  <line x1="76" y1="175" x2="270" y2="62" stroke="#000000" stroke-width="10" stroke-linecap="round" />
+                  <line x1="76" y1="175" x2="270" y2="62" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                  <line x1="270" y1="62" x2="464" y2="175" stroke="#000000" stroke-width="10" stroke-linecap="round" />
+                  <line x1="270" y1="62" x2="464" y2="175" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                </g>
 
-                <!-- Topologia subjacente tracejada -->
-                <line x1="96" y1="184" x2="260" y2="96" stroke="#083344" stroke-width="1.6" stroke-dasharray="4 4" />
-                <line x1="260" y1="96" x2="424" y2="184" stroke="#083344" stroke-width="1.6" stroke-dasharray="4 4" />
-                <line x1="96" y1="184" x2="260" y2="272" stroke="#083344" stroke-width="1.6" stroke-dasharray="4 4" />
-                <line x1="260" y1="272" x2="424" y2="184" stroke="#083344" stroke-width="1.6" stroke-dasharray="4 4" />
+                <!-- Nó 3D: Alice (esquerda) -->
+                <g transform="translate(32, 147)">
+                  <text x="44" y="-16" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="13.5" font-weight="800">Alice</text>
+                  <path d="M 2 2 L 10 -6 A 6 6 0 0 1 15 -8 L 91 -8 A 6 6 0 0 1 95 -6 L 86 2 Z" fill="#C2D1F0" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M 86 2 L 95 -6 A 6 6 0 0 1 97 -1 L 97 41 A 6 6 0 0 1 95 46 L 86 54 Z" fill="#4B72C4" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <rect x="0" y="0" width="88" height="56" rx="7" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.2" />
+                  <line x1="0" y1="14" x2="88" y2="14" stroke="#C2D1F0" stroke-width="1.4" />
+                  <circle cx="10" cy="7" r="1.8" fill="#119949" />
+                  <circle cx="17" cy="7" r="1.8" fill="#1649C4" />
+                  <circle cx="44" cy="30" r="10.5" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="44" cy="30" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+                  <rect x="10" y="45" width="68" height="7" rx="2" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.2" />
+                  <rect x="15" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                  <rect x="23" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                </g>
 
-                <!-- Enlace EPR fim a fim direto -->
-                <line x1="126" y1="176" x2="394" y2="176" stroke="#083344" stroke-width="4.5" />
-                <rect x="180" y="156" width="160" height="26" rx="6" fill="#FFFFFF" stroke="#083344" stroke-width="2" />
-                <text x="260" y="174" text-anchor="middle" fill="#083344" font-family="Poppins, sans-serif" font-size="12.5" font-weight="800">Teletransporte |ψ⟩</text>
+                <!-- Nó 3D: R1 (topo centro) -->
+                <g transform="translate(226, 34)">
+                  <text x="44" y="-16" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="13.5" font-weight="800">R1</text>
+                  <path d="M 2 2 L 10 -6 A 6 6 0 0 1 15 -8 L 91 -8 A 6 6 0 0 1 95 -6 L 86 2 Z" fill="#C2D1F0" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M 86 2 L 95 -6 A 6 6 0 0 1 97 -1 L 97 41 A 6 6 0 0 1 95 46 L 86 54 Z" fill="#4B72C4" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <rect x="0" y="0" width="88" height="56" rx="7" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.2" />
+                  <line x1="0" y1="14" x2="88" y2="14" stroke="#C2D1F0" stroke-width="1.4" />
+                  <circle cx="10" cy="7" r="1.8" fill="#119949" />
+                  <circle cx="17" cy="7" r="1.8" fill="#1649C4" />
+                  <circle cx="28" cy="30" r="10.5" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="60" cy="30" r="10.5" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="28" cy="30" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+                  <circle cx="60" cy="30" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+                  <rect x="10" y="45" width="68" height="7" rx="2" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.2" />
+                  <rect x="15" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                  <rect x="23" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                </g>
 
-                <line x1="126" y1="202" x2="394" y2="202" stroke="#0F2647" stroke-width="2.2" stroke-dasharray="6 4" />
-                <text x="260" y="220" text-anchor="middle" fill="#083344" font-family="Poppins, sans-serif" font-size="12" font-weight="700">Canal clássico + retentativas</text>
+                <!-- Nó 3D: Bob (direita) -->
+                <g transform="translate(420, 147)">
+                  <text x="44" y="-16" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="13.5" font-weight="800">Bob</text>
+                  <path d="M 2 2 L 10 -6 A 6 6 0 0 1 15 -8 L 91 -8 A 6 6 0 0 1 95 -6 L 86 2 Z" fill="#C2D1F0" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M 86 2 L 95 -6 A 6 6 0 0 1 97 -1 L 97 41 A 6 6 0 0 1 95 46 L 86 54 Z" fill="#4B72C4" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <rect x="0" y="0" width="88" height="56" rx="7" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.2" />
+                  <line x1="0" y1="14" x2="88" y2="14" stroke="#C2D1F0" stroke-width="1.4" />
+                  <circle cx="10" cy="7" r="1.8" fill="#119949" />
+                  <circle cx="17" cy="7" r="1.8" fill="#1649C4" />
+                  <circle cx="44" cy="30" r="10.5" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="44" cy="30" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+                  <rect x="10" y="45" width="68" height="7" rx="2" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.2" />
+                  <rect x="15" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                  <rect x="23" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                </g>
 
-                <!-- Nós -->
-                <circle cx="96" cy="184" r="28" fill="#FFFFFF" stroke="#083344" stroke-width="3" />
-                <text x="96" y="189" text-anchor="middle" fill="#083344" font-family="Poppins, sans-serif" font-size="15" font-weight="800">Alice</text>
+                <!-- Nó 3D: R2 (inferior esquerda) -->
+                <g transform="translate(108, 266)">
+                  <text x="44" y="74" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="13.5" font-weight="800">R2</text>
+                  <path d="M 2 2 L 10 -6 A 6 6 0 0 1 15 -8 L 91 -8 A 6 6 0 0 1 95 -6 L 86 2 Z" fill="#C2D1F0" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M 86 2 L 95 -6 A 6 6 0 0 1 97 -1 L 97 41 A 6 6 0 0 1 95 46 L 86 54 Z" fill="#4B72C4" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <rect x="0" y="0" width="88" height="56" rx="7" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.2" />
+                  <line x1="0" y1="14" x2="88" y2="14" stroke="#C2D1F0" stroke-width="1.4" />
+                  <circle cx="10" cy="7" r="1.8" fill="#119949" />
+                  <circle cx="17" cy="7" r="1.8" fill="#1649C4" />
+                  <circle cx="28" cy="30" r="10.5" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="60" cy="30" r="10.5" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="28" cy="30" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+                  <circle cx="60" cy="30" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+                  <rect x="10" y="45" width="68" height="7" rx="2" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.2" />
+                  <rect x="15" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                  <rect x="23" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                </g>
 
-                <circle cx="260" cy="96" r="22" fill="#FFFFFF" stroke="#083344" stroke-width="2" />
-                <text x="260" y="101" text-anchor="middle" fill="#083344" font-family="Poppins, sans-serif" font-size="13" font-weight="800">R1</text>
+                <!-- Nó 3D: R3 (inferior direita) -->
+                <g transform="translate(344, 266)">
+                  <text x="44" y="74" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="13.5" font-weight="800">R3</text>
+                  <path d="M 2 2 L 10 -6 A 6 6 0 0 1 15 -8 L 91 -8 A 6 6 0 0 1 95 -6 L 86 2 Z" fill="#C2D1F0" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M 86 2 L 95 -6 A 6 6 0 0 1 97 -1 L 97 41 A 6 6 0 0 1 95 46 L 86 54 Z" fill="#4B72C4" stroke="#1649C4" stroke-width="2" stroke-linejoin="round" />
+                  <rect x="0" y="0" width="88" height="56" rx="7" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.2" />
+                  <line x1="0" y1="14" x2="88" y2="14" stroke="#C2D1F0" stroke-width="1.4" />
+                  <circle cx="10" cy="7" r="1.8" fill="#119949" />
+                  <circle cx="17" cy="7" r="1.8" fill="#1649C4" />
+                  <circle cx="28" cy="30" r="10.5" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="60" cy="30" r="10.5" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 2" />
+                  <circle cx="28" cy="30" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+                  <circle cx="60" cy="30" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+                  <rect x="10" y="45" width="68" height="7" rx="2" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.2" />
+                  <rect x="15" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                  <rect x="23" y="46.8" width="5" height="3.5" rx="0.8" fill="#0F2647" />
+                </g>
 
-                <circle cx="260" cy="272" r="22" fill="#FFFFFF" stroke="#083344" stroke-width="2" />
-                <text x="260" y="277" text-anchor="middle" fill="#083344" font-family="Poppins, sans-serif" font-size="13" font-weight="800">R2</text>
+                <!-- Passo 1: Enlace EPR fim a fim herdado da Camada de Rede -->
+                <g data-step-only="1">
+                  <path class="phys-epr-line-flow" d="M 76 186 C 155 246, 385 246, 464 186" fill="none" stroke="#119949" stroke-width="3.6" stroke-dasharray="7 6" stroke-linecap="round" />
+                  <rect x="182" y="176" width="176" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.92" />
+                  <text x="270" y="193" text-anchor="middle" fill="#119949" font-family="Poppins, sans-serif" font-size="13.5" font-weight="800">Enlace EPR fim a fim</text>
+                </g>
 
-                <circle cx="424" cy="184" r="28" fill="#FFFFFF" stroke="#083344" stroke-width="3" />
-                <text x="424" y="189" text-anchor="middle" fill="#083344" font-family="Poppins, sans-serif" font-size="15" font-weight="800">Bob</text>
+                <!-- Passo 2: Teletransporte (azul -> verde simultâneo em Alice e Bob com 1 pulso) -->
+                <g data-step-only="2">
+                  <path class="phys-epr-line-flow" d="M 76 186 C 155 246, 385 246, 464 186" fill="none" stroke="#1649C4" stroke-width="3.4" stroke-dasharray="7 6" stroke-linecap="round" />
+                  <rect x="194" y="176" width="152" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.92" />
+                  <text x="270" y="193" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="13.5" font-weight="800">Teletransporte |ψ⟩</text>
 
-                <rect x="36" y="306" width="448" height="26" rx="6" fill="#083344" />
-                <text x="260" y="324" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700">Entrega sequencial de múltiplos pares EPR</text>
+                  <circle class="transp-qubit-aura" cx="76" cy="177" r="11" stroke="#119949" stroke-width="2.2" fill="none" />
+                  <circle class="transp-qubit-sync" cx="76" cy="177" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+
+                  <circle class="transp-qubit-aura" cx="464" cy="177" r="11" stroke="#119949" stroke-width="2.2" fill="none" />
+                  <circle class="transp-qubit-sync" cx="464" cy="177" r="7.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.4" />
+                </g>
+
+                <!-- Passo 3: Entrega sequencial de vários pares EPR fim a fim -->
+                <g data-step-only="3">
+                  <path class="transp-pair-1" d="M 76 186 C 155 218, 385 218, 464 186" fill="none" stroke="#119949" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" />
+                  <path class="transp-pair-2" d="M 76 186 C 155 242, 385 242, 464 186" fill="none" stroke="#119949" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" />
+                  <path class="transp-pair-3" d="M 76 186 C 155 266, 385 266, 464 186" fill="none" stroke="#119949" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" />
+                  <rect x="148" y="168" width="244" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.92" />
+                  <text x="270" y="185" text-anchor="middle" fill="#119949" font-family="Poppins, sans-serif" font-size="13.5" font-weight="800">Múltiplos pares EPR em sequência</text>
+                </g>
               </svg>
             </div>
           </div>
