@@ -354,23 +354,34 @@ window.DECK_SECTIONS.push(`
 
               <!-- Passo 3: Natureza probabilística -->
               <div class="fund-step-panel" data-step-only="3">
-                <svg class="fund-svg" viewBox="0 0 480 270" fill="none" role="img" aria-label="Operações quânticas com resultado probabilístico entre sucesso e nova tentativa">
-                  <!-- Bloco Operação -->
-                  <rect x="50" y="102" width="136" height="66" rx="12" fill="#1649C4" />
-                  <text x="118" y="132" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="15" font-weight="700">Operação EPR</text>
-                  <text x="118" y="154" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">probabilidade p</text>
+                <svg class="fund-svg" viewBox="0 0 500 270" fill="none" role="img" aria-label="Fluxo probabilístico da operação EPR com ramo de sucesso p e ramo de nova tentativa 1 menos p">
+                  <!-- Nó de origem sem card -->
+                  <text x="96" y="128" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="18" font-weight="800">Operação EPR</text>
+                  <text x="96" y="150" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">probabilidade p</text>
 
-                  <!-- Ramificações -->
-                  <path d="M 186 122 L 266 86" stroke="#119949" stroke-width="3" stroke-linecap="round" />
-                  <path d="M 186 148 L 266 184" stroke="#C9181E" stroke-width="3" stroke-linecap="round" />
+                  <!-- Ponto de bifurcação -->
+                  <line x1="168" y1="135" x2="194" y2="135" stroke="#0F2647" stroke-width="2.8" stroke-linecap="round" />
+                  <circle cx="194" cy="135" r="4.5" fill="#0F2647" />
 
-                  <!-- Sucesso -->
-                  <rect x="272" y="56" width="158" height="54" rx="10" fill="#FFFFFF" stroke="#119949" stroke-width="2.5" />
-                  <text x="351" y="88" text-anchor="middle" fill="#119949" font-family="Poppins, sans-serif" font-size="16" font-weight="800">✓ Sucesso</text>
+                  <!-- Ramo Sucesso -->
+                  <path d="M 194 135 C 234 135, 238 82, 288 82" stroke="#119949" stroke-width="3.2" stroke-linecap="round" fill="none" />
+                  <polygon points="296,82 284,76 284,88" fill="#119949" />
 
-                  <!-- Nova tentativa -->
-                  <rect x="272" y="156" width="158" height="54" rx="10" fill="#FFFFFF" stroke="#C9181E" stroke-width="2.5" />
-                  <text x="351" y="188" text-anchor="middle" fill="#C9181E" font-family="Poppins, sans-serif" font-size="16" font-weight="800">↻ Nova tentativa</text>
+                  <circle cx="322" cy="82" r="14" fill="#119949" />
+                  <path d="M 315 82 L 320 87 L 330 76" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  <text x="346" y="88" fill="#119949" font-family="Poppins, sans-serif" font-size="19" font-weight="800">Sucesso</text>
+
+                  <!-- Ramo Falha / Nova tentativa -->
+                  <path d="M 194 135 C 234 135, 238 182, 288 182" stroke="#C9181E" stroke-width="3.2" stroke-linecap="round" fill="none" />
+                  <polygon points="296,182 284,176 284,188" fill="#C9181E" />
+
+                  <circle cx="322" cy="182" r="14" fill="#C9181E" />
+                  <path d="M 317 177 L 327 187 M 327 177 L 317 187" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+                  <text x="346" y="188" fill="#C9181E" font-family="Poppins, sans-serif" font-size="18" font-weight="800">Nova tentativa</text>
+
+                  <!-- Seta curva estática de retorno para Operação EPR -->
+                  <path d="M 388 198 C 388 240, 96 240, 96 172" stroke="#C9181E" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round" fill="none" />
+                  <polygon points="96,164 90,176 102,176" fill="#C9181E" />
                 </svg>
               </div>
             </div>
