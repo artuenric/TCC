@@ -102,30 +102,43 @@ window.DECK_SECTIONS.push(`
 
               <!-- Passo 2: Teorema da Não Clonagem -->
               <div class="fund-step-panel" data-step-only="2">
-                <svg class="fund-svg" viewBox="0 0 500 280" fill="none" role="img" aria-label="Ilustração do Teorema da Não Clonagem proibindo a duplicação direta de um qubit">
+                <svg class="fund-svg" viewBox="0 0 500 280" fill="none" role="img" aria-label="Esfera de Bloch ao lado das teclas Ctrl e C com sinal de proibido indicando o Teorema da Não Clonagem">
                   <text x="250" y="34" text-anchor="middle" fill="#C9181E" font-family="Poppins, sans-serif" font-size="20" font-weight="800">Proibição de Cópia Direta</text>
 
-                  <!-- Estado original -->
-                  <circle class="q-pulse-ring" cx="96" cy="140" r="46" stroke="#7A9CE0" stroke-width="2" fill="none" />
-                  <circle cx="96" cy="140" r="36" fill="#1649C4" />
-                  <text x="96" y="147" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">|ψ⟩</text>
-                  <text x="96" y="198" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="13" font-weight="600">Estado original</text>
+                  <!-- Esfera de Bloch -->
+                  <circle class="q-pulse-ring" cx="128" cy="142" r="58" stroke="#7A9CE0" stroke-width="2" fill="none" />
+                  <circle cx="128" cy="142" r="50" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.6" />
+                  <ellipse cx="128" cy="142" rx="50" ry="15" stroke="#4B72C4" stroke-width="1.6" stroke-dasharray="4 3" fill="none" />
+                  <line x1="128" y1="92" x2="128" y2="192" stroke="#7A9CE0" stroke-width="1.5" stroke-dasharray="3 3" />
 
-                  <!-- Ramificação bloqueada -->
-                  <line x1="144" y1="140" x2="226" y2="140" stroke="#000000" stroke-width="2.8" stroke-linecap="round" />
-                  <path d="M 226 140 C 266 140, 272 92, 326 92" stroke="#C9181E" stroke-width="2.4" stroke-dasharray="6 5" fill="none" />
-                  <path d="M 226 140 C 266 140, 272 188, 326 188" stroke="#C9181E" stroke-width="2.4" stroke-dasharray="6 5" fill="none" />
+                  <circle cx="128" cy="92" r="3" fill="#4B72C4" />
+                  <text x="128" y="80" text-anchor="middle" fill="#0F2647" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">|0⟩</text>
+                  <circle cx="128" cy="192" r="3" fill="#4B72C4" />
+                  <text x="128" y="210" text-anchor="middle" fill="#0F2647" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">|1⟩</text>
 
-                  <!-- Sinal de proibição no ponto de cópia -->
-                  <circle cx="226" cy="140" r="20" fill="#FFFFFF" stroke="#C9181E" stroke-width="4" />
-                  <line x1="212" y1="154" x2="240" y2="126" stroke="#C9181E" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="128" cy="142" r="3.8" fill="#0F2647" />
+                  <line x1="128" y1="142" x2="158" y2="112" stroke="#1649C4" stroke-width="3.2" stroke-linecap="round" />
+                  <polygon points="163,107 151,110 160,119" fill="#1649C4" />
+                  <text x="174" y="102" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800">|ψ⟩</text>
 
-                  <!-- Cópias impossíveis -->
-                  <circle cx="368" cy="92" r="30" fill="#FFFFFF" fill-opacity="0.7" stroke="#C9181E" stroke-width="2.2" stroke-dasharray="5 4" />
-                  <text x="368" y="98" text-anchor="middle" fill="#C9181E" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">|ψ⟩?</text>
+                  <!-- Teclas Ctrl + C animadas -->
+                  <!-- Base das teclas -->
+                  <rect x="246" y="117" width="80" height="54" rx="9" fill="#0F2647" />
+                  <rect x="358" y="117" width="58" height="54" rx="9" fill="#0F2647" />
 
-                  <circle cx="368" cy="188" r="30" fill="#FFFFFF" fill-opacity="0.7" stroke="#C9181E" stroke-width="2.2" stroke-dasharray="5 4" />
-                  <text x="368" y="194" text-anchor="middle" fill="#C9181E" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">|ψ⟩?</text>
+                  <g class="key-press">
+                    <rect x="246" y="112" width="80" height="54" rx="9" fill="#FFFFFF" stroke="#000000" stroke-width="2.5" />
+                    <text x="286" y="146" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800">Ctrl</text>
+
+                    <rect x="358" y="112" width="58" height="54" rx="9" fill="#FFFFFF" stroke="#000000" stroke-width="2.5" />
+                    <text x="387" y="147" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800">C</text>
+                  </g>
+
+                  <text x="342" y="146" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="20" font-weight="800">+</text>
+
+                  <!-- Sinal de proibido sobre Ctrl + C -->
+                  <circle cx="331" cy="139" r="46" fill="#C9181E" fill-opacity="0.10" stroke="#C9181E" stroke-width="5.5" />
+                  <line x1="299" y1="171" x2="363" y2="107" stroke="#C9181E" stroke-width="5.5" stroke-linecap="round" />
 
                   <text x="250" y="254" text-anchor="middle" fill="#000000" font-family="Poppins, sans-serif" font-size="16" font-weight="600">Medir o qubit destrói a superposição</text>
                 </svg>
