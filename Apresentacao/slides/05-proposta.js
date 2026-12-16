@@ -661,19 +661,19 @@ window.DECK_SECTIONS.push(`
               <li data-step="1">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  Atua sobre os pares EPR de longa distância fornecidos pela camada de rede para prover comunicação <strong>fim a fim</strong>.
+                  Atua sobre pares EPR para prover comunicação <strong>fim a fim</strong>.
                 </span>
               </li>
               <li data-step="2">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  Implementa o protocolo de <strong>teletransporte quântico</strong>, consumindo entrelaçamento distribuído e comunicação clássica auxiliar.
+                  Protocolo de <strong>Teletransporte Quântico</strong> com comunicação clássica auxiliar.
                 </span>
               </li>
               <li data-step="3">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  Coordena requisições sequenciais de múltiplos pares EPR com <strong>controle de retentativas</strong> para atender à aplicação.
+                  Coordena requisições sequenciais de múltiplos EPR com <strong>controle de retentativas</strong>.
                 </span>
               </li>
             </ul>
@@ -841,55 +841,82 @@ window.DECK_SECTIONS.push(`
               <li data-step="1">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  Formula as requisições de alto nível da simulação, especificando <strong>quantidade de pares</strong> ou qubits e critérios mínimos de fidelidade.
+                  Formula requisições de alto nível definindo parâmetros.
                 </span>
               </li>
               <li data-step="2">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  Orquestra protocolos de usuário como distribuição quântica de chaves <strong>E91</strong> e <strong>reserva de entrelaçamento</strong> na rede.
-                </span>
-              </li>
-              <li data-step="3">
-                <span class="list-dot" aria-hidden="true"></span>
-                <span>
-                  Encapsula disparo de requisições e medição final dos estados sem acoplamento direto aos mecanismos físicos subjacentes.
+                  Orquestra protocolos de usuário como <strong>QKD</strong> e <strong>reserva de pares</strong>.
                 </span>
               </li>
             </ul>
 
             <div class="prop-visual" data-step="1">
-              <svg class="prop-svg" viewBox="0 0 520 360" fill="none" role="img" aria-label="Camada de Aplicação com sessão fim a fim entre Alice e Bob para QKD E91 e reserva de pares EPR">
-                <rect x="16" y="16" width="488" height="328" rx="14" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.8" />
-                <text x="36" y="48" fill="#1649C4" font-family="Poppins, sans-serif" font-size="17" font-weight="800">Camada de Aplicação · Sessão do Usuário</text>
+              <svg class="prop-svg" viewBox="0 0 540 360" fill="none" role="img" aria-label="Camada de Aplicação com silhueta de Alice enviando requisições de alto nível ao dispositivo quântico e cartão de parâmetros com QKD, pares EPR, teletransporte para Bob e fidelidade mínima">
+                <!-- Linha diagonal conectando o dispositivo ao card de requisições no canto superior direito -->
+                <line class="phys-epr-line-flow" x1="266" y1="224" x2="314" y2="176" stroke="#1649C4" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round" />
 
-                <!-- Topologia subjacente tracejada -->
-                <line x1="96" y1="184" x2="260" y2="96" stroke="#7A9CE0" stroke-width="1.6" stroke-dasharray="4 4" />
-                <line x1="260" y1="96" x2="424" y2="184" stroke="#7A9CE0" stroke-width="1.6" stroke-dasharray="4 4" />
-                <line x1="96" y1="184" x2="260" y2="272" stroke="#7A9CE0" stroke-width="1.6" stroke-dasharray="4 4" />
-                <line x1="260" y1="272" x2="424" y2="184" stroke="#7A9CE0" stroke-width="1.6" stroke-dasharray="4 4" />
+                <!-- Seta de requisição de Alice até o dispositivo quântico -->
+                <line class="phys-epr-line-flow" x1="126" y1="262" x2="170" y2="262" stroke="#1649C4" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round" />
+                <polygon points="168,257 177,262 168,267" fill="#1649C4" />
 
-                <!-- Sessão de aplicação Alice <-> Bob -->
-                <line x1="126" y1="184" x2="394" y2="184" stroke="#1649C4" stroke-width="4.5" />
-                <rect x="162" y="152" width="196" height="62" rx="10" fill="#F2F4F8" stroke="#1649C4" stroke-width="2.2" />
-                <text x="260" y="178" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="14" font-weight="800">QKD E91 · Reserva EPR</text>
-                <text x="260" y="200" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">N pares · F_min</text>
+                <!-- Silhueta simples de perfil feminino para Alice (lado esquerdo) -->
+                <g transform="translate(36, 198)">
+                  <!-- Círculo de perfil limpo -->
+                  <circle cx="44" cy="46" r="42" fill="#F2F4F8" stroke="#1649C4" stroke-width="2.4" />
+                  <!-- Cabelo feminino (silhueta simples sem rosto) -->
+                  <path d="M 27 42 C 25 24, 34 16, 44 16 C 54 16, 63 24, 61 42 L 64 54 C 58 52, 55 48, 54 44 C 50 47, 38 47, 34 44 C 33 48, 30 52, 24 54 Z" fill="#0F2647" />
+                  <!-- Cabeça -->
+                  <circle cx="44" cy="34" r="11.5" fill="#1649C4" />
+                  <!-- Ombros / tronco -->
+                  <path d="M 22 76 C 24 59, 33 54, 44 54 C 55 54, 64 59, 66 76 Z" fill="#1649C4" />
+                  <text x="44" y="108" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="15" font-weight="800">Alice</text>
+                </g>
 
-                <!-- Nós -->
-                <circle cx="96" cy="184" r="28" fill="#1649C4" />
-                <text x="96" y="189" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="15" font-weight="800">Alice</text>
+                <!-- Dispositivo Quântico 3D (base centro-esquerda) -->
+                <g transform="translate(178, 224)">
+                  <path d="M 3 3 L 15 -8 A 8 8 0 0 1 21 -10 L 139 -10 A 8 8 0 0 1 145 -8 L 133 3 Z" fill="#C2D1F0" stroke="#1649C4" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M 133 3 L 145 -8 A 8 8 0 0 1 147 -2 L 147 64 A 8 8 0 0 1 145 70 L 133 81 Z" fill="#4B72C4" stroke="#1649C4" stroke-width="2.2" stroke-linejoin="round" />
+                  <rect x="0" y="0" width="136" height="84" rx="9" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.6" />
+                  <line x1="0" y1="20" x2="136" y2="20" stroke="#C2D1F0" stroke-width="1.6" />
+                  <circle cx="13" cy="10" r="2.4" fill="#119949" />
+                  <circle cx="22" cy="10" r="2.4" fill="#1649C4" />
+                  <g transform="translate(118, 10)" stroke="#1649C4" stroke-width="1.1" fill="none">
+                    <ellipse cx="0" cy="0" rx="6" ry="2.3" />
+                    <ellipse cx="0" cy="0" rx="6" ry="2.3" transform="rotate(60)" />
+                    <ellipse cx="0" cy="0" rx="6" ry="2.3" transform="rotate(120)" />
+                    <circle cx="0" cy="0" r="1.2" fill="#1649C4" stroke="none" />
+                  </g>
+                  <circle cx="34" cy="45" r="13" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.8" stroke-dasharray="3 2" />
+                  <circle cx="68" cy="45" r="13" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.8" stroke-dasharray="3 2" />
+                  <circle cx="102" cy="45" r="13" fill="#F2F4F8" stroke="#7A9CE0" stroke-width="1.8" stroke-dasharray="3 2" />
+                  <circle cx="34" cy="45" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                  <circle cx="68" cy="45" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                  <circle cx="102" cy="45" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                  <rect x="12" y="67" width="112" height="10" rx="2.5" fill="#F2F4F8" stroke="#1649C4" stroke-width="1.4" />
+                  <rect x="18" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                  <rect x="28" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                  <rect x="38" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
+                  <text x="68" y="106" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="14" font-weight="800">Nó de Aplicação</text>
+                </g>
 
-                <circle cx="260" cy="96" r="22" fill="#FFFFFF" stroke="#7A9CE0" stroke-width="2" />
-                <text x="260" y="101" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="13" font-weight="700">R1</text>
+                <!-- Card de aplicações e parâmetros na diagonal (canto superior direito) -->
+                <g transform="translate(248, 36)">
+                  <rect x="0" y="0" width="272" height="134" rx="12" fill="#FFFFFF" stroke="#1649C4" stroke-width="2.4" />
+                  <rect x="0" y="0" width="272" height="34" rx="12" fill="#1649C4" />
+                  <rect x="0" y="20" width="272" height="14" fill="#1649C4" />
+                  <text x="16" y="22" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="13.5" font-weight="800">Requisições da Aplicação</text>
 
-                <circle cx="260" cy="272" r="22" fill="#FFFFFF" stroke="#7A9CE0" stroke-width="2" />
-                <text x="260" y="277" text-anchor="middle" fill="#0F2647" font-family="Poppins, sans-serif" font-size="13" font-weight="700">R2</text>
+                  <!-- Lista de aplicações e parâmetros -->
+                  <text x="16" y="58" fill="#000000" font-family="Poppins, sans-serif" font-size="13" font-weight="700">1. QKD E91 · chave de 128 bits</text>
+                  <line x1="16" y1="68" x2="256" y2="68" stroke="#E2E8F0" stroke-width="1.2" />
 
-                <circle cx="424" cy="184" r="28" fill="#1649C4" />
-                <text x="424" y="189" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="15" font-weight="800">Bob</text>
+                  <text x="16" y="88" fill="#000000" font-family="Poppins, sans-serif" font-size="13" font-weight="700">2. Reserva · 10 pares EPR</text>
+                  <line x1="16" y1="98" x2="256" y2="98" stroke="#E2E8F0" stroke-width="1.2" />
 
-                <rect x="36" y="306" width="448" height="26" rx="6" fill="#1649C4" />
-                <text x="260" y="324" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700">Disparo de requisições e medição final sem acoplamento físico</text>
+                  <text x="16" y="118" fill="#000000" font-family="Poppins, sans-serif" font-size="13" font-weight="700">3. Enviar estado |ψ⟩ para Bob</text>
+                </g>
               </svg>
             </div>
           </div>
@@ -897,7 +924,7 @@ window.DECK_SECTIONS.push(`
       </section>
 
       <!-- =========================================================
-           SLIDE 19: MÓDULOS ESTRUTURAIS — CONFIGURAÇÃO, EXECUÇÃO E TOPOLOGIA
+           SLIDE 19: MÓDULOS ESTRUTURAIS (PILHA + M1 A M5 PROGRESSIVOS)
            ========================================================= -->
       <section class="slide slide--white" data-stage="Modulos1">
         <svg class="wave-decor" viewBox="0 0 440 220" fill="none" aria-hidden="true">
@@ -915,54 +942,222 @@ window.DECK_SECTIONS.push(`
 
         <div class="slide-body">
           <div class="prop-layout">
-            <ul class="clean-list prop-bullets">
-              <li data-step="1">
-                <span class="list-dot" aria-hidden="true"></span>
-                <span>
-                  <strong>Configuração:</strong> lê definições em YAML, interface gráfica ou código, valida probabilidades no intervalo <code>[0, 1]</code> e instancia a hierarquia tipada <code>SimulationConfig</code> em sete grupos.
-                </span>
-              </li>
-              <li data-step="2">
-                <span class="list-dot" aria-hidden="true"></span>
-                <span>
-                  <strong>Execução:</strong> o relógio <code>Clock</code> agenda eventos em fila de prioridade <em>min-heap</em> com desempate FIFO, avança por saltos discretos e despacha eventos síncronos via <code>emit</code>.
-                </span>
-              </li>
-              <li data-step="3">
-                <span class="list-dot" aria-hidden="true"></span>
-                <span>
-                  <strong>Topologia:</strong> a classe <code>Network</code> constrói o grafo <code>G = (V, E)</code> em NetworkX a partir de topologias paramétricas ou JSON, instanciando nós <code>Host</code> e ruído de canal <em>bit-flip</em>, Werner ou híbrido.
-                </span>
-              </li>
-            </ul>
+            <div class="mod-accordion">
+              <!-- M1 Configuração -->
+              <div class="mod-item" data-step="1">
+                <div class="mod-header">
+                  <span class="mod-badge mod-badge--m1">M1</span>
+                  <strong class="mod-title">Configuração</strong>
+                  <span class="mod-scope">Todas as 5 camadas</span>
+                </div>
+                <p class="mod-detail" data-step-only="1">
+                  Lê parâmetros em YAML, interface gráfica ou código e valida as configurações da simulação.
+                </p>
+              </div>
+
+              <!-- M2 Execução -->
+              <div class="mod-item" data-step="2">
+                <div class="mod-header">
+                  <span class="mod-badge mod-badge--m2">M2</span>
+                  <strong class="mod-title">Execução</strong>
+                  <span class="mod-scope">Todas as 5 camadas</span>
+                </div>
+                <div class="mod-detail" data-step-only="2">
+                  <p class="mod-detail-text">
+                    Gerencia o relógio da simulação, agendando eventos e avançando diretamente de evento em evento.
+                  </p>
+                  <svg class="mod-clock-svg" viewBox="0 0 380 58" fill="none" aria-label="Relógio avançando por saltos entre eventos agendados">
+                    <!-- Ícone do relógio -->
+                    <circle cx="26" cy="29" r="18" fill="#FFF7ED" stroke="#F47A1F" stroke-width="2.2" />
+                    <line x1="26" y1="29" x2="26" y2="19" stroke="#0F2647" stroke-width="2.2" stroke-linecap="round" />
+                    <line x1="26" y1="29" x2="34" y2="33" stroke="#F47A1F" stroke-width="2.2" stroke-linecap="round" />
+                    <circle cx="26" cy="29" r="2.2" fill="#0F2647" />
+
+                    <!-- Linha do tempo discreta -->
+                    <line x1="64" y1="34" x2="356" y2="34" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 4" />
+                    <!-- Saltos curvos entre eventos -->
+                    <path d="M 90 26 Q 145 4, 200 26" fill="none" stroke="#F47A1F" stroke-width="2" stroke-dasharray="4 3" />
+                    <path d="M 210 26 Q 265 4, 320 26" fill="none" stroke="#F47A1F" stroke-width="2" stroke-dasharray="4 3" />
+
+                    <!-- Eventos t1, t2, t3 -->
+                    <circle cx="84" cy="34" r="6" fill="#FFFFFF" stroke="#F47A1F" stroke-width="2.2" />
+                    <text x="84" y="52" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ev₁</text>
+                    <circle cx="205" cy="34" r="6" fill="#FFFFFF" stroke="#F47A1F" stroke-width="2.2" />
+                    <text x="205" y="52" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ev₂</text>
+                    <circle cx="326" cy="34" r="6" fill="#FFFFFF" stroke="#F47A1F" stroke-width="2.2" />
+                    <text x="326" y="52" text-anchor="middle" fill="#000000" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ev₃</text>
+
+                    <!-- Ponto animado saltando de evento em evento -->
+                    <circle class="clock-jump-dot" cx="84" cy="34" r="6" fill="#F47A1F" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- M3 Controle -->
+              <div class="mod-item" data-step="3">
+                <div class="mod-header">
+                  <span class="mod-badge mod-badge--m3">M3</span>
+                  <strong class="mod-title">Controle</strong>
+                  <span class="mod-scope">Camadas 3 e 4</span>
+                </div>
+                <p class="mod-detail" data-step-only="3">
+                  Calcula as rotas, cria as regras de operação e injeta as configurações nos nós.
+                </p>
+              </div>
+
+              <!-- M4 Topologia -->
+              <div class="mod-item" data-step="4">
+                <div class="mod-header">
+                  <span class="mod-badge mod-badge--m4">M4</span>
+                  <strong class="mod-title">Topologia</strong>
+                  <span class="mod-scope">Camadas 1, 2 e 3</span>
+                </div>
+                <p class="mod-detail" data-step-only="4">
+                  Constrói o grafo da rede com nós e canais configuráveis.
+                </p>
+              </div>
+
+              <!-- M5 Quântico -->
+              <div class="mod-item" data-step="5">
+                <div class="mod-header">
+                  <span class="mod-badge mod-badge--m5">M5</span>
+                  <strong class="mod-title">Quântico</strong>
+                  <span class="mod-scope">Camadas 1 e 2</span>
+                </div>
+                <p class="mod-detail" data-step-only="5">
+                  Implementa os modelos matemáticos de qubits, pares EPR, decoerência e tempo de vida.
+                </p>
+              </div>
+            </div>
 
             <div class="prop-visual">
-              <svg class="prop-svg" viewBox="0 0 520 400" fill="none" role="img" aria-label="Fluxo entre os módulos de Configuração, Execução e Topologia">
-                <!-- M1 Configuração -->
-                <g data-step="1">
-                  <rect x="20" y="18" width="480" height="106" rx="10" fill="#FFFFFF" stroke="#F47A1F" stroke-width="2.6" />
-                  <rect x="20" y="18" width="14" height="106" rx="4" fill="#F47A1F" />
-                  <text x="50" y="48" fill="#F47A1F" font-family="Poppins, sans-serif" font-size="17" font-weight="800">M1 · Configuração</text>
-                  <text x="50" y="76" fill="#000000" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">YAML / GUI  →  Validador [0, 1]  →  SimulationConfig</text>
-                  <text x="50" y="102" fill="#000000" font-family="Poppins, sans-serif" font-size="13.5" font-weight="500">decoherence · fidelity · probability · protocol · defaults · costs · topology</text>
+              <svg class="prop-svg" viewBox="0 0 540 380" fill="none" role="img" aria-label="Pilha de 5 camadas do QuantumNet com atuação progressiva dos módulos estruturais M1 a M5">
+                <!-- Passo 1: M1 Configuração (trilho igual aos demais para todas as 5 camadas) -->
+                <g data-step-only="1">
+                  <text x="68" y="42" text-anchor="middle" fill="#1649C4" font-family="Poppins, sans-serif" font-size="12.5" font-weight="800">Config. (M1)</text>
+                  <path d="M 68 50 L 68 312 L 138 312" fill="none" stroke="#1649C4" stroke-width="2.4" />
+                  <line x1="68" y1="72" x2="138" y2="72" stroke="#1649C4" stroke-width="2.4" />
+                  <line x1="68" y1="132" x2="138" y2="132" stroke="#1649C4" stroke-width="2.4" />
+                  <line x1="68" y1="192" x2="138" y2="192" stroke="#1649C4" stroke-width="2.4" />
+                  <line x1="68" y1="252" x2="138" y2="252" stroke="#1649C4" stroke-width="2.4" />
+                  <polygon points="136,68 144,72 136,76" fill="#1649C4" />
+                  <polygon points="136,128 144,132 136,136" fill="#1649C4" />
+                  <polygon points="136,188 144,192 136,196" fill="#1649C4" />
+                  <polygon points="136,248 144,252 136,256" fill="#1649C4" />
+                  <polygon points="136,308 144,312 136,316" fill="#1649C4" />
                 </g>
 
-                <!-- M2 Execução -->
+                <!-- Pilha de 5 camadas (simples e limpa) -->
+                <g>
+                  <!-- 5. Aplicação -->
+                  <rect x="145" y="48" width="250" height="48" rx="8" fill="#FFFFFF" stroke="#0F2647" stroke-width="2.2" />
+                  <text x="163" y="77" fill="#000000" font-family="Poppins, sans-serif" font-size="14.5" font-weight="800">5. Aplicação</text>
+
+                  <!-- 4. Transporte -->
+                  <rect x="145" y="108" width="250" height="48" rx="8" fill="#FFFFFF" stroke="#0F2647" stroke-width="2.2" />
+                  <text x="163" y="137" fill="#000000" font-family="Poppins, sans-serif" font-size="14.5" font-weight="800">4. Transporte</text>
+
+                  <!-- 3. Rede -->
+                  <rect x="145" y="168" width="250" height="48" rx="8" fill="#FFFFFF" stroke="#0F2647" stroke-width="2.2" />
+                  <text x="163" y="197" fill="#000000" font-family="Poppins, sans-serif" font-size="14.5" font-weight="800">3. Rede</text>
+
+                  <!-- 2. Enlace -->
+                  <rect x="145" y="228" width="250" height="48" rx="8" fill="#FFFFFF" stroke="#0F2647" stroke-width="2.2" />
+                  <text x="163" y="257" fill="#000000" font-family="Poppins, sans-serif" font-size="14.5" font-weight="800">2. Enlace</text>
+
+                  <!-- 1. Física -->
+                  <rect x="145" y="288" width="250" height="48" rx="8" fill="#FFFFFF" stroke="#0F2647" stroke-width="2.2" />
+                  <text x="163" y="317" fill="#000000" font-family="Poppins, sans-serif" font-size="14.5" font-weight="800">1. Física</text>
+                </g>
+
+                <!-- Passo 2: M2 Execução (trilho limpo para todas as 5 camadas) -->
+                <g data-step-only="2">
+                  <text x="68" y="42" text-anchor="middle" fill="#F47A1F" font-family="Poppins, sans-serif" font-size="12.5" font-weight="800">Execução (M2)</text>
+                  <path d="M 68 50 L 68 312 L 138 312" fill="none" stroke="#F47A1F" stroke-width="2.4" />
+                  <line x1="68" y1="72" x2="138" y2="72" stroke="#F47A1F" stroke-width="2.4" />
+                  <line x1="68" y1="132" x2="138" y2="132" stroke="#F47A1F" stroke-width="2.4" />
+                  <line x1="68" y1="192" x2="138" y2="192" stroke="#F47A1F" stroke-width="2.4" />
+                  <line x1="68" y1="252" x2="138" y2="252" stroke="#F47A1F" stroke-width="2.4" />
+                  <polygon points="136,68 144,72 136,76" fill="#F47A1F" />
+                  <polygon points="136,128 144,132 136,136" fill="#F47A1F" />
+                  <polygon points="136,188 144,192 136,196" fill="#F47A1F" />
+                  <polygon points="136,248 144,252 136,256" fill="#F47A1F" />
+                  <polygon points="136,308 144,312 136,316" fill="#F47A1F" />
+                </g>
+
+                <!-- Passo 3: M3 Controle (Camadas 3 e 4) -->
+                <g data-step-only="3">
+                  <text x="468" y="106" text-anchor="middle" fill="#782C9B" font-family="Poppins, sans-serif" font-size="12.5" font-weight="800">Controle (M3)</text>
+                  <path d="M 468 114 L 468 192 L 402 192" fill="none" stroke="#782C9B" stroke-width="2.4" />
+                  <line x1="468" y1="132" x2="402" y2="132" stroke="#782C9B" stroke-width="2.4" />
+                  <polygon points="404,128 396,132 404,136" fill="#782C9B" />
+                  <polygon points="404,188 396,192 404,196" fill="#782C9B" />
+                </g>
+
+                <!-- Passo 4: M4 Topologia (Camadas 1, 2 e 3) -->
+                <g data-step-only="4">
+                  <text x="72" y="168" text-anchor="middle" fill="#119949" font-family="Poppins, sans-serif" font-size="12.5" font-weight="800">Topologia (M4)</text>
+                  <path d="M 72 176 L 72 312 L 138 312" fill="none" stroke="#119949" stroke-width="2.4" />
+                  <line x1="72" y1="192" x2="138" y2="192" stroke="#119949" stroke-width="2.4" />
+                  <line x1="72" y1="252" x2="138" y2="252" stroke="#119949" stroke-width="2.4" />
+                  <polygon points="136,188 144,192 136,196" fill="#119949" />
+                  <polygon points="136,248 144,252 136,256" fill="#119949" />
+                  <polygon points="136,308 144,312 136,316" fill="#119949" />
+                </g>
+
+                <!-- Passo 5: M5 Quântico (Camadas 1 e 2) -->
+                <g data-step-only="5">
+                  <text x="468" y="226" text-anchor="middle" fill="#C9181E" font-family="Poppins, sans-serif" font-size="12.5" font-weight="800">Quântico (M5)</text>
+                  <path d="M 468 234 L 468 312 L 402 312" fill="none" stroke="#C9181E" stroke-width="2.4" />
+                  <line x1="468" y1="252" x2="402" y2="252" stroke="#C9181E" stroke-width="2.4" />
+                  <polygon points="404,248 396,252 404,256" fill="#C9181E" />
+                  <polygon points="404,308 396,312 404,316" fill="#C9181E" />
+                </g>
+
+                <!-- Marcadores acumulados dentro das camadas -->
+                <g data-step="1">
+                  <rect x="292" y="61" width="22" height="22" rx="11" fill="#1649C4" />
+                  <text x="303" y="76" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">M1</text>
+                  <rect x="292" y="121" width="22" height="22" rx="11" fill="#1649C4" />
+                  <text x="303" y="136" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">M1</text>
+                  <rect x="292" y="181" width="22" height="22" rx="11" fill="#1649C4" />
+                  <text x="303" y="196" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">M1</text>
+                  <rect x="292" y="241" width="22" height="22" rx="11" fill="#1649C4" />
+                  <text x="303" y="256" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">M1</text>
+                  <rect x="292" y="301" width="22" height="22" rx="11" fill="#1649C4" />
+                  <text x="303" y="316" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">M1</text>
+                </g>
                 <g data-step="2">
-                  <rect x="20" y="146" width="480" height="106" rx="10" fill="#FFFFFF" stroke="#C9181E" stroke-width="2.6" />
-                  <rect x="20" y="146" width="14" height="106" rx="4" fill="#C9181E" />
-                  <text x="50" y="176" fill="#C9181E" font-family="Poppins, sans-serif" font-size="17" font-weight="800">M2 · Execução</text>
-                  <text x="50" y="204" fill="#000000" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">schedule(Δt)  →  min-heap FIFO  →  step() / run()</text>
-                  <text x="50" y="230" fill="#000000" font-family="Poppins, sans-serif" font-size="13.5" font-weight="500">Avanço por saltos entre ciclos ativos e emissão síncrona emit</text>
+                  <rect x="318" y="61" width="22" height="22" rx="11" fill="#F47A1F" />
+                  <text x="329" y="76" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">M2</text>
+                  <rect x="318" y="121" width="22" height="22" rx="11" fill="#F47A1F" />
+                  <text x="329" y="136" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">M2</text>
+                  <rect x="318" y="181" width="22" height="22" rx="11" fill="#F47A1F" />
+                  <text x="329" y="196" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">M2</text>
+                  <rect x="318" y="241" width="22" height="22" rx="11" fill="#F47A1F" />
+                  <text x="329" y="256" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">M2</text>
+                  <rect x="318" y="301" width="22" height="22" rx="11" fill="#F47A1F" />
+                  <text x="329" y="316" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">M2</text>
                 </g>
-
-                <!-- M3 Topologia -->
                 <g data-step="3">
-                  <rect x="20" y="274" width="480" height="106" rx="10" fill="#FFFFFF" stroke="#782C9B" stroke-width="2.6" />
-                  <rect x="20" y="274" width="14" height="106" rx="4" fill="#782C9B" />
-                  <text x="50" y="304" fill="#782C9B" font-family="Poppins, sans-serif" font-size="17" font-weight="800">M3 · Topologia</text>
-                  <text x="50" y="332" fill="#000000" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">Linha · Anel · Grade · Estrela · JSON  →  NetworkX G=(V,E)</text>
-                  <text x="50" y="358" fill="#000000" font-family="Poppins, sans-serif" font-size="13.5" font-weight="500">Nós Host com memória quântica e canais bit-flip, Werner ou híbrido</text>
+                  <rect x="344" y="121" width="22" height="22" rx="11" fill="#782C9B" />
+                  <text x="355" y="136" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">M3</text>
+                  <rect x="344" y="181" width="22" height="22" rx="11" fill="#782C9B" />
+                  <text x="355" y="196" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">M3</text>
+                </g>
+                <g data-step="4">
+                  <rect x="370" y="181" width="22" height="22" rx="11" fill="#119949" />
+                  <text x="381" y="196" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">M4</text>
+                  <rect x="344" y="241" width="22" height="22" rx="11" fill="#119949" />
+                  <text x="355" y="256" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">M4</text>
+                  <rect x="344" y="301" width="22" height="22" rx="11" fill="#119949" />
+                  <text x="355" y="316" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">M4</text>
+                </g>
+                <g data-step="5">
+                  <rect x="370" y="241" width="22" height="22" rx="11" fill="#C9181E" />
+                  <text x="381" y="256" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">M5</text>
+                  <rect x="370" y="301" width="22" height="22" rx="11" fill="#C9181E" />
+                  <text x="381" y="316" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800">M5</text>
                 </g>
               </svg>
             </div>
@@ -971,89 +1166,9 @@ window.DECK_SECTIONS.push(`
       </section>
 
       <!-- =========================================================
-           SLIDE 20: MÓDULOS — CONTROLE E QUÂNTICO
+           SLIDE 20: INTERFACE GRÁFICA EM STREAMLIT (TELA CHEIA + ZOOM)
            ========================================================= -->
-      <section class="slide slide--light" data-stage="Modulos2">
-        <svg class="wave-decor" viewBox="0 0 440 220" fill="none" aria-hidden="true">
-          <path d="M90 220C140 150 205 125 270 145C335 165 375 95 440 70V220H90Z" fill="#7A9CE0" fill-opacity="0.35" />
-          <path d="M165 220C215 168 275 155 330 170C380 183 410 135 440 115V220H165Z" fill="#1649C4" fill-opacity="0.88" />
-          <path d="M250 220C295 188 345 185 385 194C415 200 430 175 440 165V220H250Z" fill="#0F2647" />
-        </svg>
-
-        <header class="slide-header">
-          <div class="slide-title-group">
-            <h1 class="slide-title">Controle e Modelagem Quântica</h1>
-          </div>
-          <span class="page-number">20</span>
-        </header>
-
-        <div class="slide-body">
-          <div class="prop-layout">
-            <ul class="clean-list prop-bullets">
-              <li data-step="1">
-                <span class="list-dot" aria-hidden="true"></span>
-                <span>
-                  <strong>Módulo de Controle:</strong> <code>Controller</code> calcula rotas de menor salto, preenche tabelas nos nós e valida caminhos via <code>check_route</code>.
-                </span>
-              </li>
-              <li data-step="2">
-                <span class="list-dot" aria-hidden="true"></span>
-                <span>
-                  A classe <code>NetworkContext</code> injeta referências ao relógio, grafo, nós e configuração global, mantendo as cinco camadas sincronizadas sem acoplamento direto a <code>Network</code>.
-                </span>
-              </li>
-              <li data-step="3">
-                <span class="list-dot" aria-hidden="true"></span>
-                <span>
-                  <strong>Módulo Quântico:</strong> <code>Qubit</code> e <code>Epr</code> usam representação escalar que evita matrizes <code>2^N</code>, avaliando a decoerência sob demanda por <code>F(t) = F_base · γ^Δt</code> com descarte automático por TTL.
-                </span>
-              </li>
-            </ul>
-
-            <div class="prop-visual">
-              <svg class="prop-svg" viewBox="0 0 520 400" fill="none" role="img" aria-label="Módulo de Controle com roteamento e NetworkContext e Módulo Quântico com curva de decoerência e TTL">
-                <!-- M4 Controle -->
-                <g data-step="1">
-                  <rect x="20" y="18" width="480" height="122" rx="10" fill="#FFFFFF" stroke="#119949" stroke-width="2.6" />
-                  <rect x="20" y="18" width="14" height="122" rx="4" fill="#119949" />
-                  <text x="50" y="48" fill="#119949" font-family="Poppins, sans-serif" font-size="17" font-weight="800">M4 · Controle</text>
-                  <text x="50" y="76" fill="#000000" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700">Controller → Tabelas de rota + check_route</text>
-                  <text x="50" y="104" fill="#000000" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700" data-step="2">NetworkContext → Clock · Network · Hosts · Config</text>
-                </g>
-
-                <!-- M5 Quântico: Curva de decoerência + TTL -->
-                <g data-step="3">
-                  <rect x="20" y="160" width="480" height="222" rx="10" fill="#FFFFFF" stroke="#144DC8" stroke-width="2.6" />
-                  <rect x="20" y="160" width="14" height="222" rx="4" fill="#144DC8" />
-                  <text x="50" y="190" fill="#144DC8" font-family="Poppins, sans-serif" font-size="17" font-weight="800">M5 · Quântico</text>
-                  <text x="230" y="190" fill="#000000" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">F(t) = F_base · γ^Δt</text>
-
-                  <!-- Eixos do gráfico -->
-                  <line x1="74" y1="338" x2="464" y2="338" stroke="#0F2647" stroke-width="2" />
-                  <line x1="74" y1="214" x2="74" y2="338" stroke="#0F2647" stroke-width="2" />
-                  <text x="58" y="226" text-anchor="end" fill="#000000" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">1.0</text>
-                  <text x="454" y="358" text-anchor="end" fill="#000000" font-family="Poppins, sans-serif" font-size="12.5" font-weight="600">Ciclos (t)</text>
-
-                  <!-- Limiar de fidelidade / TTL -->
-                  <line x1="74" y1="298" x2="464" y2="298" stroke="#C9181E" stroke-width="1.8" stroke-dasharray="6 4" />
-                  <text x="462" y="290" text-anchor="end" fill="#C9181E" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700">Limiar mínimo</text>
-
-                  <!-- Curva exponencial -->
-                  <path d="M74 224 Q190 244 334 298 T454 328" stroke="#144DC8" stroke-width="3.5" fill="none" />
-                  <circle cx="334" cy="298" r="6" fill="#C9181E" />
-                  <line x1="334" y1="298" x2="334" y2="338" stroke="#C9181E" stroke-width="2" stroke-dasharray="4 3" />
-                  <text x="334" y="358" text-anchor="middle" fill="#C9181E" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700">TTL → descarte</text>
-                </g>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           SLIDE 21: INTERFACE GRÁFICA EM STREAMLIT
-           ========================================================= -->
-      <section class="slide slide--white" data-stage="InterfaceGrafica">
+      <section class="slide slide--light" data-stage="InterfaceGrafica">
         <svg class="wave-decor" viewBox="0 0 440 220" fill="none" aria-hidden="true">
           <path d="M90 220C140 150 205 125 270 145C335 165 375 95 440 70V220H90Z" fill="#7A9CE0" fill-opacity="0.35" />
           <path d="M165 220C215 168 275 155 330 170C380 183 410 135 440 115V220H165Z" fill="#1649C4" fill-opacity="0.88" />
@@ -1064,44 +1179,31 @@ window.DECK_SECTIONS.push(`
           <div class="slide-title-group">
             <h1 class="slide-title">Interface Gráfica</h1>
           </div>
-          <span class="page-number">21</span>
+          <span class="page-number">20</span>
         </header>
 
         <div class="slide-body">
-          <div class="prop-layout prop-layout--wide-visual">
-            <ul class="clean-list prop-bullets">
-              <li data-step="1">
-                <span class="list-dot" aria-hidden="true"></span>
-                <span>
-                  <strong>Painel de Parâmetros:</strong> interface web em Streamlit com barra lateral, ajuda contextual por campo e persistência validada em arquivo YAML.
-                </span>
-              </li>
-              <li data-step="2">
-                <span class="list-dot" aria-hidden="true"></span>
-                <span>
-                  <strong>Editor de Topologia:</strong> lousa interativa para adicionar ou remover nós e enlaces, formulário por nó selecionado e prévia em tempo real do JSON gerado.
-                </span>
-              </li>
-              <li data-step="3">
-                <span class="list-dot" aria-hidden="true"></span>
-                <span>
-                  <strong>Vínculo desacoplado:</strong> a configuração global YAML referencia o nome do arquivo JSON da topologia para uso direto nos scripts de simulação.
-                </span>
-              </li>
-            </ul>
-
-            <div class="prop-visual">
-              <div class="prop-screenshots">
-                <figure class="prop-shot-fig" data-step="1">
-                  <img src="assets/gui_parametros.png" alt="Tela de configuração de parâmetros da interface web em Streamlit do QuantumNet" />
-                  <figcaption class="prop-shot-caption">Seção Parameters: configuração global persistida em YAML</figcaption>
-                </figure>
-                <figure class="prop-shot-fig" data-step="2">
-                  <img src="assets/gui_topologia.png" alt="Tela de edição visual de topologias da interface web em Streamlit do QuantumNet" />
-                  <figcaption class="prop-shot-caption">Seção Topology: edição visual de nós, enlaces e prévia JSON</figcaption>
-                </figure>
+          <div class="gui-fullscreen-stage">
+            <figure class="gui-shot-full" data-step-only="1">
+              <div class="gui-shot-frame">
+                <img src="assets/gui_parametros.png" alt="Tela de configuração de parâmetros da interface web em Streamlit do QuantumNet" />
               </div>
-            </div>
+              <figcaption class="prop-shot-caption">Painel de Parâmetros: configuração global validada e salva em YAML</figcaption>
+            </figure>
+
+            <figure class="gui-shot-full" data-step-only="2">
+              <div class="gui-shot-frame">
+                <img class="gui-shot-zoom" src="assets/gui_parametros.png" alt="Zoom nos controles de parâmetros da interface web em Streamlit do QuantumNet" />
+              </div>
+              <figcaption class="prop-shot-caption">Edição interativa dos parâmetros de simulação e ajuda contextual</figcaption>
+            </figure>
+
+            <figure class="gui-shot-full" data-step-only="3">
+              <div class="gui-shot-frame">
+                <img src="assets/gui_topologia.png" alt="Tela de edição visual de topologias da interface web em Streamlit do QuantumNet" />
+              </div>
+              <figcaption class="prop-shot-caption">Editor de Topologia: criação visual de nós, enlaces e prévia JSON</figcaption>
+            </figure>
           </div>
         </div>
       </section>

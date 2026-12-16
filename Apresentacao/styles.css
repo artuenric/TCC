@@ -2555,6 +2555,161 @@ body {
   }
 }
 
+/* Slide 19: Módulos Estruturais (lista expansível/minimizável) */
+.mod-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.mod-item {
+  background: var(--white);
+  border: 2px solid #D5DFEF;
+  border-radius: 10px;
+  padding: 10px 14px;
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.mod-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mod-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 26px;
+  border-radius: 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.mod-badge--m1 { background: #1649C4; }
+.mod-badge--m2 { background: #F47A1F; }
+.mod-badge--m3 { background: #782C9B; }
+.mod-badge--m4 { background: #119949; }
+.mod-badge--m5 { background: #C9181E; }
+
+.mod-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #000000;
+}
+
+.mod-scope {
+  margin-left: auto;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1649C4;
+}
+
+.mod-detail {
+  margin: 8px 0 0;
+  font-size: 16.5px;
+  line-height: 1.38;
+  color: #000000;
+}
+
+.mod-detail:not(.is-step-visible) {
+  display: none !important;
+}
+
+.mod-detail-text {
+  margin: 0 0 8px;
+  font-size: 16.5px;
+  line-height: 1.38;
+  color: #000000;
+}
+
+.mod-clock-svg {
+  width: 100%;
+  height: 58px;
+  display: block;
+}
+
+.clock-jump-dot {
+  animation: clockJumpDot 3s ease-in-out infinite;
+}
+
+@keyframes clockJumpDot {
+  0%, 15% {
+    transform: translate(0px, 0px);
+  }
+  30% {
+    transform: translate(60px, -20px);
+  }
+  45%, 60% {
+    transform: translate(121px, 0px);
+  }
+  75% {
+    transform: translate(181px, -20px);
+  }
+  88%, 100% {
+    transform: translate(242px, 0px);
+  }
+}
+
+/* Slide 20: Interface Gráfica (tela cheia + zoom) */
+.gui-fullscreen-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gui-shot-full {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.gui-shot-frame {
+  width: 100%;
+  max-width: 1080px;
+  height: 470px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 2.4px solid var(--cobalt);
+  background: var(--white);
+}
+
+.gui-shot-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.gui-shot-zoom {
+  animation: guiZoomIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: 24% 28%;
+}
+
+@keyframes guiZoomIn {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.48);
+  }
+}
+
 /* Impressão / Exportação estática para PDF 16:9 */
 @media print {
   @page {
