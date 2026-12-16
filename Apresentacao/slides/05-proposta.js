@@ -278,7 +278,7 @@ window.DECK_SECTIONS.push(`
               <li data-step="2">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  Aciona o protocolo <strong>ECHP</strong>.
+                  Aciona o protocolo <strong>ECHP</strong> (<em>Entanglement Control and Heralding Protocol</em>).
                 </span>
               </li>
               <li data-step="3">
@@ -291,12 +291,10 @@ window.DECK_SECTIONS.push(`
 
             <div class="prop-visual">
               <svg class="prop-svg" viewBox="0 0 540 360" fill="none" role="img" aria-label="Três dispositivos R1, R2 e R3 conectados por canal físico na Camada de Enlace com pareamento ECHP e purificação">
-                <!-- Canal físico em formato de tubo (duas linhas pretas com interior branco) presente em todos os passos -->
-                <g>
-                  <line x1="115" y1="248" x2="255" y2="112" stroke="#000000" stroke-width="13" stroke-linecap="round" />
-                  <line x1="115" y1="248" x2="255" y2="112" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
-                  <line x1="285" y1="112" x2="425" y2="248" stroke="#000000" stroke-width="13" stroke-linecap="round" />
-                  <line x1="285" y1="112" x2="425" y2="248" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
+                <!-- Canal físico (linha preta única) presente nos passos 1 e 2; oculto na purificação (passo 3) -->
+                <g data-step-range="1-2">
+                  <line x1="115" y1="248" x2="255" y2="112" stroke="#000000" stroke-width="2.6" stroke-linecap="round" />
+                  <line x1="285" y1="112" x2="425" y2="248" stroke="#000000" stroke-width="2.6" stroke-linecap="round" />
                 </g>
 
                 <!-- Passo 1: Rótulos de canal físico -->
@@ -305,12 +303,10 @@ window.DECK_SECTIONS.push(`
                   <text x="374" y="162" text-anchor="middle" fill="#0F2647" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" transform="rotate(44 374 162)">Canal físico</text>
                 </g>
 
-                <!-- Passo 2: ECHP (tags ECHP; curvas pontilhadas e piscada dos qubits ficam sobre os nós) -->
+                <!-- Passo 2: ECHP (pares EPR pontilhados no canal ao mesmo tempo que a piscada dos qubits) -->
                 <g data-step-only="2">
-                  <rect x="126" y="168" width="60" height="22" rx="5" fill="#FFFFFF" stroke="#1649C4" stroke-width="1.8" />
-                  <text x="156" y="183" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800">ECHP</text>
-                  <rect x="354" y="168" width="60" height="22" rx="5" fill="#FFFFFF" stroke="#1649C4" stroke-width="1.8" />
-                  <text x="384" y="183" text-anchor="middle" fill="#1649C4" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800">ECHP</text>
+                  <line class="echp-line-1 phys-epr-line-flow" x1="115" y1="248" x2="255" y2="112" stroke="#1649C4" stroke-width="4.4" stroke-dasharray="6 5" stroke-linecap="round" />
+                  <line class="echp-line-2 phys-epr-line-flow" x1="285" y1="112" x2="425" y2="248" stroke="#1649C4" stroke-width="4.4" stroke-dasharray="6 5" stroke-linecap="round" />
                 </g>
 
                 <!-- Passo 3: Purificação (2 pares EPR pontilhados fracos convergem com anel brilhante em 1 par EPR pontilhado forte) -->
@@ -429,23 +425,25 @@ window.DECK_SECTIONS.push(`
                   <rect x="58" y="69.5" width="6" height="5" rx="1" fill="#0F2647" />
                 </g>
 
-                <!-- Passo 2: Piscada dos qubits em azul e curvas pontilhadas externas (R1-R2 e R2-R3) -->
+                <!-- Passo 2: Piscada em azul e mexidinha simétrica dos qubits conectados (R1-R2 e R2-R3) -->
                 <g data-step-only="2">
-                  <!-- Curvas pontilhadas aparecendo após a piscada de cada par -->
-                  <path class="echp-arc-1 phys-epr-line-flow" d="M 56 287 Q 62 125, 222 81" fill="none" stroke="#1649C4" stroke-width="3.2" stroke-dasharray="6 5" stroke-linecap="round" />
-                  <path class="echp-arc-2 phys-epr-line-flow" d="M 294 81 Q 464 125, 470 287" fill="none" stroke="#1649C4" stroke-width="3.2" stroke-dasharray="6 5" stroke-linecap="round" />
+                  <!-- Qubits conectados do enlace R1 - R2 -->
+                  <circle cx="128" cy="287" r="11.2" fill="#F2F4F8" />
+                  <circle class="echp-qubit-aura-1" cx="128" cy="287" r="13" stroke="#4CE4EE" stroke-width="2.4" fill="none" />
+                  <circle class="echp-qubit-1" cx="128" cy="287" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
 
-                  <!-- Primeiro qubit de R1 e primeiro qubit de R2 -->
-                  <circle class="echp-qubit-aura-1" cx="56" cy="287" r="13" stroke="#4CE4EE" stroke-width="2.4" fill="none" />
-                  <circle class="echp-qubit-blink-1" cx="56" cy="287" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                  <circle cx="222" cy="81" r="11.2" fill="#F2F4F8" />
                   <circle class="echp-qubit-aura-1" cx="222" cy="81" r="13" stroke="#4CE4EE" stroke-width="2.4" fill="none" />
-                  <circle class="echp-qubit-blink-1" cx="222" cy="81" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                  <circle class="echp-qubit-1" cx="222" cy="81" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
 
-                  <!-- Terceiro qubit de R2 e terceiro qubit de R3 -->
+                  <!-- Qubits conectados do enlace R2 - R3 -->
+                  <circle cx="294" cy="81" r="11.2" fill="#F2F4F8" />
                   <circle class="echp-qubit-aura-2" cx="294" cy="81" r="13" stroke="#4CE4EE" stroke-width="2.4" fill="none" />
-                  <circle class="echp-qubit-blink-2" cx="294" cy="81" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
-                  <circle class="echp-qubit-aura-2" cx="470" cy="287" r="13" stroke="#4CE4EE" stroke-width="2.4" fill="none" />
-                  <circle class="echp-qubit-blink-2" cx="470" cy="287" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+                  <circle class="echp-qubit-2" cx="294" cy="81" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
+
+                  <circle cx="398" cy="287" r="11.2" fill="#F2F4F8" />
+                  <circle class="echp-qubit-aura-2" cx="398" cy="287" r="13" stroke="#4CE4EE" stroke-width="2.4" fill="none" />
+                  <circle class="echp-qubit-2" cx="398" cy="287" r="9.5" fill="#1649C4" stroke="#0F2647" stroke-width="1.6" />
                 </g>
               </svg>
             </div>
@@ -476,19 +474,19 @@ window.DECK_SECTIONS.push(`
               <li data-step="1">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  Coordena conectividade quântica entre nós não adjacentes calculando o <strong>caminho mínimo</strong> no grafo da topologia.
+                  Coordena a <strong>conectividade</strong> entre nós não adjacentes e calcula a rota.
                 </span>
               </li>
               <li data-step="2">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  Orquestra operações de <em>entanglement swapping</em> nos repetidores intermediários, medindo pares adjacentes na base de Bell.
+                  Orquestra operações de <em>entanglement swapping</em> nos repetidores intermediários.
                 </span>
               </li>
               <li data-step="3">
                 <span class="list-dot" aria-hidden="true"></span>
                 <span>
-                  Encadeia saltos locais em pares EPR de longa distância, com fidelidade resultante aproximada pelo <strong>produto das fidelidades</strong> dos saltos.
+                  A fidelidade resultante e o sucesso da operação usam uma <strong>aproximação simplificada</strong> pelo produto das fidelidades dos pares.
                 </span>
               </li>
             </ul>

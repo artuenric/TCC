@@ -43,6 +43,7 @@ Este documento define as regras visuais e estruturais para a criação e evoluç
 
 - **Modularização por seção:** A casca da apresentação (`index.html`, `styles.css` e `script.js`) concentra apenas o palco `16:9`, os controles de navegação, a tela cheia e o suporte à exportação em PDF. O conteúdo de cada seção deve ficar em arquivos separados dentro de `Apresentacao/slides/` (ex.: `00-capa-agenda.js`, `01-contexto.js`, `02-motivacao.js`, etc.), registrados via `window.DECK_SECTIONS` para funcionar tanto em servidor local quanto diretamente via `file://`.
 - **Revelação progressiva por etapas (`data-step`):** Para revelar elementos de um mesmo slide gradualmente ao avançar com a seta (como cada aplicação ou etapa de um diagrama), usar o atributo `data-step="1"`, `data-step="2"`, etc. O motor em `script.js` avança os passos antes de trocar de slide e mantém tudo visível na exportação `@media print`.
+- **Reinício obrigatório das animações por etapa e slide:** Animações CSS em slides inativos ou em elementos ocultos de `data-step`, `data-step-only` e `data-step-range` devem ser suspensas (`animation: none !important`) enquanto não estiverem visíveis. Assim, toda animação sempre começa do início (`0%`) ao entrar na etapa ou ao alternar entre etapas.
 
 ---
 

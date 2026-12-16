@@ -2200,124 +2200,177 @@ body {
   }
 }
 
-/* Slide 15: Camada de Enlace — ECHP (piscada dos qubits + curva pontilhada externa) */
-.echp-qubit-blink-1 {
-  animation: echpQubitBlink1 5s ease-in-out infinite;
+/* Slide 15: Camada de Enlace — ECHP (piscada + linha que some + mexidinha contínua até o fim do ciclo) */
+.echp-qubit-1 {
+  animation: echpQubit1 6.5s ease-in-out infinite;
 }
 
-.echp-qubit-blink-2 {
-  animation: echpQubitBlink2 5s ease-in-out infinite;
+.echp-qubit-2 {
+  animation: echpQubit2 6.5s ease-in-out infinite;
 }
 
 .echp-qubit-aura-1 {
   transform-box: fill-box;
   transform-origin: center;
-  animation: echpQubitAura1 5s ease-out infinite;
+  animation: echpQubitAura1 6.5s ease-out infinite;
 }
 
 .echp-qubit-aura-2 {
   transform-box: fill-box;
   transform-origin: center;
-  animation: echpQubitAura2 5s ease-out infinite;
+  animation: echpQubitAura2 6.5s ease-out infinite;
 }
 
-.echp-arc-1 {
-  animation: echpArc1 5s ease-in-out infinite, physEprLineFlow 1.1s linear infinite;
+.echp-line-1 {
+  animation: echpLine1 6.5s ease-in-out infinite, physEprLineFlow 1.1s linear infinite;
 }
 
-.echp-arc-2 {
-  animation: echpArc2 5s ease-in-out infinite, physEprLineFlow 1.1s linear infinite;
+.echp-line-2 {
+  animation: echpLine2 6.5s ease-in-out infinite, physEprLineFlow 1.1s linear infinite;
 }
 
-@keyframes echpQubitBlink1 {
-  0%, 24%, 100% {
+@keyframes echpQubit1 {
+  0%, 20%, 92%, 100% {
     fill: #1649C4;
+    transform: translateX(0px);
   }
-  6%, 16% {
+  5%, 13% {
     fill: #4CE4EE;
+    transform: translateX(0px);
   }
-  11% {
+  9% {
     fill: #FFFFFF;
+    transform: translateX(0px);
+  }
+  25%, 37%, 49%, 61%, 73%, 85% {
+    fill: #1649C4;
+    transform: translateX(-2.5px);
+  }
+  31%, 43%, 55%, 67%, 79%, 89% {
+    fill: #1649C4;
+    transform: translateX(2.5px);
   }
 }
 
-@keyframes echpQubitBlink2 {
-  0%, 46%, 72%, 100% {
+@keyframes echpQubit2 {
+  0%, 44%, 64%, 92%, 100% {
     fill: #1649C4;
+    transform: translateX(0px);
   }
-  52%, 62% {
+  49%, 57% {
     fill: #4CE4EE;
+    transform: translateX(0px);
   }
-  57% {
+  53% {
     fill: #FFFFFF;
+    transform: translateX(0px);
+  }
+  69%, 79%, 87% {
+    fill: #1649C4;
+    transform: translateX(-2.5px);
+  }
+  74%, 83%, 90% {
+    fill: #1649C4;
+    transform: translateX(2.5px);
   }
 }
 
 @keyframes echpQubitAura1 {
-  0%, 24%, 100% {
+  0%, 20%, 100% {
     opacity: 0;
     transform: scale(0.85);
   }
-  6% {
+  5% {
     opacity: 0.95;
     transform: scale(1);
   }
-  20% {
+  17% {
     opacity: 0;
     transform: scale(1.45);
   }
 }
 
 @keyframes echpQubitAura2 {
-  0%, 46%, 72%, 100% {
+  0%, 44%, 64%, 100% {
     opacity: 0;
     transform: scale(0.85);
   }
-  52% {
+  49% {
     opacity: 0.95;
     transform: scale(1);
   }
-  66% {
+  61% {
     opacity: 0;
     transform: scale(1.45);
   }
 }
 
-@keyframes echpArc1 {
-  0%, 18% {
+@keyframes echpLine1 {
+  0%, 2% {
     opacity: 0;
+    stroke: #4CE4EE;
   }
-  30%, 88% {
+  6% {
     opacity: 1;
+    stroke: #4CE4EE;
   }
-  96%, 100% {
+  14% {
+    opacity: 1;
+    stroke: #1649C4;
+  }
+  21%, 100% {
     opacity: 0;
+    stroke: #1649C4;
   }
 }
 
-@keyframes echpArc2 {
-  0%, 64% {
+@keyframes echpLine2 {
+  0%, 46% {
     opacity: 0;
+    stroke: #4CE4EE;
   }
-  76%, 88% {
+  50% {
     opacity: 1;
+    stroke: #4CE4EE;
   }
-  96%, 100% {
+  58% {
+    opacity: 1;
+    stroke: #1649C4;
+  }
+  65%, 100% {
     opacity: 0;
+    stroke: #1649C4;
   }
 }
 
-/* Slide 15: Camada de Enlace — Purificação (2 pares fracos -> anel -> 1 par forte) */
+/* Garante que animações de slides inativos e etapas ocultas sempre iniciem do 0% */
+@media screen {
+  .slide:not(.is-active) *,
+  .slide [data-step]:not(.is-step-visible),
+  .slide [data-step]:not(.is-step-visible) *,
+  .slide [data-step-only]:not(.is-step-visible),
+  .slide [data-step-only]:not(.is-step-visible) *,
+  .slide [data-step-range]:not(.is-step-visible),
+  .slide [data-step-range]:not(.is-step-visible) * {
+    animation: none !important;
+  }
+}
+
+/* Slide 15: Camada de Enlace — Purificação (2 pares fracos -> anel -> 1 par forte, todos andando) */
 .link-purify-weak-top {
-  animation: linkPurifyWeakTop 5s ease-in-out infinite;
+  animation: linkPurifyWeakTop 5s ease-in-out infinite, physEprLineFlow 1.1s linear infinite;
 }
 
 .link-purify-weak-bot {
-  animation: linkPurifyWeakBot 5s ease-in-out infinite;
+  animation: linkPurifyWeakBot 5s ease-in-out infinite, physEprLineFlow 1.1s linear infinite;
 }
 
 .link-purify-strong {
   animation: linkPurifyStrong 5s ease-in-out infinite;
+}
+
+.link-purify-strong line {
+  animation: physEprLineFlow 1.1s linear infinite;
 }
 
 .link-purify-ring {
