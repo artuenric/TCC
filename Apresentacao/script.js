@@ -195,6 +195,21 @@
   nextBtn.addEventListener("click", nextStepOrSlide);
   fsBtn.addEventListener("click", toggleFullscreen);
 
+  stage.addEventListener("click", (e) => {
+    if (e.button !== 0) return;
+    if (e.target.closest("button, a, input, select, textarea")) return;
+    const selection = window.getSelection();
+    if (selection && selection.toString().length > 0) return;
+
+    const rect = stage.getBoundingClientRect();
+    const midpoint = rect.left + rect.width / 2;
+    if (e.clientX >= midpoint) {
+      nextStepOrSlide();
+    } else {
+      prevStepOrSlide();
+    }
+  });
+
   document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
       e.preventDefault();
