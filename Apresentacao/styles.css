@@ -84,6 +84,8 @@ body {
   border-radius: 6px;
   overflow: hidden;
   background: var(--ice);
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 /* Estrutura de cada slide */
