@@ -12,7 +12,7 @@ window.DECK_SECTIONS.push(`
 
         <header class="slide-header">
           <div class="slide-title-group">
-            <h1 class="slide-title">Contexto</h1>
+            <h1 class="slide-title">Introdução</h1>
           </div>
           <span class="page-number">3</span>
         </header>

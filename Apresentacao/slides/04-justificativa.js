@@ -12,7 +12,8 @@ window.DECK_SECTIONS.push(`
 
         <header class="slide-header">
           <div class="slide-title-group">
-            <h1 class="slide-title">Justificativa</h1>
+            <h1 class="slide-title">Trabalhos Relacionados</h1>
+            <p class="slide-subtitle">Comparativo arquitetural entre simuladores</p>
           </div>
           <span class="page-number">10</span>
         </header>
@@ -23,42 +24,42 @@ window.DECK_SECTIONS.push(`
               <thead>
                 <tr>
                   <th>Simulador</th>
-                  <th data-step="1">Motor Temporal</th>
-                  <th data-step="2">Organização Arquitetural</th>
-                  <th data-step="3">Relação com o QIRG</th>
-                  <th data-step="4">Interface Gráfica</th>
+                  <th>Motor Temporal</th>
+                  <th>Organização Arquitetural</th>
+                  <th>Relação com o QIRG</th>
+                  <th>Interface Gráfica</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>NetSquid</td>
-                  <td data-step="1">Eventos discretos via PyDynAA</td>
-                  <td data-step="2">Componentes físicos sem pilha fixa</td>
-                  <td data-step="3">Não explicitada</td>
-                  <td data-step="4">Sem interface nativa; scripts ou QNE</td>
+                  <td>Eventos discretos via PyDynAA</td>
+                  <td>Componentes físicos sem pilha fixa</td>
+                  <td>Não explicitada</td>
+                  <td>Sem interface nativa; scripts ou QNE</td>
                 </tr>
                 <tr>
                   <td>SeQUeNCe</td>
-                  <td data-step="1">Eventos discretos em picossegundos</td>
-                  <td data-step="2">Cinco módulos com comunicação cruzada</td>
-                  <td data-step="3">Sem separação explícita em planos</td>
-                  <td data-step="4">Scripts e JSON; GUI separada</td>
+                  <td>Eventos discretos em picossegundos</td>
+                  <td>Cinco módulos com comunicação cruzada</td>
+                  <td>Sem separação explícita em planos</td>
+                  <td>Scripts e JSON; GUI separada</td>
                 </tr>
                 <tr>
                   <td>QuISP</td>
-                  <td data-step="1">Eventos discretos via OMNeT++</td>
-                  <td data-step="2">Conjuntos distribuídos de regras</td>
-                  <td data-step="3">Arquitetura própria em regras</td>
-                  <td data-step="4">IDE desktop do OMNeT++ com NED e INI</td>
+                  <td>Eventos discretos via OMNeT++</td>
+                  <td>Conjuntos distribuídos de regras</td>
+                  <td>Arquitetura própria em regras</td>
+                  <td>IDE desktop do OMNeT++ com NED e INI</td>
                 </tr>
                 <tr>
                   <td>QuNetSim</td>
-                  <td data-step="1">Tempo real por linhas de execução</td>
-                  <td data-step="2">Pilha parcial de três camadas</td>
-                  <td data-step="3">Divergente em controle e enlace</td>
-                  <td data-step="4">Sem interface nativa; scripts Python</td>
+                  <td>Tempo real por linhas de execução</td>
+                  <td>Pilha parcial de três camadas</td>
+                  <td>Divergente em controle e enlace</td>
+                  <td>Sem interface nativa; scripts Python</td>
                 </tr>
-                <tr class="just-row-qnet" data-step="5">
+                <tr class="just-row-qnet" data-step="1">
                   <td>QuantumNet</td>
                   <td>Eventos discretos por ciclos virtuais</td>
                   <td>Pilha explícita em cinco camadas</td>
@@ -83,7 +84,8 @@ window.DECK_SECTIONS.push(`
 
         <header class="slide-header">
           <div class="slide-title-group">
-            <h1 class="slide-title">Justificativa</h1>
+            <h1 class="slide-title">Trabalhos Relacionados</h1>
+            <p class="slide-subtitle">Comparativo de engenharia de software, usabilidade e reprodutibilidade</p>
           </div>
           <span class="page-number">11</span>
         </header>
@@ -94,47 +96,47 @@ window.DECK_SECTIONS.push(`
               <thead>
                 <tr>
                   <th>Simulador</th>
-                  <th data-step="1">Linguagem e Dependências</th>
-                  <th data-step="2">Licença e Acesso</th>
-                  <th data-step="3">Manutenção</th>
-                  <th data-step="4">Interface Gráfica e Configuração</th>
-                  <th data-step="5">Telemetria e Reprodutibilidade</th>
+                  <th>Linguagem e Dependências</th>
+                  <th>Licença e Acesso</th>
+                  <th>Manutenção</th>
+                  <th>Interface Gráfica e Configuração</th>
+                  <th>Telemetria e Reprodutibilidade</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>NetSquid</td>
-                  <td data-step="1">Python e Cython sobre PyDynAA em C++</td>
-                  <td data-step="2">Proprietária restrita via PyPI privado</td>
-                  <td data-step="3">Ativa em ciclo fechado</td>
-                  <td data-step="4">Sem interface nativa; scripts ou plataforma externa QNE</td>
-                  <td data-step="5">Coletor de eventos e estatísticas em memória</td>
+                  <td>Python e Cython sobre PyDynAA em C++</td>
+                  <td>Proprietária restrita via PyPI privado</td>
+                  <td>Ativa em ciclo fechado</td>
+                  <td>Sem interface nativa; scripts ou plataforma externa QNE</td>
+                  <td>Coletor de eventos e estatísticas em memória</td>
                 </tr>
                 <tr>
                   <td>SeQUeNCe</td>
-                  <td data-step="1">Python puro com suporte paralelo</td>
-                  <td data-step="2">Código aberto em repositório público</td>
-                  <td data-step="3">Ativa e contínua</td>
-                  <td data-step="4">Scripts e JSON; interface separada em <code>sequence-gui</code></td>
-                  <td data-step="5">Coleta programática via linha do tempo e JSON</td>
+                  <td>Python puro com suporte paralelo</td>
+                  <td>Código aberto em repositório público</td>
+                  <td>Ativa e contínua</td>
+                  <td>Scripts e JSON; interface separada em <code>sequence-gui</code></td>
+                  <td>Coleta programática via linha do tempo e JSON</td>
                 </tr>
                 <tr>
                   <td>QuISP</td>
-                  <td data-step="1">C++, NED e INI sobre OMNeT++</td>
-                  <td data-step="2">Código aberto em repositório público</td>
-                  <td data-step="3">Ativa e contínua</td>
-                  <td data-step="4">Ambiente gráfico desktop do OMNeT++ com NED e INI</td>
-                  <td data-step="5">Vetores e escalares nativos do OMNeT++</td>
+                  <td>C++, NED e INI sobre OMNeT++</td>
+                  <td>Código aberto em repositório público</td>
+                  <td>Ativa e contínua</td>
+                  <td>Ambiente gráfico desktop do OMNeT++ com NED e INI</td>
+                  <td>Vetores e escalares nativos do OMNeT++</td>
                 </tr>
                 <tr>
                   <td>QuNetSim</td>
-                  <td data-step="1">Python puro com motores externos</td>
-                  <td data-step="2">Código aberto em repositório público</td>
-                  <td data-step="3">Estagnada sem atualizações</td>
-                  <td data-step="4">Sem interface nativa; configuração via scripts Python</td>
-                  <td data-step="5">Logs textuais passo a passo</td>
+                  <td>Python puro com motores externos</td>
+                  <td>Código aberto em repositório público</td>
+                  <td>Estagnada sem atualizações</td>
+                  <td>Sem interface nativa; configuração via scripts Python</td>
+                  <td>Logs textuais passo a passo</td>
                 </tr>
-                <tr class="just-row-qnet" data-step="6">
+                <tr class="just-row-qnet" data-step="1">
                   <td>QuantumNet</td>
                   <td>Python puro e NetworkX</td>
                   <td>Código aberto em repositório público</td>

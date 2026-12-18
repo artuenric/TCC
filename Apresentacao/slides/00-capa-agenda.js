@@ -74,7 +74,7 @@ window.DECK_SECTIONS.push(`
             <li>
               <button type="button" class="agenda-item" data-target-stage="Contexto">
                 <span class="agenda-page" data-agenda-page>3</span>
-                <span class="agenda-title">Contexto</span>
+                <span class="agenda-title">Introdução</span>
               </button>
             </li>
             <li>
@@ -92,7 +92,7 @@ window.DECK_SECTIONS.push(`
             <li>
               <button type="button" class="agenda-item" data-target-stage="Justificativa">
                 <span class="agenda-page" data-agenda-page>6</span>
-                <span class="agenda-title">Justificativa</span>
+                <span class="agenda-title">Trabalhos Relacionados</span>
               </button>
             </li>
             <li>

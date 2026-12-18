@@ -2953,13 +2953,13 @@ body {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
   justify-content: center;
 }
 
 .purif-svg {
   width: 100%;
-  max-height: 360px;
+  max-height: 495px;
   display: block;
 }
 
@@ -2985,10 +2985,10 @@ body {
   background: #FFFFFF;
   border: 2px solid #1649C4;
   border-radius: 10px;
-  padding: 14px 18px;
+  padding: 10px 16px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .purif-metric--fail {
@@ -3009,6 +3009,94 @@ body {
   font-family: "JetBrains Mono", monospace;
   font-size: 21px;
   font-weight: 700;
+  color: #000000;
+}
+
+/* Slide 24: Transição para os Casos de Uso */
+.casos-intro-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.casos-intro-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.casos-intro-list li {
+  font-size: 20px;
+  line-height: 1.45;
+  color: #000000;
+}
+
+.casos-intro-visual {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.casos-intro-svg {
+  width: 100%;
+  max-height: 460px;
+  display: block;
+}
+
+.casos-intro-svg [data-step] {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.casos-intro-svg [data-step].is-step-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Slide 27: Conclusão e Trabalhos Futuros */
+.conclusao-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.conclusao-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 8px;
+}
+
+.conclusao-heading {
+  font-size: 26px;
+  font-weight: 800;
+  color: #1649C4;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #1649C4;
+  margin: 0;
+}
+
+.conclusao-col--future .conclusao-heading {
+  color: #0F2647;
+  border-bottom-color: #0F2647;
+}
+
+.conclusao-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.conclusao-list li {
+  font-size: 20px;
+  line-height: 1.48;
   color: #000000;
 }
 
