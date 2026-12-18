@@ -930,4 +930,41 @@ window.DECK_SECTIONS.push(`
           </div>
         </div>
       </section>
+      <!-- =========================================================
+           SLIDE 30: OBRIGADO
+           ========================================================= -->
+      <section class="slide slide--white" data-stage="Obrigado">
+        <svg class="cover-wave" viewBox="0 0 520 720" fill="none" aria-hidden="true">
+          <path d="M415 0C365 110 385 180 330 250C265 335 305 425 220 480C150 525 145 620 95 720H520V0H415Z" fill="#7A9CE0" fill-opacity="0.72" />
+          <path d="M520 120C445 190 465 295 395 365C335 425 365 510 295 570C240 615 235 675 215 720H520V120Z" fill="#1649C4" />
+          <path d="M520 350C465 405 465 475 410 530C365 575 345 645 315 720H520V350Z" fill="#0F2647" />
+        </svg>
+
+        <span class="page-number" style="position: absolute; top: 38px; right: 56px; z-index: 3; color: #FFFFFF;">30</span>
+
+        <div class="thanks-stage">
+          <div class="thanks-hero">
+            <svg class="thanks-atom" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+              <g class="thanks-orbit-1">
+                <ellipse cx="80" cy="80" rx="64" ry="25" stroke="#1649C4" stroke-width="3.6" />
+                <circle cx="144" cy="80" r="6.5" fill="#1649C4" />
+              </g>
+              <g class="thanks-orbit-2">
+                <ellipse cx="80" cy="80" rx="64" ry="25" stroke="#4B72C4" stroke-width="3.6" transform="rotate(60 80 80)" />
+                <circle cx="48" cy="135.4" r="6.5" fill="#4B72C4" />
+              </g>
+              <g class="thanks-orbit-3">
+                <ellipse cx="80" cy="80" rx="64" ry="25" stroke="#0F2647" stroke-width="3.6" transform="rotate(120 80 80)" />
+                <circle cx="48" cy="24.6" r="6.5" fill="#119949" />
+              </g>
+              <circle cx="80" cy="80" r="11" fill="#1649C4" />
+              <circle cx="80" cy="80" r="4.5" fill="#FFFFFF" />
+            </svg>
+
+            <div>
+              <h1 class="thanks-title">Obrigado!</h1>
+            </div>
+          </div>
+        </div>
+      </section>
 `);
